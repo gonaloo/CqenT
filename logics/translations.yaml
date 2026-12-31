@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+#
+# Translations as data (P4.1b, V29; sheet docs/fichas/traducciones.md). A `maps` document gives
+# mutually recursive formula maps clause by clause (`m#i` sends argument i through map m, `#i`
+# leaves it); a `descent` document is the sequent-to-formula fold iterated `steps` times; a
+# `correlate` document is DARMD Def. 18. A logic declares `bridges: [{translation, target, source}]`
+# to be decided through one of them. The glyph variant of Girard's maps is the one printed in
+# TB25 Def. 5.2.6: the test of Thm. 5.2.8 on samples selects it (docs/estado-historial.md, P4.1a).
+cqent: 1
+kind: translation
+id: girard-lk-cll
+name: { es: "Inmersión de Girard de LK en CLL (τ⁺ y τ⁻)", en: "Girard's embedding of LK into CLL (tau+ and tau-)" }
+type: maps
+from: lk
+to: cll
+maps: [pos, neg]
+clauses:
+  - { map: pos, connective: neg, image: "lneg(neg#0)" }
+  - { map: neg, connective: neg, image: "lneg(pos#0)" }
+  - { map: pos, connective: and, image: "with(whynot(pos#0), whynot(pos#1))" }
+  - { map: neg, connective: and, image: "with(neg#0, neg#1)" }
+  - { map: pos, connective: or, image: "par(pos#0, pos#1)" }
+  - { map: neg, connective: or, image: "par(bang(neg#0), bang(neg#1))" }
+  - { map: pos, connective: imp, image: "plus(lneg(neg#0), pos#1)" }
+  - { map: neg, connective: imp, image: "plus(bang(lneg(pos#0)), bang(neg#1))" }
+sequent:
+  left: { map: neg, wrap: bang }
+  right: { map: pos, wrap: whynot }
+  negation: lneg
+sources:
+  - { ref: TB25, where: "Defs. 5.2.6-5.2.7, Thm. 5.2.8, p. 155" }
+---
+cqent: 1
+kind: translation
+id: tau-tb25
+name: { es: "τ de secuente a fórmula (TB25) y τ₁ de DARMD", en: "tau from sequents to formulas (TB25) and tau_1 of DARMD" }
+type: descent
+fold: { empty: negate }
+steps: 1
+sources:
+  - { ref: TB25, where: "Defs. 3.4.2-3.4.3, Thm. 3.4.4, p. 93; Thm. 4.3.1, p. 124" }
+  - { ref: DARMD, where: "Def. 16, p. 20" }
+---
+cqent: 1
+kind: translation
+id: lower-bps20
+name: { es: "Bajada de BPS20 (un nivel)", en: "BPS20 descent (one level)" }
+type: descent
+fold: { empty: negate }
+steps: 1
+sources:
+  - { ref: BPS20, where: "Def. 3.7, p. 103; Lemma 4.15 and Thm. 4.16, pp. 110-111" }
+---
+cqent: 1
+kind: translation
+id: lower-ctl22
+name: { es: "Bajada de CTL22 hasta una fórmula", en: "CTL22 descent down to a formula" }
+type: descent
+fold: { empty: constants }
+steps: full
+sources:
+  - { ref: CTL22, where: "Def. 2 and Fact 4, p. 1432" }
+---
+cqent: 1
+kind: translation
+id: t-brt15
+name: { es: "t de BRT15 (esquema de inferencia a condicional)", en: "BRT15 t (inference schema to conditional)" }
+type: descent
+fold: { empty: single }
+steps: 1
+sources:
+  - { ref: BRT15, where: "Def. 5, Thm. 3, p. 557" }
+---
+cqent: 1
+kind: translation
+id: correlate-darmd
+name: { es: "Metainferencia-correlato de DARMD", en: "DARMD metainference correlate" }
+type: correlate
+sources:
+  - { ref: DARMD, where: "Def. 18, Fact 19, p. 20 (reading of tau_2 as the sequent ⇒ φ)" }

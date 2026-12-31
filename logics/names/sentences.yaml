@@ -1,0 +1,127 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+#
+# Tables of names (V5-V7): `names` maps each name to the denotation tau(name). A name written in
+# formula position inside a denotation abbreviates that denotation; as an argument of T or Val it
+# is the name itself. The sentences are the ones the sources discuss; the sources cite where each
+# one appears (no text is copied). `params` are formula variables supplied on use.
+cqent: 1
+kind: names
+id: liar
+name: { es: "Mentiroso (fuerte)", en: "Liar (strengthened)" }
+names: { λ: "¬T λ" }
+sources:
+  - { ref: R12, where: "p. 355" }
+  - { ref: Zar11, where: "p. 501 (the sentence l)" }
+  - { ref: Rip13, where: "p. 7" }
+  - { ref: Fre16, where: "p. 114" }
+  - { ref: Ros21, where: "p. 2710" }
+  - { ref: DaRe21, where: "p. 372" }
+  - { ref: TB25, where: "p. 200 (LSI)" }
+---
+cqent: 1
+kind: names
+id: simple-liar
+name: { es: "Mentiroso simple", en: "Simple liar" }
+# The sentence says of itself that it is false, falsity being the truth of the negation (the
+# formalisation with two names is the project's reading of Zar11 p. 505 and p. 521).
+names: { s: "T m", m: "¬s" }
+sources:
+  - { ref: Zar11, where: "p. 505 and p. 521 (described in words)" }
+---
+cqent: 1
+kind: names
+id: truth-teller
+name: { es: "Veraz", en: "Truth-teller" }
+names: { t: "T t" }
+sources:
+  - { ref: RRM13, where: "p. 7" }
+  - { ref: Kri75, where: "p. 693 (3)" }
+---
+cqent: 1
+kind: names
+id: liar-pair
+name: { es: "Par de mentirosos", en: "Pair of liars" }
+names: { m: "T n", n: "¬T m" }
+sources:
+  - { ref: R12, where: "p. 355" }
+  - { ref: RRM13, where: "p. 8" }
+---
+cqent: 1
+kind: names
+id: no-no
+name: { es: "No-no", en: "No-no" }
+names: { a: "¬T b", b: "¬T a" }
+sources:
+  - { ref: LZ11, where: "p. 473" }
+---
+cqent: 1
+kind: names
+id: cycle-3
+name: { es: "Ciclo de 3 nombres", en: "Cycle of three names" }
+names: { a: "¬T b", b: "¬T c", c: "¬T a" }
+sources:
+  - { ref: RRM13, where: "Lemma 10 and Theorem 27" }
+---
+cqent: 1
+kind: names
+id: iterated-liar
+name: { es: "Mentiroso iterado", en: "Iterated liar" }
+names: { ι: "¬T ι ∧ ¬T ι" }
+sources:
+  - { ref: Ros21, where: "p. 2711 and note 39" }
+---
+cqent: 1
+kind: names
+id: curry
+name: { es: "Curry", en: "Curry" }
+names: { c: "T c → B" }
+params: [B]
+sources:
+  - { ref: Zar11, where: "p. 503 and p. 522" }
+  - { ref: DaRe21, where: "p. 373" }
+  - { ref: BM13, where: "section 1" }
+  - { ref: TB25, where: "p. 201" }
+---
+cqent: 1
+kind: names
+id: curry-contingent
+name: { es: "Curry contingente", en: "Contingent Curry" }
+# Paradoxical if and only if p holds.
+names: { n: "(T n ⊃ ⊥) ∧ p" }
+sources:
+  - { ref: R12, where: "p. 355" }
+---
+cqent: 1
+kind: names
+id: v-curry
+name: { es: "Curry de validez (v-Curry)", en: "Validity Curry (v-Curry)" }
+names: { v: "Val(v, ⌜B⌝)" }
+params: [B]
+sources:
+  - { ref: BM13, where: "pp. 10-11 (B is bottom there)" }
+  - { ref: Fre16, where: "p. 116" }
+  - { ref: MP14, where: "p. 8 (arbitrary A)" }
+  - { ref: TB25, where: "p. 202" }
+---
+cqent: 1
+kind: names
+id: v-liar
+name: { es: "v-mentiroso", en: "v-liar" }
+names: { w: "¬Val(⌜⊤⌝, w)" }
+sources:
+  - { ref: BM13, where: "p. 13 (Field's version)" }
+---
+cqent: 1
+kind: names
+id: tb25-var-star
+name: { es: "Átomos Var* de TB25 como nombres", en: "TB25 Var* atoms as names" }
+# TB25 reaches self-reference with atoms of Var* that can be exchanged for a sentence; here they
+# are names: lambda (LSI, p. 200), kappa (RCI, p. 201), pi (LvCI and RvCI, p. 202). The sentence
+# rho of the predicate C (LPC, pp. 209-210) needs that predicate and is not declared.
+names:
+  λ: "¬T λ"
+  κ: "T κ → ⊥"
+  π: "Val(π, ⌜⊥⌝)"
+sources:
+  - { ref: TB25, where: "pp. 198-202" }

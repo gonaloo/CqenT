@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G3ip + Raa-at: intuitionistic propositional logic plus reductio ad absurdum on atoms, the stable
+# logic [NvP01 §7.2, p. 158]. Raa-at is equivalent to the stability rule Γ ⇒ ¬¬P / Γ ⇒ P. ¬P abbreviates P ⊃ ⊥.
+cqent: 1
+kind: logic
+id: g3ip-raa
+name: { es: "G3ip + Raa-at (lógica estable)", en: "G3ip + Raa-at (stable logic)" }
+sources:
+  - { ref: NvP01, where: "§7.2, pp. 158-160 (Raa-at); Thms. 7.2.1-7.2.3" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [bot]
+  display: { imp: "⊃" }
+  abbreviations: { neg: "A ⊃ ⊥" }
+sequent: { format: two-sided, context: multiset, max_right: 1 }
+include: [g3ip-core, g3ip-limp]
+switches:
+  identity: "off"
+  cut: "off"
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  - { id: raa_at, role: operational, label: { unicode: "Raa-at", latex: "\\mathrm{Raa\\text{-}at}" },
+      premises: ["¬P, Γ ⇒ ⊥"], conclusion: "Γ ⇒ P", when: ["atom(P)"],
+      source: { ref: NvP01, where: "p. 158" } }
+admissible:
+  - { rule: cut_shared, source: { ref: NvP01, where: "Thm. 7.2.2" } }
+search: { strategy: backward, complete: false, contraction_budget: 0, depth: 80, loop_modulo_contraction: true,
+  incomplete_source: "no source gives a bound for the backward search with Raa-at (reader's sheet, doubt D7)" }
+scope:
+  es: "Solo la parte proposicional."
+  en: "Propositional part only."
+  fragment: true
+  omitted: ["quantifiers"]
+latex: { macros: { "\\Gipraa": "\\mathsf{G3ip{+}Raa\\text{-}at}" } }
+tags: [intermediate, gentzen, tanda1]

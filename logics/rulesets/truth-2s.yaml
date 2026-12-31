@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Rules of the transparent truth predicate for two-sided sequents (V8): the premise holds the
+# DENOTATION den(n) of the term n of `T n` (a declared name, or a quotation ⌜A⌝ that denotes A).
+# Single line [Zar11 p. 519; Zar19 p. 184; Rip13 p. 7; Ros21 p. 2710; Fre16 p. 115; TB25 p. 199].
+# A logic that includes this ruleset lists the predicate `tr` in `language.predicates`.
+# DaRe21 Def. 2.2 (p. 372) prints both rules with a double line: clnwtt adds the inverses.
+cqent: 1
+kind: ruleset
+id: truth-2s
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: T_L, role: operational, label: { unicode: "TL", latex: "\\mathrm{T}L" },
+      premises: ["Γ, den(n) ⇒ Δ"], conclusion: "Γ, T n ⇒ Δ", source: { ref: Zar11, where: "p. 519 (T-L)" } }
+  - { id: T_R, role: operational, label: { unicode: "TR", latex: "\\mathrm{T}R" },
+      premises: ["Γ ⇒ den(n), Δ"], conclusion: "Γ ⇒ T n, Δ", source: { ref: Zar11, where: "p. 519 (T-R)" } }

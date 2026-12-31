@@ -1,0 +1,171 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Normal modal logics as two-sided sequent calculi over classical propositional logic, with a
+# Kripke refuter (not certified) [Wan98 §1.2, pp. 4-7; frame conditions: Tables VII and VIII, p. 98].
+cqent: 1
+kind: logic
+id: modal-k
+name: { es: "K (cálculo de secuentes modal)", en: "K (modal sequent calculus)" }
+sources:
+  - { ref: Wan98, where: "§1.2, pp. 4-5 (LK de Ohnishi-Matsumoto y sucesores)" }
+language:
+  connectives: [neg, and, or, imp, box, dia]
+  abbreviations: { dia: "¬□¬A" }
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s, gentzen-2s, modal-rules-k]
+switches:
+  identity: "on"
+  cut: "off"
+  weakening_left: "on"
+  weakening_right: "on"
+  contraction_left: "on"
+  contraction_right: "on"
+  exchange_left: implicit
+  exchange_right: implicit
+semantics:
+  kind: kripke
+  matrix: cl2
+  modal: { box: box, dia: dia }
+  frame: []
+  max_worlds: 3
+  max_atoms: 3
+  sound_only: true
+  semantic_source: { ref: Wan98, where: "Tablas VII y VIII, p. 98" }
+search: { strategy: backward, complete: false, contraction_budget: 2, depth: 30 }
+scope:
+  es: "Solo el cálculo con □ primitivo y ◇A := ¬□¬A. Cada regla modal lleva contexto lateral (debilitamiento ya aplicado; con contexto vacío es la regla impresa). La solidez respecto de los marcos de Kripke no figura en las fuentes disponibles: el refutador es una ayuda no certificada, y la ausencia de contramodelo no prueba validez. La completitud sin corte no se afirma (complete: false)."
+  en: "Only the calculus with primitive □ and ◇A := ¬□¬A. Each modal rule carries lateral context (weakening already applied; with empty context it is the printed rule). Soundness with respect to Kripke frames is not in the available sources: the refuter is an uncertified aid, and finding no countermodel does not prove validity. Cut-free completeness is not claimed (complete: false)."
+  fragment: true
+  omitted: ["cuantificadores", "otras lógicas modales de la p. 6 (KD, KB, S4Grz, S4.3, KD45)"]
+  missing_sources: ["Kripke 1963", "Ohnishi y Matsumoto 1957-59"]
+latex: { macros: { "\\K": "\\mathsf{K}" } }
+tags: [modal, stage5]
+---
+cqent: 1
+kind: logic
+id: modal-t
+extends: modal-k
+name: { es: "T = KT (cálculo de secuentes modal)", en: "T = KT (modal sequent calculus)" }
+include: [structural-2s, gentzen-2s, modal-rules-k, modal-rules-t]
+semantics:
+  kind: kripke
+  matrix: cl2
+  modal: { box: box, dia: dia }
+  frame: [reflexive]
+  max_worlds: 3
+  max_atoms: 3
+  sound_only: true
+  semantic_source: { ref: Wan98, where: "Tablas VII y VIII, p. 98" }
+scope:
+  es: "LKT: (⇒□)₁ con (□⇒)₀. El texto reemplaza (⇒□)₀ por (⇒□)₁ y no repite la regla izquierda: incluirla es lectura nuestra [D] (ficha modal, duda 2). Contexto lateral y refutador como en K (no certificado)."
+  en: "LKT: (⇒□)₁ with (□⇒)₀. The text replaces (⇒□)₀ by (⇒□)₁ and does not repeat the left rule: including it is our reading [D] (modal sheet, doubt 2). Lateral context and refuter as in K (not certified)."
+  fragment: true
+  omitted: ["cuantificadores"]
+  missing_sources: ["Kripke 1963", "Ohnishi y Matsumoto 1957-59"]
+---
+cqent: 1
+kind: logic
+id: modal-k4
+extends: modal-k
+name: { es: "K4 (cálculo de secuentes modal)", en: "K4 (modal sequent calculus)" }
+include: [structural-2s, gentzen-2s, modal-rules-k4]
+semantics:
+  kind: kripke
+  matrix: cl2
+  modal: { box: box, dia: dia }
+  frame: [transitive]
+  max_worlds: 3
+  max_atoms: 3
+  sound_only: true
+  semantic_source: { ref: Wan98, where: "Tablas VII y VIII, p. 98" }
+scope:
+  es: "LK4: (⇒□)₂ [Wan98 p. 5]. Contexto lateral y refutador como en K (no certificado)."
+  en: "LK4: (⇒□)₂ [Wan98 p. 5]. Lateral context and refuter as in K (not certified)."
+  fragment: true
+  omitted: ["cuantificadores"]
+  missing_sources: ["Kripke 1963", "Ohnishi y Matsumoto 1957-59"]
+---
+cqent: 1
+kind: logic
+id: modal-s4
+extends: modal-k
+name: { es: "S4 (cálculo de secuentes modal)", en: "S4 (modal sequent calculus)" }
+include: [structural-2s, gentzen-2s, modal-rules-s4, modal-rules-t]
+semantics:
+  kind: kripke
+  matrix: cl2
+  modal: { box: box, dia: dia }
+  frame: [reflexive, transitive]
+  max_worlds: 3
+  max_atoms: 3
+  sound_only: true
+  semantic_source: { ref: Wan98, where: "Tablas VII y VIII, p. 98" }
+scope:
+  es: "LS4: (⇒□)₀ con Γ vacío y (□⇒)₀ [Wan98 p. 5]. Contexto lateral y refutador como en K (no certificado)."
+  en: "LS4: (⇒□)₀ with empty Γ and (□⇒)₀ [Wan98 p. 5]. Lateral context and refuter as in K (not certified)."
+  fragment: true
+  omitted: ["cuantificadores"]
+  missing_sources: ["Kripke 1963", "Ohnishi y Matsumoto 1957-59"]
+---
+cqent: 1
+kind: logic
+id: modal-s5
+extends: modal-k
+name: { es: "S5 (cálculo de secuentes modal)", en: "S5 (modal sequent calculus)" }
+include: [structural-2s, gentzen-2s, modal-rules-s5, modal-rules-t]
+semantics:
+  kind: kripke
+  matrix: cl2
+  modal: { box: box, dia: dia }
+  frame: [reflexive, transitive, symmetric]
+  max_worlds: 3
+  max_atoms: 3
+  sound_only: true
+  semantic_source: { ref: Wan98, where: "Tablas VII y VIII, p. 98" }
+scope:
+  es: "LS5: (⇒□)₀ y (□⇒)₀ [Wan98 p. 5]. Marco: relación de equivalencia. Contexto lateral y refutador como en K (no certificado)."
+  en: "LS5: (⇒□)₀ and (□⇒)₀ [Wan98 p. 5]. Frame: equivalence relation. Lateral context and refuter as in K (not certified)."
+  fragment: true
+  omitted: ["cuantificadores"]
+  missing_sources: ["Kripke 1963", "Ohnishi y Matsumoto 1957-59"]
+---
+cqent: 1
+kind: logic
+id: modal-s5d
+name: { es: "S5 con ◇ primitivo", en: "S5 with primitive ◇" }
+sources:
+  - { ref: Wan98, where: "§1.2, p. 5 (reglas (⇒◇)₀ y (◇⇒)₀)" }
+language:
+  connectives: [neg, and, or, imp, box, dia]
+  abbreviations: { box: "¬◇¬A" }
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s, gentzen-2s, modal-rules-s5d]
+switches:
+  identity: "on"
+  cut: "off"
+  weakening_left: "on"
+  weakening_right: "on"
+  contraction_left: "on"
+  contraction_right: "on"
+  exchange_left: implicit
+  exchange_right: implicit
+search: { strategy: backward, complete: false, contraction_budget: 2, depth: 30 }
+latex: { macros: { "\\K": "\\mathsf{K}" } }
+tags: [modal, stage5]
+semantics:
+  kind: kripke
+  matrix: cl2
+  modal: { box: box, dia: dia }
+  frame: [reflexive, transitive, symmetric]
+  max_worlds: 3
+  max_atoms: 3
+  sound_only: true
+  semantic_source: { ref: Wan98, where: "Tablas VII y VIII, p. 98" }
+scope:
+  es: "S5 con ◇ primitivo y □A := ¬◇¬A, con (⇒◇)₀ y (◇⇒)₀ [Wan98 p. 5]. La nota 4 (p. 5) advierte que con estas reglas no se prueba la dualidad entre □ y ◇ (MOD-16, sin test). Refutador no certificado."
+  en: "S5 with primitive ◇ and □A := ¬◇¬A, with (⇒◇)₀ and (◇⇒)₀ [Wan98 p. 5]. Note 4 (p. 5) warns that these rules do not prove the duality of □ and ◇ (MOD-16, no test). Uncertified refuter."
+  fragment: true
+  omitted: ["cuantificadores"]
+  missing_sources: ["Kripke 1963", "Ohnishi y Matsumoto 1957-59"]

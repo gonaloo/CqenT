@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# CL^M: classical logic with multiplicative → and ⊥, with weakening and contraction and an eliminable Cut
+# [TB25 §5.2.4.3, p. 182 (Rubin et al.)]. R⊥ is eliminable (replaceable by RW). Id «CLM→» of the plan.
+cqent: 1
+kind: logic
+id: cl-m
+name: { es: "CL^M (clásica con → multiplicativa)", en: "CL^M (classical with multiplicative →)" }
+sources:
+  - { ref: TB25, where: "§5.2.4.3, p. 182 (Rubin et al.)" }
+language:
+  connectives: [imp]
+  constants: [bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "on"
+  weakening_right: "on"
+  contraction_left: "on"
+  contraction_right: "on"
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "L⊥", latex: "L\\bot" },
+      conclusion: "⊥ ⇒", source: { ref: TB25, where: "p. 182" } }
+  - { id: bot_R, connective: bot, role: operational, invertible: true, label: { unicode: "R⊥", latex: "R\\bot" },
+      premises: ["Γ ⇒ Δ"], conclusion: "Γ ⇒ ⊥, Δ", source: { ref: TB25, where: "p. 182" } }
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "R→", latex: "R\\to" },
+      premises: ["Γ, A ⇒ B, Δ"], conclusion: "Γ ⇒ A → B, Δ", source: { ref: TB25, where: "p. 182" } }
+  - { id: imp_L, connective: imp, role: operational, label: { unicode: "L→", latex: "L\\to" },
+      premises: ["Γ ⇒ A, Δ", "Π, B ⇒ Σ"], conclusion: "Γ, Π, A → B ⇒ Δ, Σ", source: { ref: TB25, where: "p. 182" } }
+admissible:
+  - { rule: cut_split, source: { ref: TB25, where: "p. 182 (Cut is eliminable)" } }
+semantics:
+  kind: standard
+  matrix: cl2
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+  sound_only: true
+search: { strategy: backward, complete: false, contraction_budget: 2, depth: 40,
+  incomplete_source: "weakening and contraction are primitive: the backward search is bounded" }
+latex: { macros: { "\\CLM": "\\mathbf{CL}^{M}" } }
+tags: [classical, implication-falsum, tanda1]

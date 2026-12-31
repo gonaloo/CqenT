@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The paraconsistent hierarchy of da Costa [dC74 sec. 1.1, pp. 498-501]: C1, C2, C3 (instances of
+# Cn, 1 < n < omega) and C_omega, in Hilbert form (theorem-only, V22). The schemas are in
+# logics/rulesets/hilbert-dc74.yaml. The consistency operator A° := ¬(A ∧ ¬A) is the abbreviation
+# `cons`; conjunction is written & as in the source. The facts of dC74 Thm. 2 that use the
+# equivalence ∼ stay pending (the source does not define it in the pages read).
+cqent: 1
+kind: logic
+id: c1
+name: { es: "C₁ (da Costa, Hilbert)", en: "C₁ (da Costa, Hilbert)" }
+sources:
+  - { ref: dC74, where: "sec. 1.1, pp. 498-499: postulates (1)-(15)" }
+language:
+  connectives: [imp, and, or, neg, cons]
+  display: { and: "&" }
+  abbreviations: { cons: { params: [A], body: "¬(A ∧ ¬A)" } }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp, dc74-positive, dc74-c1]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor; C₁ proposicional como sistema de teoremas. La fuente es expositiva («ni rigurosa ni completa», p. 497)."
+  en: "Verifier and Constructor only; propositional C₁ as a system of theorems. The source is expository (neither rigorous nor complete, p. 497)."
+  fragment: true
+  omitted: ["cálculos de predicados C*ₙ y C=ₙ", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, paraconsistent, stage1]
+---
+cqent: 1
+kind: logic
+id: c2
+name: { es: "C₂ (da Costa, Hilbert)", en: "C₂ (da Costa, Hilbert)" }
+sources:
+  - { ref: dC74, where: "sec. 1.1, p. 500: Cn with n = 2 (postulates (1)-(11), (12₂)-(15₂))" }
+language:
+  connectives: [imp, and, or, neg, cons]
+  display: { and: "&" }
+  abbreviations: { cons: { params: [A], body: "¬(A ∧ ¬A)" } }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp, dc74-positive, dc74-c2]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor; el caso n = 2 de la familia Cₙ (la fuente da el esquema general para 1 < n < ω)."
+  en: "Verifier and Constructor only; the case n = 2 of the family Cₙ (the source gives the general schema for 1 < n < ω)."
+  fragment: true
+  omitted: ["los demás Cₙ (n ≥ 4)", "cálculos de predicados", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, paraconsistent, stage1]
+---
+cqent: 1
+kind: logic
+id: c3
+name: { es: "C₃ (da Costa, Hilbert)", en: "C₃ (da Costa, Hilbert)" }
+sources:
+  - { ref: dC74, where: "sec. 1.1, p. 500: Cn with n = 3 (postulates (1)-(11), (12₃)-(15₃))" }
+language:
+  connectives: [imp, and, or, neg, cons]
+  display: { and: "&" }
+  abbreviations: { cons: { params: [A], body: "¬(A ∧ ¬A)" } }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp, dc74-positive, dc74-c3]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor; el caso n = 3 de la familia Cₙ."
+  en: "Verifier and Constructor only; the case n = 3 of the family Cₙ."
+  fragment: true
+  omitted: ["los demás Cₙ (n ≥ 4)", "cálculos de predicados", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, paraconsistent, stage1]
+---
+cqent: 1
+kind: logic
+id: c-omega
+name: { es: "C_ω (da Costa, Hilbert)", en: "C_ω (da Costa, Hilbert)" }
+sources:
+  - { ref: dC74, where: "sec. 1.1, p. 501: C_omega = postulates (1)-(11)" }
+language:
+  connectives: [imp, and, or, neg]
+  display: { and: "&" }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp, dc74-positive]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor; C_ω proposicional como sistema de teoremas."
+  en: "Verifier and Constructor only; propositional C_ω as a system of theorems."
+  fragment: true
+  omitted: ["cálculos de predicados", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, paraconsistent, stage1]

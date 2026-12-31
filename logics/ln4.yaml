@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The Lukasiewicz logics L4 and L5 by their semantics [TB25 Def. 5.3.1, p. 189]: the sequent
+# G => D is satisfied by v when the sum (capped at 1) of the values of the negated members of G and of
+# the members of D is 1. The matrices ln4 and ln5 are generated (scripts/gen-matrices.mjs). Semantics only:
+# the source gives the axioms of the calculus for L3 and refers the rest to Prijatelj 1996 (not in the
+# library). Contexts are multisets: the number of copies matters.
+cqent: 1
+kind: logic
+id: ln4
+name: { es: "Ł₄ (Łukasiewicz de cuatro valores)", en: "Ł₄ (four-valued Lukasiewicz)" }
+sources:
+  - { ref: TB25, where: "sec. 5.3.1.1, Def. 5.3.1, p. 189" }
+language:
+  connectives: [neg, and, or, imp, aimp, tensor, par]
+  constants: []
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset }
+semantics:
+  kind: fold
+  matrix: ln4
+  items: { left: "¬A" }
+  fold: par
+  empty: bot
+  conditions:
+    - { if: ["0"], then: ["1"] }
+    - { if: ["1/3"], then: ["2/3", "1"] }
+    - { if: ["2/3"], then: ["1/3", "2/3", "1"] }
+  exact: true
+  semantic_source: { ref: TB25, where: "Def. 5.3.1" }
+scope:
+  es: "Solo semántica. El cálculo de Ł_n con n > 3 no está en la fuente (remite a Prijatelj 1996)."
+  en: "Semantics only. The calculus of Ł_n for n > 3 is not in the source (it refers to Prijatelj 1996)."
+  fragment: true
+  omitted: ["cálculo de secuentes"]
+  missing_sources: ["Prijatelj 1996"]
+tags: [matrix, luk]
+---
+cqent: 1
+kind: logic
+id: ln5
+name: { es: "Ł₅ (Łukasiewicz de cinco valores)", en: "Ł₅ (five-valued Lukasiewicz)" }
+sources:
+  - { ref: TB25, where: "sec. 5.3.1.1, Def. 5.3.1, p. 189" }
+language:
+  connectives: [neg, and, or, imp, aimp, tensor, par]
+  constants: []
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset }
+semantics:
+  kind: fold
+  matrix: ln5
+  items: { left: "¬A" }
+  fold: par
+  empty: bot
+  conditions:
+    - { if: ["0"], then: ["1"] }
+    - { if: ["1/4"], then: ["3/4", "1"] }
+    - { if: ["½"], then: ["½", "3/4", "1"] }
+    - { if: ["3/4"], then: ["1/4", "½", "3/4", "1"] }
+  exact: true
+  semantic_source: { ref: TB25, where: "Def. 5.3.1" }
+scope:
+  es: "Solo semántica. El cálculo de Ł_n con n > 3 no está en la fuente (remite a Prijatelj 1996)."
+  en: "Semantics only. The calculus of Ł_n for n > 3 is not in the source (it refers to Prijatelj 1996)."
+  fragment: true
+  omitted: ["cálculo de secuentes"]
+  missing_sources: ["Prijatelj 1996"]
+tags: [matrix, luk]

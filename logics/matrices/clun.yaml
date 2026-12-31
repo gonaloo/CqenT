@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# CLuN as a non-deterministic matrix: values f < t, designated {t}. and, or, imp are classical;
+# neg f = {t} and neg t = {t, f}.
+cqent: 1
+kind: matrix
+id: clun
+name: "CLuN (two-valued Nmatrix)"
+nondeterministic: true
+domain: ["f", "t"]
+ops:
+  neg: [[1], [0, 1]]
+  and: [[[0], [0]], [[0], [1]]]
+  or: [[[0], [1]], [[1], [1]]]
+  imp: [[[1], [1]], [[0], [1]]]
+source: { ref: AL05, where: "Def. 3.5, p. 247" }

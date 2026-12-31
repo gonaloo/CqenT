@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Metasequent calculus of French [Fre22 §2]: the structural rules (external p. 1455, internal p. 1456) and the
+# operational rules of introduction, active in the conclusion (c) and in the premises (p) [p. 1457]. A metasequent
+# `Σ ⇒ σ` is `[Ξ] ⇒₁ [σ]` of level 1 with ONE conclusion; the sequents `Γ ⇒ Δ` inside are the `[Γ ≻ Δ]` of the
+# source. The source works with multisets; the project's `meta` format uses SETS (D15), so the external CONTR and
+# the four internal contractions (derivable, Thm. 1) have no instance and are not listed.
+# `Ξ` is a context of sequents, `Γ Δ …` contexts of formulas, `σ` a sequent. The rules with two independent
+# contexts (DIL, CUT, CASES) are not used by the search (Thms. 9-10: Cut and CASES are admissible in M*+).
+cqent: 1
+kind: ruleset
+id: french22-m
+format: meta
+context_compat: [set]
+rules:
+  - { id: id_ext, role: axiom, structural: { kind: identity }, label: { unicode: "ID", latex: "\\mathrm{ID}" },
+      conclusion: "[σ] ⇒₁ [σ]", source: { ref: Fre22, where: "p. 1455" } }
+  - { id: dil_ext, role: structural, search: false, label: { unicode: "DIL", latex: "\\mathrm{DIL}" },
+      premises: ["[Ξ] ⇒₁ [σ]"], conclusion: "[Ξ ; Ξ′] ⇒₁ [σ]", source: { ref: Fre22, where: "p. 1455" } }
+  - { id: cut_ext, role: structural, search: false, structural: { kind: cut }, label: { unicode: "CUT", latex: "\\mathrm{CUT}" },
+      premises: ["[Ξ] ⇒₁ [σ]", "[σ ; Ξ′] ⇒₁ [σ′]"], conclusion: "[Ξ ; Ξ′] ⇒₁ [σ′]", source: { ref: Fre22, where: "p. 1455" } }
+  - { id: dil_int, role: structural, search: false, label: { unicode: "Dil", latex: "\\mathrm{Dil}" },
+      premises: ["[Ξ] ⇒₁ [Γ ⇒ Δ]"], conclusion: "[Ξ] ⇒₁ [Γ, Γ′ ⇒ Δ, Δ′]", source: { ref: Fre22, where: "p. 1456" } }
+  - { id: cases, role: structural, search: false, label: { unicode: "CASES", latex: "\\mathrm{CASES}" },
+      premises: ["[Ξ ; Γ ⇒ Δ] ⇒₁ [σ]", "[Ξ′ ; Γ′ ⇒ Δ′] ⇒₁ [σ]"], conclusion: "[Ξ ; Ξ′ ; Γ, Γ′ ⇒ Δ, Δ′] ⇒₁ [σ]",
+      source: { ref: Fre22, where: "p. 1456" } }
+  # conclusion-active introduction [p. 1457]
+  - { id: and_R_c, role: operational, connective: and, label: { unicode: "(∧R)c", latex: "(\\wedge R)_{c}" },
+      premises: ["[Ξ] ⇒₁ [Γ ⇒ Δ, A]", "[Ξ] ⇒₁ [Γ ⇒ Δ, B]"], conclusion: "[Ξ] ⇒₁ [Γ ⇒ Δ, A ∧ B]", source: { ref: Fre22, where: "p. 1457" } }
+  - { id: and_L_c, role: operational, connective: and, label: { unicode: "(∧L)c", latex: "(\\wedge L)_{c}" },
+      premises: ["[Ξ] ⇒₁ [Γ, A, B ⇒ Δ]"], conclusion: "[Ξ] ⇒₁ [Γ, A ∧ B ⇒ Δ]", source: { ref: Fre22, where: "p. 1457" } }
+  - { id: or_R_c, role: operational, connective: or, label: { unicode: "(∨R)c", latex: "(\\vee R)_{c}" },
+      premises: ["[Ξ] ⇒₁ [Γ ⇒ Δ, A, B]"], conclusion: "[Ξ] ⇒₁ [Γ ⇒ Δ, A ∨ B]", source: { ref: Fre22, where: "p. 1457" } }
+  - { id: or_L_c, role: operational, connective: or, label: { unicode: "(∨L)c", latex: "(\\vee L)_{c}" },
+      premises: ["[Ξ] ⇒₁ [Γ, A ⇒ Δ]", "[Ξ] ⇒₁ [Γ, B ⇒ Δ]"], conclusion: "[Ξ] ⇒₁ [Γ, A ∨ B ⇒ Δ]", source: { ref: Fre22, where: "p. 1457" } }
+  - { id: neg_R_c, role: operational, connective: neg, label: { unicode: "(¬R)c", latex: "(\\neg R)_{c}" },
+      premises: ["[Ξ] ⇒₁ [Γ, A ⇒ Δ]"], conclusion: "[Ξ] ⇒₁ [Γ ⇒ Δ, ¬A]", source: { ref: Fre22, where: "p. 1457" } }
+  - { id: neg_L_c, role: operational, connective: neg, label: { unicode: "(¬L)c", latex: "(\\neg L)_{c}" },
+      premises: ["[Ξ] ⇒₁ [Γ ⇒ Δ, A]"], conclusion: "[Ξ] ⇒₁ [Γ, ¬A ⇒ Δ]", source: { ref: Fre22, where: "p. 1457" } }
+  # premise-active introduction [p. 1457]
+  - { id: and_R_p, role: operational, connective: and, label: { unicode: "(∧R)p", latex: "(\\wedge R)_{p}" },
+      premises: ["[Ξ ; Γ ⇒ Δ, A ; Γ ⇒ Δ, B] ⇒₁ [σ]"], conclusion: "[Ξ ; Γ ⇒ Δ, A ∧ B] ⇒₁ [σ]", source: { ref: Fre22, where: "p. 1457" } }
+  - { id: and_L_p, role: operational, connective: and, label: { unicode: "(∧L)p", latex: "(\\wedge L)_{p}" },
+      premises: ["[Ξ ; Γ, A, B ⇒ Δ] ⇒₁ [σ]"], conclusion: "[Ξ ; Γ, A ∧ B ⇒ Δ] ⇒₁ [σ]", source: { ref: Fre22, where: "p. 1457" } }
+  - { id: or_R_p, role: operational, connective: or, label: { unicode: "(∨R)p", latex: "(\\vee R)_{p}" },
+      premises: ["[Ξ ; Γ ⇒ Δ, A, B] ⇒₁ [σ]"], conclusion: "[Ξ ; Γ ⇒ Δ, A ∨ B] ⇒₁ [σ]", source: { ref: Fre22, where: "p. 1457" } }
+  - { id: or_L_p, role: operational, connective: or, label: { unicode: "(∨L)p", latex: "(\\vee L)_{p}" },
+      premises: ["[Ξ ; Γ, A ⇒ Δ ; Γ, B ⇒ Δ] ⇒₁ [σ]"], conclusion: "[Ξ ; Γ, A ∨ B ⇒ Δ] ⇒₁ [σ]", source: { ref: Fre22, where: "p. 1457" } }
+  - { id: neg_R_p, role: operational, connective: neg, label: { unicode: "(¬R)p", latex: "(\\neg R)_{p}" },
+      premises: ["[Ξ ; Γ, A ⇒ Δ] ⇒₁ [σ]"], conclusion: "[Ξ ; Γ ⇒ Δ, ¬A] ⇒₁ [σ]", source: { ref: Fre22, where: "p. 1457" } }
+  - { id: neg_L_p, role: operational, connective: neg, label: { unicode: "(¬L)p", latex: "(\\neg L)_{p}" },
+      premises: ["[Ξ ; Γ ⇒ Δ, A] ⇒₁ [σ]"], conclusion: "[Ξ ; Γ, ¬A ⇒ Δ] ⇒₁ [σ]", source: { ref: Fre22, where: "p. 1457" } }

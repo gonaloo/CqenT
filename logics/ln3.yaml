@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The three-valued Lukasiewicz logic L3: affine logic LA (LL + weakening) plus the bounded contraction
+# rules and the five axioms (a)-(e) of [TB25 sec. 5.3.1.1, pp. 187-189]. The connectives are those of
+# Def. 5.3.1: neg, tensor (the source's o), par (the source's +), and / or (min / max), imp (the arrow of
+# Lukasiewicz, shown ->) and aimp (the additive conditional, shown ⊃). In a sequent a power A^n is n copies of A.
+#
+# DERIVED CALCULUS [D]. The printed contraction rule LC^n (n copies in n-1) "determines L_{n+1}" in
+# TB25 p. 188; with the matrix of Def. 5.3.1 that index is off by one (the rule 2 -> 1 is not sound for
+# L3: p, p => p o p is valid, p => p o p is not, with p = 1/2). The sound rule for L_k contracts k copies
+# in k-1 (L3: 3 -> 2), as in [Pao02 Def. 2.17, p. 63]. The soundness and the completeness of the calculus
+# are not proved in the source (it refers to Prijatelj 1996, which is not in the library): see
+# docs/fichas/matrices-varias.md (MAT-LN-09) and the derived tests.
+cqent: 1
+kind: logic
+id: ln3
+name: { es: "Ł₃ (Łukasiewicz trivaluada; cálculo derivado)", en: "Ł₃ (three-valued Lukasiewicz; derived calculus)" }
+sources:
+  - { ref: TB25, where: "sec. 5.3.1.1, pp. 187-189: Def. 5.3.1, axioms (a)-(e), rules LCⁿ and RCⁿ (index corrected)" }
+  - { ref: Pao02, where: "Def. 2.17, p. 63: (n+1) copies contracted into n gives L_{n+1}" }
+language:
+  connectives: [neg, and, or, imp, aimp, tensor, par]
+  constants: []
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s, gentzen-2s, linear-2s]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "on"
+  weakening_right: "on"
+  contraction_left: { bound: 2 }
+  contraction_right: { bound: 2 }
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  # imp_L and imp_R of the ruleset gentzen-2s (which it reads with the glyphs of connectives.yaml, where ⊃ is imp)
+  # are stated again here with the glyph → and this logic's own labels. Since P1.3b this is no longer needed
+  # to avoid the glyph trap (the first form of the decision of P1.4).
+  - { id: imp_L, connective: imp, role: operational, label: { unicode: "→L", latex: "\\rightarrow L" },
+      premises: ["Γ ⇒ Δ, A", "B, Π ⇒ Σ"], conclusion: "A → B, Γ, Π ⇒ Δ, Σ",
+      source: { ref: Pao02, where: "Def. 2.4, p. 44" } }
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "→R", latex: "\\rightarrow R" },
+      premises: ["A, Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A → B",
+      source: { ref: Pao02, where: "Def. 2.4, p. 44" } }
+  - { id: ax_a, role: axiom, label: { unicode: "(a)", latex: "\\mathrm{(a)}" },
+      conclusion: "((A ∧ ¬A) ⅋ (A ∧ ¬A)) ∧ (¬B ⊗ ¬B) ⇒ (((A ∨ B) ∧ ¬(A ∨ B)) ⅋ ((A ∨ B) ∧ ¬(A ∨ B)))",
+      source: { ref: TB25, where: "p. 188, axiom (a)" } }
+  - { id: ax_b, role: axiom, label: { unicode: "(b)", latex: "\\mathrm{(b)}" },
+      conclusion: "((A ∧ ¬A) ⅋ (A ∧ ¬A)) ∧ ((B ∧ ¬B) ⅋ (B ∧ ¬B)) ⇒ (((A ∨ B) ∧ ¬(A ∨ B)) ⅋ ((A ∨ B) ∧ ¬(A ∨ B)))",
+      source: { ref: TB25, where: "p. 188, axiom (b)" } }
+  - { id: ax_c, role: axiom, label: { unicode: "(c)", latex: "\\mathrm{(c)}" },
+      conclusion: "((A ∧ ¬A) ⅋ (A ∧ ¬A)) ⊗ (¬B ⊗ ¬B) ⇒ (((A ⅋ B) ∧ ¬(A ⅋ B)) ⅋ ((A ⅋ B) ∧ ¬(A ⅋ B)))",
+      source: { ref: TB25, where: "p. 188, axiom (c)" } }
+  - { id: ax_d, role: axiom, label: { unicode: "(d)", latex: "\\mathrm{(d)}" },
+      conclusion: "((A ∧ ¬A) ⅋ (A ∧ ¬A)) ⊗ ((B ∧ ¬B) ⅋ (B ∧ ¬B)) ⇒ A ⅋ B",
+      source: { ref: TB25, where: "p. 188, axiom (d)" } }
+  - { id: ax_e, role: axiom, when: ["atom(P)"], label: { unicode: "(e)", latex: "\\mathrm{(e)}" },
+      conclusion: "⇒ ((P ⊗ P) ∨ (((P ∧ ¬P) ⅋ (P ∧ ¬P)) ⊗ ((P ∧ ¬P) ⅋ (P ∧ ¬P)))) ∨ (¬P ⊗ ¬P)",
+      source: { ref: TB25, where: "p. 188, axiom (e)" } }
+semantics:
+  kind: fold
+  matrix: l3
+  items: { left: "¬A" }
+  fold: par
+  empty: bot
+  conditions:
+    - { if: ["0"], then: ["1"] }
+    - { if: ["½"], then: ["½", "1"] }
+  exact: true
+  semantic_source: { ref: TB25, where: "Def. 5.3.1" }
+search:
+  complete: false
+  incomplete_source: "TB25 refers the soundness and completeness of the L3 calculus to Prijatelj 1996 (not in the library); the calculus is the project's derived reconstruction"
+scope:
+  es: "Cálculo derivado [D]: contracción acotada 3→2 (la fuente imprime 2→1: errata de índice) y axiomas (a)-(e). Sin reglas para ⊃ ni constantes (la Def. 5.3.1 no les da valor). Corrección y completitud no probadas en la fuente (Prijatelj 1996). Errata del índice: docs/errata-matrices.md."
+  en: "Derived calculus [D]: bounded contraction 3→2 (the source prints 2→1: an index erratum) and axioms (a)-(e). No rules for ⊃ and no constants (Def. 5.3.1 gives them no value). Soundness and completeness are not proved in the source (Prijatelj 1996). Index erratum: docs/errata-matrices.md."
+  fragment: true
+  omitted: ["reglas de ⊃", "constantes 1, ⊥, 0, ⊤"]
+  missing_sources: ["Prijatelj 1996"]
+latex: { macros: { "\\Luk": "\\mathsf{\\L}" } }
+tags: [substructural, luk, derived]

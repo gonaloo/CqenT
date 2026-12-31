@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# 3SK: three-sided sequent calculus for strong Kleene with the disjunctive reading [TB25 chapter 4,
+# Defs. 4.5.1-4.5.4, pp. 141-142, after R12 §4.2]. A sequent `Γ | Σ | Δ` is satisfied by a valuation
+# when some formula of Γ takes value 0, or some formula of Σ takes ½, or some formula of Δ takes 1.
+# Contexts are sets (decision D15). The conditional is the abbreviation ¬A ∨ B (decision D14);
+# the sources give no rules for it. The three Cuts are listed but never used by the search (their
+# cut formula is not determined by the conclusion); whether they are admissible in the
+# propositional fragment is open (docs/fichas/metainferencial-calculos.md, doubt D14).
+# The presentations st-3sk, ts-3sk, lp-3sk and k3-3sk add the encoding of [TB25 Def. 4.5.5].
+cqent: 1
+kind: logic
+id: 3sk
+name: { es: "3SK (tres lados, Kleene fuerte)", en: "3SK (three-sided, strong Kleene)" }
+sources:
+  - { ref: TB25, where: "Defs. 4.5.1-4.5.4, pp. 141-142" }
+  - { ref: R12, where: "§4.2, Def. 4.1" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  abbreviations: { imp: "¬A ∨ B" }
+sequent: { format: three-sided, context: set }
+include: [3sk]
+semantics:
+  kind: three-sided
+  matrix: sk
+  slots: { zero: ["0"], half: ["½"], one: ["1"] }
+search:
+  strategy: backward
+  complete: false
+  depth: 100
+  incomplete_source: >-
+    TB25 p. 142 refers to R12 for completeness; R12 Thm. 5.3 uses Cut. No source proves that
+    3SK without Cut is complete for strong Kleene (doubt D14).
+tags: [kleene, calculus, metainferential, three-sided]

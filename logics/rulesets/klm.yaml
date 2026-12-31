@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The five primitive rules of the cumulative system C [KLM90 Def. 1, rules (1)-(5), pp. 10-12] on
+# conditional assertions `A |∼ B` (one formula on each side, V22). `valid(A ⇒ B)` is the classical
+# side condition ⊨ A → B, decided by truth tables over all valuations (V27: no restricted universe).
+# The stronger systems add their rules in logics/klm.yaml. LLE, RW and Cut have a formula that is not in
+# the conclusion: the kernel checks the substitution; the backward search uses Cut only when it derives
+# from hypotheses (core/search/hyp.ts) and never uses LLE or RW.
+cqent: 1
+kind: ruleset
+id: klm
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: ref, role: axiom, structural: { kind: identity },
+      label: { unicode: "Ref", latex: "\\mathrm{Ref}" }, conclusion: "A |∼ A",
+      source: { ref: KLM90, where: "Def. 1, rule (1), p. 11" } }
+  - { id: lle, role: operational, label: { unicode: "LLE", latex: "\\mathrm{LLE}" },
+      premises: ["A |∼ C"], conclusion: "B |∼ C", when: ["valid(A ⇒ B)", "valid(B ⇒ A)"],
+      source: { ref: KLM90, where: "Def. 1, rule (2), p. 11" } }
+  - { id: rw, role: operational, label: { unicode: "RW", latex: "\\mathrm{RW}" },
+      premises: ["C |∼ A"], conclusion: "C |∼ B", when: ["valid(A ⇒ B)"],
+      source: { ref: KLM90, where: "Def. 1, rule (3), p. 11" } }
+  - { id: cut, role: structural, structural: { kind: cut }, connective: and,
+      label: { unicode: "Cut", latex: "\\mathrm{Cut}" },
+      premises: ["A ∧ B |∼ C", "A |∼ B"], conclusion: "A |∼ C",
+      source: { ref: KLM90, where: "Def. 1, rule (4), p. 12" } }
+  - { id: cm, role: operational, connective: and, label: { unicode: "CM", latex: "\\mathrm{CM}" },
+      premises: ["A |∼ B", "A |∼ C"], conclusion: "A ∧ B |∼ C",
+      source: { ref: KLM90, where: "Def. 1, rule (5), p. 12" } }

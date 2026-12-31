@@ -1,0 +1,129 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Rulesets of the display calculi of Wansing [Wan98] ch. 11 (P5.3c): DL3 (Def. 11.3, p. 179), DS5 (Def. 11.7, p. 181)
+# and DLC (Def. 11.12, p. 183). DL3 has two families of structure composition: the intensional ∘ᵢ
+# (dsp_comp_i) and the combinatorial ∘ᶜ (dsp_comp_c), with common unit I and star *.
+# (I) of chapter 11 is only (I±)ll and (I±)rl (p. 178, docs/fichas/display.md C3.2); DLC adds (r.3) [D].
+# DS5 and DLC use the bullet • (Wan98 ch. 11, p. 178): the variants of (MN) of chapter 11 are
+# not the (MN) of Table III (docs/fichas/display.md, doubt 6). Reductions run with `search: false`.
+---
+cqent: 1
+kind: ruleset
+id: w11-dl3
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: id, role: axiom, structural: { kind: identity }, label: { unicode: "Id", latex: "\\mathrm{Id}" }, conclusion: "P ⇒ P", when: ["atom(P)"], source: { ref: Wan98, where: "Def. 11.3, p. 179 (identity for atoms)" } }
+  - { id: cut, role: structural, structural: { kind: cut }, search: false, label: { unicode: "Cut", latex: "\\mathrm{Cut}" }, premises: ["X ⇒ A", "A ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Wan98, where: "Def. 11.3, p. 179" } }
+  - { id: dp1i, label: { unicode: "dp₁ᵢ", latex: "\\mathrm{dp}_{1i}" }, equivalent: ["X ∘ᵢ Y ⇒ Z", "X ⇒ Z ∘ᵢ *Y", "Y ⇒ *X ∘ᵢ Z"], source: { ref: Wan98, where: "p. 175, rule (1.1)" } }
+  - { id: dp2i, label: { unicode: "dp₂ᵢ", latex: "\\mathrm{dp}_{2i}" }, equivalent: ["X ⇒ Y ∘ᵢ Z", "X ∘ᵢ *Z ⇒ Y", "*Y ∘ᵢ X ⇒ Z"], source: { ref: Wan98, where: "p. 175, rule (2.1)" } }
+  - { id: dp1c, label: { unicode: "dp₁ᶜ", latex: "\\mathrm{dp}_{1c}" }, equivalent: ["X ∘ᶜ Y ⇒ Z", "X ⇒ Z ∘ᶜ *Y", "Y ⇒ *X ∘ᶜ Z"], source: { ref: Wan98, where: "p. 175, rule (1.2)" } }
+  - { id: dp2c, label: { unicode: "dp₂ᶜ", latex: "\\mathrm{dp}_{2c}" }, equivalent: ["X ⇒ Y ∘ᶜ Z", "X ∘ᶜ *Z ⇒ Y", "*Y ∘ᶜ X ⇒ Z"], source: { ref: Wan98, where: "p. 175, rule (2.2)" } }
+  - { id: dp3, label: { unicode: "dp₃", latex: "\\mathrm{dp}_3" }, equivalent: ["X ⇒ Y", "*Y ⇒ *X", "X ⇒ **Y"], source: { ref: Wan98, where: "p. 175, rule (3)" } }
+  - { id: neg_R, role: operational, connective: neg, label: { unicode: "⇒¬", latex: "{\\Rightarrow}\\neg" }, premises: ["X ⇒ *A"], conclusion: "X ⇒ ¬A", source: { ref: Wan98, where: "Table II, p. 38, with Def. 11.3" } }
+  - { id: neg_L, role: operational, connective: neg, label: { unicode: "¬⇒", latex: "\\neg{\\Rightarrow}" }, premises: ["*A ⇒ X"], conclusion: "¬A ⇒ X", source: { ref: Wan98, where: "Table II, p. 38, with Def. 11.3" } }
+  - { id: imp_R, role: operational, connective: imp, label: { unicode: "⇒⊃", latex: "{\\Rightarrow}\\supset" }, premises: ["X ∘ᵢ A ⇒ B"], conclusion: "X ⇒ A ⊃ B", source: { ref: Wan98, where: "Table II, p. 38, with ∘ᵢ (p. 177)" } }
+  - { id: imp_L, role: operational, connective: imp, label: { unicode: "⊃⇒", latex: "\\supset{\\Rightarrow}" }, premises: ["X ⇒ A", "B ⇒ Y"], conclusion: "A ⊃ B ⇒ *X ∘ᵢ Y", source: { ref: Wan98, where: "Table II, p. 38, with ∘ᵢ (p. 177)" } }
+  - { id: and_R, role: operational, connective: and, label: { unicode: "⇒∧", latex: "{\\Rightarrow}\\wedge" }, premises: ["X ⇒ A", "X ⇒ B"], conclusion: "X ⇒ A ∧ B", source: { ref: Wan98, where: "p. 177 (combinatorial ∧)" } }
+  - { id: and_L1, role: operational, connective: and, label: { unicode: "∧⇒₁", latex: "\\wedge{\\Rightarrow}_1" }, premises: ["A ⇒ X"], conclusion: "A ∧ B ⇒ X", source: { ref: Wan98, where: "p. 177 (combinatorial ∧)" } }
+  - { id: and_L2, role: operational, connective: and, label: { unicode: "∧⇒₂", latex: "\\wedge{\\Rightarrow}_2" }, premises: ["B ⇒ X"], conclusion: "A ∧ B ⇒ X", source: { ref: Wan98, where: "p. 177 (combinatorial ∧)" } }
+  - { id: or_R1, role: operational, connective: or, label: { unicode: "⇒∨₁", latex: "{\\Rightarrow}\\vee_1" }, premises: ["X ⇒ A"], conclusion: "X ⇒ A ∨ B", source: { ref: Wan98, where: "p. 177 (combinatorial ∨)" } }
+  - { id: or_R2, role: operational, connective: or, label: { unicode: "⇒∨₂", latex: "{\\Rightarrow}\\vee_2" }, premises: ["X ⇒ B"], conclusion: "X ⇒ A ∨ B", source: { ref: Wan98, where: "p. 177 (combinatorial ∨)" } }
+  - { id: or_L, role: operational, connective: or, label: { unicode: "∨⇒", latex: "\\vee{\\Rightarrow}" }, premises: ["A ⇒ X", "B ⇒ X"], conclusion: "A ∨ B ⇒ X", source: { ref: Wan98, where: "p. 177 (combinatorial ∨)" } }
+  - { id: Ip_lli, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I+)ᵢll", latex: "(\\mathrm{I}{+})_{ll}" }, premises: ["X ⇒ Z"], conclusion: "I ∘ᵢ X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with Def. 11.3" } }
+  - { id: Ip_rli, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I+)ᵢrl", latex: "(\\mathrm{I}{+})_{rl}" }, premises: ["X ⇒ Z"], conclusion: "X ⇒ I ∘ᵢ Z", source: { ref: Wan98, where: "Table III, p. 39, with Def. 11.3" } }
+  - { id: Im_lli, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I−)ᵢll", latex: "(\\mathrm{I}{-})_{ll}" }, premises: ["I ∘ᵢ X ⇒ Z"], conclusion: "X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with Def. 11.3" } }
+  - { id: Im_rli, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I−)ᵢrl", latex: "(\\mathrm{I}{-})_{rl}" }, premises: ["X ⇒ I ∘ᵢ Z"], conclusion: "X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with Def. 11.3" } }
+  - { id: Ip_llc, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I+)ᶜll", latex: "(\\mathrm{I}{+})_{ll}" }, premises: ["X ⇒ Z"], conclusion: "I ∘ᶜ X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with Def. 11.3" } }
+  - { id: Ip_rlc, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I+)ᶜrl", latex: "(\\mathrm{I}{+})_{rl}" }, premises: ["X ⇒ Z"], conclusion: "X ⇒ I ∘ᶜ Z", source: { ref: Wan98, where: "Table III, p. 39, with Def. 11.3" } }
+  - { id: Im_llc, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I−)ᶜll", latex: "(\\mathrm{I}{-})_{ll}" }, premises: ["I ∘ᶜ X ⇒ Z"], conclusion: "X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with Def. 11.3" } }
+  - { id: Im_rlc, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I−)ᶜrl", latex: "(\\mathrm{I}{-})_{rl}" }, premises: ["X ⇒ I ∘ᶜ Z"], conclusion: "X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with Def. 11.3" } }
+  - { id: P_li, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "(Pᵢ)ₗ", latex: "(\\mathrm{P}_{i})_{l}" }, premises: ["X ∘ᵢ Y ⇒ Z"], conclusion: "Y ∘ᵢ X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: P_ri, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "(Pᵢ)ᵣ", latex: "(\\mathrm{P}_{i})_{r}" }, premises: ["Z ⇒ X ∘ᵢ Y"], conclusion: "Z ⇒ Y ∘ᵢ X", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: M_lli, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(Mᵢ)ₗₗ", latex: "(\\mathrm{M}_{i})_{ll}" }, premises: ["Y ⇒ Z"], conclusion: "X ∘ᵢ Y ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: M_lri, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(Mᵢ)ₗᵣ", latex: "(\\mathrm{M}_{i})_{lr}" }, premises: ["X ⇒ Z"], conclusion: "X ∘ᵢ Y ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: M_rli, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(Mᵢ)ᵣₗ", latex: "(\\mathrm{M}_{i})_{rl}" }, premises: ["Z ⇒ Y"], conclusion: "Z ⇒ X ∘ᵢ Y", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: M_rri, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(Mᵢ)ᵣᵣ", latex: "(\\mathrm{M}_{i})_{rr}" }, premises: ["Z ⇒ X"], conclusion: "Z ⇒ X ∘ᵢ Y", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: A_l_pi, role: structural, structural: { kind: other }, search: false, label: { unicode: "(Aᵢ)ₗ→", latex: "(\\mathrm{A}_{i})_{l}" }, premises: ["X ∘ᵢ (Y ∘ᵢ W) ⇒ Z"], conclusion: "(X ∘ᵢ Y) ∘ᵢ W ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: A_l_mi, role: structural, structural: { kind: other }, search: false, label: { unicode: "(Aᵢ)ₗ←", latex: "(\\mathrm{A}_{i})_{l}" }, premises: ["(X ∘ᵢ Y) ∘ᵢ W ⇒ Z"], conclusion: "X ∘ᵢ (Y ∘ᵢ W) ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: A_r_pi, role: structural, structural: { kind: other }, search: false, label: { unicode: "(Aᵢ)ᵣ→", latex: "(\\mathrm{A}_{i})_{r}" }, premises: ["Z ⇒ X ∘ᵢ (Y ∘ᵢ W)"], conclusion: "Z ⇒ (X ∘ᵢ Y) ∘ᵢ W", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: A_r_mi, role: structural, structural: { kind: other }, search: false, label: { unicode: "(Aᵢ)ᵣ←", latex: "(\\mathrm{A}_{i})_{r}" }, premises: ["Z ⇒ (X ∘ᵢ Y) ∘ᵢ W"], conclusion: "Z ⇒ X ∘ᵢ (Y ∘ᵢ W)", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: P_lc, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "(Pᶜ)ₗ", latex: "(\\mathrm{P}_{c})_{l}" }, premises: ["X ∘ᶜ Y ⇒ Z"], conclusion: "Y ∘ᶜ X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᶜ (Def. 11.3)" } }
+  - { id: P_rc, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "(Pᶜ)ᵣ", latex: "(\\mathrm{P}_{c})_{r}" }, premises: ["Z ⇒ X ∘ᶜ Y"], conclusion: "Z ⇒ Y ∘ᶜ X", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᶜ (Def. 11.3)" } }
+  - { id: C_lc, role: structural, structural: { kind: contraction }, search: false, label: { unicode: "(Cᶜ)ₗ", latex: "(\\mathrm{C}_{c})_{l}" }, premises: ["X ∘ᶜ X ⇒ Z"], conclusion: "X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᶜ (Def. 11.3)" } }
+  - { id: C_rc, role: structural, structural: { kind: contraction }, search: false, label: { unicode: "(Cᶜ)ᵣ", latex: "(\\mathrm{C}_{c})_{r}" }, premises: ["Z ⇒ X ∘ᶜ X"], conclusion: "Z ⇒ X", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᶜ (Def. 11.3)" } }
+  - { id: M_llc, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(Mᶜ)ₗₗ", latex: "(\\mathrm{M}_{c})_{ll}" }, premises: ["Y ⇒ Z"], conclusion: "X ∘ᶜ Y ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᶜ (Def. 11.3)" } }
+  - { id: M_lrc, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(Mᶜ)ₗᵣ", latex: "(\\mathrm{M}_{c})_{lr}" }, premises: ["X ⇒ Z"], conclusion: "X ∘ᶜ Y ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᶜ (Def. 11.3)" } }
+  - { id: M_rlc, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(Mᶜ)ᵣₗ", latex: "(\\mathrm{M}_{c})_{rl}" }, premises: ["Z ⇒ Y"], conclusion: "Z ⇒ X ∘ᶜ Y", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᶜ (Def. 11.3)" } }
+  - { id: M_rrc, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(Mᶜ)ᵣᵣ", latex: "(\\mathrm{M}_{c})_{rr}" }, premises: ["Z ⇒ X"], conclusion: "Z ⇒ X ∘ᶜ Y", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᶜ (Def. 11.3)" } }
+  - { id: A_l_pc, role: structural, structural: { kind: other }, search: false, label: { unicode: "(Aᶜ)ₗ→", latex: "(\\mathrm{A}_{c})_{l}" }, premises: ["X ∘ᶜ (Y ∘ᶜ W) ⇒ Z"], conclusion: "(X ∘ᶜ Y) ∘ᶜ W ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᶜ (Def. 11.3)" } }
+  - { id: A_l_mc, role: structural, structural: { kind: other }, search: false, label: { unicode: "(Aᶜ)ₗ←", latex: "(\\mathrm{A}_{c})_{l}" }, premises: ["(X ∘ᶜ Y) ∘ᶜ W ⇒ Z"], conclusion: "X ∘ᶜ (Y ∘ᶜ W) ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᶜ (Def. 11.3)" } }
+  - { id: A_r_pc, role: structural, structural: { kind: other }, search: false, label: { unicode: "(Aᶜ)ᵣ→", latex: "(\\mathrm{A}_{c})_{r}" }, premises: ["Z ⇒ X ∘ᶜ (Y ∘ᶜ W)"], conclusion: "Z ⇒ (X ∘ᶜ Y) ∘ᶜ W", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᶜ (Def. 11.3)" } }
+  - { id: A_r_mc, role: structural, structural: { kind: other }, search: false, label: { unicode: "(Aᶜ)ᵣ←", latex: "(\\mathrm{A}_{c})_{r}" }, premises: ["Z ⇒ (X ∘ᶜ Y) ∘ᶜ W"], conclusion: "Z ⇒ X ∘ᶜ (Y ∘ᶜ W)", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᶜ (Def. 11.3)" } }
+  - { id: Mix, role: structural, structural: { kind: other }, search: false, label: { unicode: "(Mix)", latex: "(\\mathrm{Mix})" }, premises: ["I ⇒ Z ∘ᶜ (*X1 ∘ᵢ *X2 ∘ᵢ *X3 ∘ᵢ Y1 ∘ᵢ Y2 ∘ᵢ Y3) ∘ᶜ Z′", "I ⇒ Z ∘ᶜ (*X′1 ∘ᵢ *X′2 ∘ᵢ *X′3 ∘ᵢ Y′1 ∘ᵢ Y′2 ∘ᵢ Y′3) ∘ᶜ Z′"], conclusion: "I ⇒ Z ∘ᶜ (*X1 ∘ᵢ *X′1 ∘ᵢ Y1 ∘ᵢ Y′1) ∘ᶜ (*X2 ∘ᵢ *X′2 ∘ᵢ Y2 ∘ᵢ Y′2) ∘ᶜ (*X3 ∘ᵢ *X′3 ∘ᵢ Y3 ∘ᵢ Y′3) ∘ᶜ Z′", source: { ref: Wan98, where: "Def. 11.3, p. 178 (Mix)" } }
+---
+cqent: 1
+kind: ruleset
+id: w11-s5
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: MN11, role: structural, structural: { kind: other }, search: false, label: { unicode: "(MN)", latex: "(\\mathrm{MN})" }, premises: ["I ⇒ X"], conclusion: "•I ⇒ X", source: { ref: Wan98, where: "p. 178 (the (MN) of chapter 11)" } }
+  - { id: rT, role: structural, structural: { kind: other }, search: false, label: { unicode: "(rT)", latex: "(\\mathrm{rT})" }, premises: ["*•*X ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Wan98, where: "p. 178" } }
+  - { id: r4, role: structural, structural: { kind: other }, search: false, label: { unicode: "(r4)", latex: "(\\mathrm{r4})" }, premises: ["*•*X ⇒ Y"], conclusion: "*••*X ⇒ Y", source: { ref: Wan98, where: "p. 178" } }
+  - { id: rB, role: structural, structural: { kind: other }, search: false, label: { unicode: "(rB)", latex: "(\\mathrm{rB})" }, premises: ["*•*(X ∘ *•*Y) ⇒ Z"], conclusion: "Y ∘ *•*X ⇒ Z", source: { ref: Wan98, where: "p. 178" } }
+---
+cqent: 1
+kind: ruleset
+id: w11-s5-alt
+# The alternative of p. 181 for S5: (rT) and 5′ in place of (r4) and (rB). One direction only.
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: MN11, role: structural, structural: { kind: other }, search: false, label: { unicode: "(MN)", latex: "(\\mathrm{MN})" }, premises: ["I ⇒ X"], conclusion: "•I ⇒ X", source: { ref: Wan98, where: "p. 178 (the (MN) of chapter 11)" } }
+  - { id: rT, role: structural, structural: { kind: other }, search: false, label: { unicode: "(rT)", latex: "(\\mathrm{rT})" }, premises: ["*•*X ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Wan98, where: "p. 178" } }
+  - { id: r5p, role: structural, structural: { kind: other }, search: false, label: { unicode: "(5′)", latex: "(5')" }, premises: ["*•*X ⇒ Y"], conclusion: "•*•*X ⇒ Y", source: { ref: Wan98, where: "p. 181 (5′, in place of (r4) and (rB))" } }
+---
+cqent: 1
+kind: ruleset
+id: w11-lc
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: id, role: axiom, structural: { kind: identity }, label: { unicode: "Id", latex: "\\mathrm{Id}" }, conclusion: "P ⇒ P", when: ["atom(P)"], source: { ref: Wan98, where: "Def. 11.12, p. 183 (identity for atoms)" } }
+  - { id: cut, role: structural, structural: { kind: cut }, search: false, label: { unicode: "Cut", latex: "\\mathrm{Cut}" }, premises: ["X ⇒ A", "A ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Wan98, where: "Def. 11.12, p. 183" } }
+  - { id: dp1, label: { unicode: "dp₁", latex: "\\mathrm{dp}_1" }, equivalent: ["X ∘ᵢ Y ⇒ Z", "X ⇒ Z ∘ᵢ *Y", "Y ⇒ *X ∘ᵢ Z"], source: { ref: Wan98, where: "p. 175, rule (1.1)" } }
+  - { id: dp2, label: { unicode: "dp₂", latex: "\\mathrm{dp}_2" }, equivalent: ["X ⇒ Y ∘ᵢ Z", "X ∘ᵢ *Z ⇒ Y", "*Y ∘ᵢ X ⇒ Z"], source: { ref: Wan98, where: "p. 175, rule (2.1)" } }
+  - { id: dp3, label: { unicode: "dp₃", latex: "\\mathrm{dp}_3" }, equivalent: ["X ⇒ Y", "*Y ⇒ *X", "X ⇒ **Y"], source: { ref: Wan98, where: "p. 175, rule (3)" } }
+  - { id: dp4, label: { unicode: "dp₄", latex: "\\mathrm{dp}_4" }, equivalent: ["X ⇒ •Y", "•X ⇒ Y"], source: { ref: Wan98, where: "p. 29, rule (4)" } }
+  - { id: bot_R, role: operational, connective: bot, label: { unicode: "⇒f", latex: "{\\Rightarrow}\\bot" }, premises: ["X ⇒ I"], conclusion: "X ⇒ ⊥", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "f⇒", latex: "\\bot{\\Rightarrow}" }, conclusion: "⊥ ⇒ I", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: himp_R, role: operational, connective: dsp_himp, label: { unicode: "⇒⊃ₕ", latex: "{\\Rightarrow}\\supset_h" }, premises: ["•X ∘ᵢ A ⇒ B"], conclusion: "X ⇒ A ⊃ₕ B", source: { ref: Wan98, where: "p. 177" } }
+  - { id: himp_L, role: operational, connective: dsp_himp, label: { unicode: "⊃ₕ⇒", latex: "\\supset_h{\\Rightarrow}" }, premises: ["X ⇒ A", "B ⇒ Y"], conclusion: "A ⊃ₕ B ⇒ •(*X ∘ᵢ Y)", source: { ref: Wan98, where: "p. 177" } }
+  - { id: and_R, role: operational, connective: and, label: { unicode: "⇒∧", latex: "{\\Rightarrow}\\wedge" }, premises: ["X ⇒ A", "X ⇒ B"], conclusion: "X ⇒ A ∧ B", source: { ref: Wan98, where: "p. 177 (combinatorial ∧)" } }
+  - { id: and_L1, role: operational, connective: and, label: { unicode: "∧⇒₁", latex: "\\wedge{\\Rightarrow}_1" }, premises: ["A ⇒ X"], conclusion: "A ∧ B ⇒ X", source: { ref: Wan98, where: "p. 177 (combinatorial ∧)" } }
+  - { id: and_L2, role: operational, connective: and, label: { unicode: "∧⇒₂", latex: "\\wedge{\\Rightarrow}_2" }, premises: ["B ⇒ X"], conclusion: "A ∧ B ⇒ X", source: { ref: Wan98, where: "p. 177 (combinatorial ∧)" } }
+  - { id: or_R1, role: operational, connective: or, label: { unicode: "⇒∨₁", latex: "{\\Rightarrow}\\vee_1" }, premises: ["X ⇒ A"], conclusion: "X ⇒ A ∨ B", source: { ref: Wan98, where: "p. 177 (combinatorial ∨)" } }
+  - { id: or_R2, role: operational, connective: or, label: { unicode: "⇒∨₂", latex: "{\\Rightarrow}\\vee_2" }, premises: ["X ⇒ B"], conclusion: "X ⇒ A ∨ B", source: { ref: Wan98, where: "p. 177 (combinatorial ∨)" } }
+  - { id: or_L, role: operational, connective: or, label: { unicode: "∨⇒", latex: "\\vee{\\Rightarrow}" }, premises: ["A ⇒ X", "B ⇒ X"], conclusion: "A ∨ B ⇒ X", source: { ref: Wan98, where: "p. 177 (combinatorial ∨)" } }
+  - { id: Ip_lli, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I+)ᵢll", latex: "(\\mathrm{I}{+})_{ll}" }, premises: ["X ⇒ Z"], conclusion: "I ∘ᵢ X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with Def. 11.3" } }
+  - { id: Ip_rli, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I+)ᵢrl", latex: "(\\mathrm{I}{+})_{rl}" }, premises: ["X ⇒ Z"], conclusion: "X ⇒ I ∘ᵢ Z", source: { ref: Wan98, where: "Table III, p. 39, with Def. 11.3" } }
+  - { id: Im_lli, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I−)ᵢll", latex: "(\\mathrm{I}{-})_{ll}" }, premises: ["I ∘ᵢ X ⇒ Z"], conclusion: "X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with Def. 11.3" } }
+  - { id: Im_rli, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I−)ᵢrl", latex: "(\\mathrm{I}{-})_{rl}" }, premises: ["X ⇒ I ∘ᵢ Z"], conclusion: "X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with Def. 11.3" } }
+  - { id: P_li, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "(Pᵢ)ₗ", latex: "(\\mathrm{P}_{i})_{l}" }, premises: ["X ∘ᵢ Y ⇒ Z"], conclusion: "Y ∘ᵢ X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: P_ri, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "(Pᵢ)ᵣ", latex: "(\\mathrm{P}_{i})_{r}" }, premises: ["Z ⇒ X ∘ᵢ Y"], conclusion: "Z ⇒ Y ∘ᵢ X", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: C_li, role: structural, structural: { kind: contraction }, search: false, label: { unicode: "(Cᵢ)ₗ", latex: "(\\mathrm{C}_{i})_{l}" }, premises: ["X ∘ᵢ X ⇒ Z"], conclusion: "X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: C_ri, role: structural, structural: { kind: contraction }, search: false, label: { unicode: "(Cᵢ)ᵣ", latex: "(\\mathrm{C}_{i})_{r}" }, premises: ["Z ⇒ X ∘ᵢ X"], conclusion: "Z ⇒ X", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: M_lli, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(Mᵢ)ₗₗ", latex: "(\\mathrm{M}_{i})_{ll}" }, premises: ["Y ⇒ Z"], conclusion: "X ∘ᵢ Y ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: M_lri, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(Mᵢ)ₗᵣ", latex: "(\\mathrm{M}_{i})_{lr}" }, premises: ["X ⇒ Z"], conclusion: "X ∘ᵢ Y ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: M_rli, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(Mᵢ)ᵣₗ", latex: "(\\mathrm{M}_{i})_{rl}" }, premises: ["Z ⇒ Y"], conclusion: "Z ⇒ X ∘ᵢ Y", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: M_rri, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(Mᵢ)ᵣᵣ", latex: "(\\mathrm{M}_{i})_{rr}" }, premises: ["Z ⇒ X"], conclusion: "Z ⇒ X ∘ᵢ Y", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: A_l_pi, role: structural, structural: { kind: other }, search: false, label: { unicode: "(Aᵢ)ₗ→", latex: "(\\mathrm{A}_{i})_{l}" }, premises: ["X ∘ᵢ (Y ∘ᵢ W) ⇒ Z"], conclusion: "(X ∘ᵢ Y) ∘ᵢ W ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: A_l_mi, role: structural, structural: { kind: other }, search: false, label: { unicode: "(Aᵢ)ₗ←", latex: "(\\mathrm{A}_{i})_{l}" }, premises: ["(X ∘ᵢ Y) ∘ᵢ W ⇒ Z"], conclusion: "X ∘ᵢ (Y ∘ᵢ W) ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: A_r_pi, role: structural, structural: { kind: other }, search: false, label: { unicode: "(Aᵢ)ᵣ→", latex: "(\\mathrm{A}_{i})_{r}" }, premises: ["Z ⇒ X ∘ᵢ (Y ∘ᵢ W)"], conclusion: "Z ⇒ (X ∘ᵢ Y) ∘ᵢ W", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: A_r_mi, role: structural, structural: { kind: other }, search: false, label: { unicode: "(Aᵢ)ᵣ←", latex: "(\\mathrm{A}_{i})_{r}" }, premises: ["Z ⇒ (X ∘ᵢ Y) ∘ᵢ W"], conclusion: "Z ⇒ X ∘ᵢ (Y ∘ᵢ W)", source: { ref: Wan98, where: "Table III, p. 39, with ∘ᵢ (Def. 11.3)" } }
+  - { id: MN11, role: structural, structural: { kind: other }, search: false, label: { unicode: "(MN)", latex: "(\\mathrm{MN})" }, premises: ["I ⇒ X"], conclusion: "•I ⇒ X", source: { ref: Wan98, where: "p. 178" } }
+  - { id: rT, role: structural, structural: { kind: other }, search: false, label: { unicode: "(rT)", latex: "(\\mathrm{rT})" }, premises: ["*•*X ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Wan98, where: "p. 178" } }
+  - { id: r4, role: structural, structural: { kind: other }, search: false, label: { unicode: "(r4)", latex: "(\\mathrm{r4})" }, premises: ["*•*X ⇒ Y"], conclusion: "*••*X ⇒ Y", source: { ref: Wan98, where: "p. 178" } }
+  - { id: rP, role: structural, structural: { kind: other }, search: false, when: ["atom(P)"], label: { unicode: "(rP)", latex: "(\\mathrm{rP})" }, premises: ["P ⇒ X"], conclusion: "•P ⇒ X", source: { ref: Wan98, where: "p. 178 (P atomic)" } }
+  - { id: r3, role: structural, structural: { kind: other }, search: false, label: { unicode: "(r.3)", latex: "(\\mathrm{r}.3)" }, premises: ["X ⇒ Y", "•X ⇒ Y", "*•*X ⇒ Y"], conclusion: "•*•*X ⇒ Y", source: { ref: Wan98, where: "Def. 11.9, p. 183, and Table V, p. 61 (row .3′); read as the (.3) of Def. 11.12 [D]" } }

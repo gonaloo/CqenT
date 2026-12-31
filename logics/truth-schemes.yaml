@@ -1,0 +1,158 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+#
+# Ways of analysing a table of names read as a finite system of sentences (P3.1b; sheet
+# docs/fichas/sistemas-de-oraciones.md, section 5). `matrix` is the Kleene scheme of the jump
+# (sk strong, wk weak) or `classical` for the methods that are classical by construction.
+# Decisions R5: S* is the finite approximation Rec_Gamma (safe to refute, completeness not
+# proved); S_n and S# are exact; supervaluation (b) and (c) are relative to the system and need
+# the `neg_of` pairs of the table.
+cqent: 1
+kind: truth-scheme
+id: acceptable
+name: { es: "Asignaciones aceptables", en: "Acceptable assignments" }
+matrix: classical
+method: acceptable
+sources:
+  - { ref: RRM13, where: "Defs. 2-4, pp. 6-7" }
+---
+cqent: 1
+kind: truth-scheme
+id: kripke-least-sk
+name: { es: "Mínimo de Kripke (Kleene fuerte)", en: "Kripke least fixed point (strong Kleene)" }
+matrix: sk
+method: kripke-least
+sources:
+  - { ref: Kri75, where: "pp. 703-706" }
+---
+cqent: 1
+kind: truth-scheme
+id: kripke-least-wk
+name: { es: "Mínimo de Kripke (Kleene débil)", en: "Kripke least fixed point (weak Kleene)" }
+matrix: wk
+method: kripke-least
+sources:
+  - { ref: "GB93 (OCR)", where: "2A.4-2A.6, pp. 40-46" }
+---
+cqent: 1
+kind: truth-scheme
+id: kripke-all-sk
+name: { es: "Puntos fijos (Kleene fuerte)", en: "Fixed points (strong Kleene)" }
+matrix: sk
+method: kripke-all
+sources:
+  - { ref: Kri75, where: "p. 703" }
+---
+cqent: 1
+kind: truth-scheme
+id: kripke-all-wk
+name: { es: "Puntos fijos (Kleene débil)", en: "Fixed points (weak Kleene)" }
+matrix: wk
+method: kripke-all
+sources:
+  - { ref: "GB93 (OCR)", where: "2B.9, p. 59" }
+---
+cqent: 1
+kind: truth-scheme
+id: kripke-maximal-sk
+name: { es: "Puntos fijos máximos (Kleene fuerte)", en: "Maximal fixed points (strong Kleene)" }
+matrix: sk
+method: kripke-maximal
+sources:
+  - { ref: Kri75, where: "p. 708" }
+---
+cqent: 1
+kind: truth-scheme
+id: kripke-maximal-wk
+name: { es: "Puntos fijos máximos (Kleene débil)", en: "Maximal fixed points (weak Kleene)" }
+matrix: wk
+method: kripke-maximal
+sources:
+  - { ref: "GB93 (OCR)", where: "2C.6-2C.8, pp. 66-67" }
+---
+cqent: 1
+kind: truth-scheme
+id: kripke-intrinsic-sk
+name: { es: "Puntos fijos intrínsecos (Kleene fuerte)", en: "Intrinsic fixed points (strong Kleene)" }
+matrix: sk
+method: kripke-intrinsic
+sources:
+  - { ref: Kri75, where: "p. 709" }
+  - { ref: "GB93 (OCR)", where: "2C.11-2C.13, pp. 69-71" }
+---
+cqent: 1
+kind: truth-scheme
+id: kripke-intrinsic-wk
+name: { es: "Puntos fijos intrínsecos (Kleene débil)", en: "Intrinsic fixed points (weak Kleene)" }
+matrix: wk
+method: kripke-intrinsic
+sources:
+  - { ref: "GB93 (OCR)", where: "2C.11-2C.13, pp. 69-71" }
+---
+cqent: 1
+kind: truth-scheme
+id: supervaluation-a
+name: { es: "Supervaluación (a): todas las extensiones", en: "Supervaluation (a): all extensions" }
+matrix: classical
+method: supervaluation
+variant: a
+sources:
+  - { ref: Kri75, where: "p. 711" }
+---
+cqent: 1
+kind: truth-scheme
+id: supervaluation-b
+name: { es: "Supervaluación (b): extensiones consistentes", en: "Supervaluation (b): consistent extensions" }
+matrix: classical
+method: supervaluation
+variant: b
+sources:
+  - { ref: Kri75, where: "p. 711" }
+---
+cqent: 1
+kind: truth-scheme
+id: supervaluation-c
+name: { es: "Supervaluación (c): consistentes maximales", en: "Supervaluation (c): maximal consistent extensions" }
+matrix: classical
+method: supervaluation
+variant: c
+sources:
+  - { ref: Kri75, where: "p. 711" }
+---
+cqent: 1
+kind: truth-scheme
+id: revision-1
+name: { es: "Revisión S₁", en: "Revision S₁" }
+matrix: classical
+method: revision-n
+n: 1
+sources:
+  - { ref: "GB93 (OCR)", where: "5A.1-5A.2, p. 147" }
+---
+cqent: 1
+kind: truth-scheme
+id: revision-2
+name: { es: "Revisión S₂", en: "Revision S₂" }
+matrix: classical
+method: revision-n
+n: 2
+sources:
+  - { ref: "GB93 (OCR)", where: "5A.1-5A.2, p. 147" }
+---
+cqent: 1
+kind: truth-scheme
+id: revision-sharp
+name: { es: "Revisión S#", en: "Revision S#" }
+matrix: classical
+method: revision-sharp
+sources:
+  - { ref: "GB93 (OCR)", where: "5D.1 and 5D.4, pp. 182-184" }
+---
+cqent: 1
+kind: truth-scheme
+id: revision-star
+name: { es: "Revisión S* (aproximación finita)", en: "Revision S* (finite approximation)" }
+matrix: classical
+method: revision-star
+sources:
+  - { ref: "GB93 (OCR)", where: "5C.3(ii), 5C.12-5C.13 and 5D.20, pp. 168-191" }

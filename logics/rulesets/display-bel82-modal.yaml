@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Modal family of Belnap [Bel82] (P5.3c): the rules of the modalities (sec. 3.3, p. 383) and the two
+# reduction rules the modal systems need that the shared rulesets do not have (sec. 3.4, pp. 384-385):
+# (CI/I) and (Brw). The rest (KI, KI⊢WI, C∘, W∘, I*+, I*−, I−, W) is in display-bel82.yaml. The
+# connectives are the shared `box` and `dia`. `□A` is read `t → A` and `◇A` as `¬□¬A` (p. 380).
+---
+cqent: 1
+kind: ruleset
+id: bel82-modal-ops
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: box_R, role: operational, connective: box, label: { unicode: "□R", latex: "\\Box R" },
+      premises: ["X ∘ I ⇒ A"], conclusion: "X ⇒ □A", source: { ref: Bel82, where: "sec. 3.3, p. 383" } }
+  - { id: box_L, role: operational, connective: box, label: { unicode: "□L", latex: "\\Box L" },
+      premises: ["A ⇒ X"], conclusion: "□A ⇒ I* ∘ X", source: { ref: Bel82, where: "sec. 3.3, p. 383" } }
+  - { id: dia_R, role: operational, connective: dia, label: { unicode: "◇R", latex: "\\Diamond R" },
+      premises: ["X ⇒ A"], conclusion: "(X* ∘ I*)* ⇒ ◇A", source: { ref: Bel82, where: "sec. 3.3, p. 383" } }
+  - { id: dia_L, role: operational, connective: dia, label: { unicode: "◇L", latex: "\\Diamond L" },
+      premises: ["X* ∘ A ⇒ I*"], conclusion: "◇A ⇒ X", source: { ref: Bel82, where: "sec. 3.3, p. 383" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-CII
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: CII, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "CI/I", latex: "\\mathrm{CI}/I" },
+      premises: ["X ∘ I ⇒ Y"], conclusion: "I ∘ X ⇒ Y", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-Brw
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: Brw, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "Brw", latex: "\\mathrm{Brw}" },
+      premises: ["X ∘ Y ⇒ I*"], conclusion: "Y ∘ X ⇒ I*", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: lrnd
+extends: ll
+name: { es: "LR_ND (relevante básica, sin distribución)", en: "LR_ND (basic relevant logic, no distribution)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.10, p. 51 (LL + CL + CR)" }
+language:
+  connectives: [neg, and, or, tensor, par, imp]
+  # Pao02 Def. 2.10 defines LR_ND over the plain LL language: the additive units top and 0
+  # (Def. 2.9) are not part of it, so only the multiplicative units 1 and bot are kept.
+  constants: [one, bot]
+switches: { contraction_left: "on", contraction_right: "on" }
+# Contraction is not valid in L3: the inherited fold-reading semantics is dropped.
+semantics: { kind: none }
+# With contraction the backward search is bounded and never exhaustive.
+search: { complete: false, contraction_budget: 2, depth: 40 }
+latex: { macros: { "\\LRND": "\\mathsf{LR}_{\\mathsf{ND}}" } }
+tags: [substructural, relevant, stage1]

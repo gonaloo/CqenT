@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Multiplicative connectives and the four units of two-sided linear logic LL [Pao02 Def. 2.4,
+# Def. 2.9], in Girard's notation (D6): 1 unit of tensor, bot unit of par, top unit of and,
+# zero unit of or. The additive connectives (and, or), neg and imp are in gentzen-2s.
+# Separate contexts in tensor_R and par_L; shared context in the additive rules.
+cqent: 1
+kind: ruleset
+id: linear-2s
+format: two-sided
+context_compat: [multiset, set]
+rules:
+  - { id: tensor_L, connective: tensor, role: operational, invertible: true,
+      label: { unicode: "⊗L", latex: "\\otimes L" },
+      premises: ["A, B, Γ ⇒ Δ"], conclusion: "A ⊗ B, Γ ⇒ Δ", source: { ref: Pao02, where: "Def. 2.4, p. 44" } }
+  - { id: tensor_R, connective: tensor, role: operational,
+      label: { unicode: "⊗R", latex: "\\otimes R" },
+      premises: ["Γ ⇒ Δ, A", "Π ⇒ Σ, B"], conclusion: "Γ, Π ⇒ Δ, Σ, A ⊗ B", source: { ref: Pao02, where: "Def. 2.4, p. 44" } }
+  - { id: par_L, connective: par, role: operational,
+      label: { unicode: "⅋L", latex: "\\parr L" },
+      premises: ["A, Γ ⇒ Δ", "B, Π ⇒ Σ"], conclusion: "A ⅋ B, Γ, Π ⇒ Δ, Σ", source: { ref: Pao02, where: "Def. 2.4, p. 44" } }
+  - { id: par_R, connective: par, role: operational, invertible: true,
+      label: { unicode: "⅋R", latex: "\\parr R" },
+      premises: ["Γ ⇒ Δ, A, B"], conclusion: "Γ ⇒ Δ, A ⅋ B", source: { ref: Pao02, where: "Def. 2.4, p. 44" } }
+  - { id: one_L, connective: one, role: operational, invertible: true,
+      label: { unicode: "1L", latex: "1L" },
+      premises: ["Γ ⇒ Δ"], conclusion: "1, Γ ⇒ Δ", source: { ref: Pao02, where: "Def. 2.4, p. 44" } }
+  - { id: one_R, connective: one, role: axiom,
+      label: { unicode: "1R", latex: "1R" },
+      conclusion: "⇒ 1", source: { ref: Pao02, where: "Def. 2.4, p. 44" } }
+  - { id: bot_L, connective: bot, role: axiom,
+      label: { unicode: "⊥L", latex: "\\bot L" },
+      conclusion: "⊥ ⇒", source: { ref: Pao02, where: "Def. 2.4, p. 44" } }
+  - { id: bot_R, connective: bot, role: operational, invertible: true,
+      label: { unicode: "⊥R", latex: "\\bot R" },
+      premises: ["Γ ⇒ Δ"], conclusion: "Γ ⇒ Δ, ⊥", source: { ref: Pao02, where: "Def. 2.4, p. 44" } }
+  - { id: top_R, connective: top, role: axiom,
+      label: { unicode: "⊤R", latex: "\\top R" },
+      conclusion: "Γ ⇒ Δ, ⊤", source: { ref: Pao02, where: "Def. 2.9" } }
+  - { id: zero_L, connective: zero, role: axiom,
+      label: { unicode: "0L", latex: "0L" },
+      conclusion: "0, Γ ⇒ Δ", source: { ref: Pao02, where: "Def. 2.9" } }

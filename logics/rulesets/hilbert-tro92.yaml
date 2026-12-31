@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The Hilbert-type systems H-ILL and H-CLL of Troelstra [Tro92 ch. 7, Table 9, p. 67] with
+# derivations from assumptions [Tro92 Def. 7.4, p. 66] (annex R1 point 3): sequents `Γ ⊢ A` with a
+# finite multiset Γ; leaves `A ⊢ A` (hyp) and `⊢ B` for an axiom B (empty left side: a side without a
+# context variable matches exactly); modus ponens adds the contexts, adjunction keeps the context, and
+# the rule `⊢ A / ⊢ !A` is for theorems only. Propositional part (no quantifiers, V4).
+# Notation (D6, annex R1 point 7): Tro92's `0` is Girard's bottom (the constant `bot` of ll.yaml) and
+# Tro92's `⊥` is Girard's zero of the additives (`zero`); the glyphs of Tro92 appear only in the
+# metadata. Tro92's ∩, ∪ and * are the project's with (&), plus (⊕) and tensor (⊗, alias *).
+# Axiom (14) is `0 ⊸ A` here (Tro92: ⊥ ⊸ A); axiom (4) is ((A ⊸ ⊥) ⊸ ⊥) ⊸ A (Tro92: with 0).
+cqent: 1
+kind: ruleset
+id: tro92-h-axioms
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: T1, role: axiom, label: { unicode: "(1)", latex: "(1)" }, conclusion: "⊢ A ⊸ A", source: { ref: Tro92, where: "Table 9, p. 67 (axiom I)" } }
+  - { id: T2, role: axiom, label: { unicode: "(2)", latex: "(2)" }, conclusion: "⊢ (A ⊸ B) ⊸ ((B ⊸ C) ⊸ (A ⊸ C))", source: { ref: Tro92, where: "Table 9, p. 67 (axiom B)" } }
+  - { id: T3, role: axiom, label: { unicode: "(3)", latex: "(3)" }, conclusion: "⊢ (A ⊸ (B ⊸ C)) ⊸ (B ⊸ (A ⊸ C))", source: { ref: Tro92, where: "Table 9, p. 67 (axiom C)" } }
+  - { id: T5, role: axiom, connective: tensor, label: { unicode: "(5)", latex: "(5)" }, conclusion: "⊢ A ⊸ (B ⊸ (A ⊗ B))", source: { ref: Tro92, where: "Table 9, p. 67" } }
+  - { id: T6, role: axiom, connective: tensor, label: { unicode: "(6)", latex: "(6)" }, conclusion: "⊢ (A ⊸ (B ⊸ C)) ⊸ ((A ⊗ B) ⊸ C)", source: { ref: Tro92, where: "Table 9, p. 67" } }
+  - { id: T7, role: axiom, connective: one, label: { unicode: "(7)", latex: "(7)" }, conclusion: "⊢ 1", source: { ref: Tro92, where: "Table 9, p. 67" } }
+  - { id: T8, role: axiom, connective: one, label: { unicode: "(8)", latex: "(8)" }, conclusion: "⊢ 1 ⊸ (A ⊸ A)", source: { ref: Tro92, where: "Table 9, p. 67" } }
+  - { id: T9a, role: axiom, connective: with, label: { unicode: "(9a)", latex: "(9a)" }, conclusion: "⊢ (A & B) ⊸ A", source: { ref: Tro92, where: "Table 9, p. 67 (A ∩ B ⊸ A)" } }
+  - { id: T9b, role: axiom, connective: with, label: { unicode: "(9b)", latex: "(9b)" }, conclusion: "⊢ (A & B) ⊸ B", source: { ref: Tro92, where: "Table 9, p. 67" } }
+  - { id: T10, role: axiom, connective: with, label: { unicode: "(10)", latex: "(10)" }, conclusion: "⊢ ((A ⊸ B) & (A ⊸ C)) ⊸ (A ⊸ (B & C))", source: { ref: Tro92, where: "Table 9, p. 67" } }
+  - { id: T11a, role: axiom, connective: plus, label: { unicode: "(11a)", latex: "(11a)" }, conclusion: "⊢ A ⊸ (A ⊕ B)", source: { ref: Tro92, where: "Table 9, p. 67 (A ⊸ A ∪ B)" } }
+  - { id: T11b, role: axiom, connective: plus, label: { unicode: "(11b)", latex: "(11b)" }, conclusion: "⊢ B ⊸ (A ⊕ B)", source: { ref: Tro92, where: "Table 9, p. 67" } }
+  - { id: T12, role: axiom, connective: plus, label: { unicode: "(12)", latex: "(12)" }, conclusion: "⊢ ((A ⊸ C) & (B ⊸ C)) ⊸ ((A ⊕ B) ⊸ C)", source: { ref: Tro92, where: "Table 9, p. 67" } }
+  - { id: T13, role: axiom, connective: top, label: { unicode: "(13)", latex: "(13)" }, conclusion: "⊢ A ⊸ ⊤", source: { ref: Tro92, where: "Table 9, p. 67" } }
+  - { id: T14, role: axiom, connective: zero, label: { unicode: "(14)", latex: "(14)" }, conclusion: "⊢ 0 ⊸ A", source: { ref: Tro92, where: "Table 9, p. 67 (Tro92's ⊥ ⊸ A: ⊥ of Tro92 is the zero of the additives)" } }
+---
+cqent: 1
+kind: ruleset
+id: tro92-h-derivation
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: hyp, role: axiom, label: { unicode: "Hyp", latex: "\\mathrm{Hyp}" }, conclusion: "A ⊢ A",
+      source: { ref: Tro92, where: "Def. 7.4, p. 66 (assumption A ⊢ A)" } }
+  - { id: MP, role: operational, label: { unicode: "MP", latex: "\\mathrm{MP}" },
+      premises: ["Γ ⊢ A", "Δ ⊢ A ⊸ B"], conclusion: "Γ, Δ ⊢ B",
+      source: { ref: Tro92, where: "Def. 7.4, p. 66 (the multisets Γ and Δ add up)" } }
+  - { id: adj, role: operational, connective: with, label: { unicode: "Adj", latex: "\\mathrm{Adj}" },
+      premises: ["Γ ⊢ A", "Γ ⊢ B"], conclusion: "Γ ⊢ A & B",
+      source: { ref: Tro92, where: "Def. 7.4, p. 66 (adjunction A, B / A ∩ B with the same Γ)" } }
+---
+cqent: 1
+kind: ruleset
+id: tro92-h-cll
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: T4, role: axiom, connective: bot, label: { unicode: "(4)", latex: "(4)" }, conclusion: "⊢ ((A ⊸ ⊥) ⊸ ⊥) ⊸ A",
+      source: { ref: Tro92, where: "Table 9, p. 67 (only for H-CLL; Tro92's 0 is the project's bot; the printed text has an extra parenthesis)" } }
+---
+cqent: 1
+kind: ruleset
+id: tro92-h-bang
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: T17, role: axiom, connective: bang, label: { unicode: "(17)", latex: "(17)" }, conclusion: "⊢ B ⊸ (!A ⊸ B)", source: { ref: Tro92, where: "Table 9, p. 67" } }
+  - { id: T18, role: axiom, connective: bang, label: { unicode: "(18)", latex: "(18)" }, conclusion: "⊢ (!A ⊸ (!A ⊸ B)) ⊸ (!A ⊸ !B)", source: { ref: Tro92, where: "Table 9, p. 67" } }
+  - { id: T19, role: axiom, connective: bang, label: { unicode: "(19)", latex: "(19)" }, conclusion: "⊢ !(A ⊸ B) ⊸ (!A ⊸ !B)", source: { ref: Tro92, where: "Table 9, p. 67" } }
+  - { id: T20, role: axiom, connective: bang, label: { unicode: "(20)", latex: "(20)" }, conclusion: "⊢ !A ⊸ A", source: { ref: Tro92, where: "Table 9, p. 67" } }
+  - { id: T21, role: axiom, connective: bang, label: { unicode: "(21)", latex: "(21)" }, conclusion: "⊢ !A ⊸ !!A", source: { ref: Tro92, where: "Table 9, p. 67" } }
+  - { id: bang_R, role: operational, connective: bang, label: { unicode: "!", latex: "!" },
+      premises: ["⊢ A"], conclusion: "⊢ !A", source: { ref: Tro92, where: "Table 9 and Def. 7.4, pp. 66-67 (from ⊢ A infer ⊢ !A: empty context)" } }

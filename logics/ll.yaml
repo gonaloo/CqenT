@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: ll
+name: { es: "LL + unidades aditivas (LLB de Pao02, Def. 2.9)", en: "LL + additive units (LLB of Pao02, Def. 2.9)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.4, pp. 44-45 (LL: multiplicative and additive connectives, units 1 and bot)" }
+  - { ref: Pao02, where: "Def. 2.9 (LLB: LL + additive units top and 0; this calculus is LLB)" }
+  - { ref: Tro92, where: "Table 1, pp. 18-19" }
+language:
+  connectives: [neg, and, or, tensor, par, imp]
+  constants: [one, bot, top, zero]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s, gentzen-2s, linear-2s]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+admissible:
+  - { rule: cut_split, source: { ref: Pao02, where: "ch. 3 sec. 1.2, pp. 94-95" } }
+semantics:
+  kind: fold-reading
+  matrix: l3
+  left_fold: tensor
+  right_fold: par
+  imp: imp
+  empty_left: one
+  empty_right: bot
+  designated: ["1"]
+  sound_only: true
+search:
+  strategy: backward
+  complete: true
+  complete_source: "Pao02 ch. 3 sec. 1.2 pp. 94-95 (Cut is admissible) and no W/C: every backward step shortens the sequent"
+  depth: 200
+latex: { macros: { "\\LL": "\\mathsf{LL}" } }
+tags: [substructural, linear, stage1]

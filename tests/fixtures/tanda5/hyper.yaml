@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Minimal hypersequent calculus (P5.0b): the rules of gentzen-2s and structural-2s lifted
+# additively, plus EW and EC. A fixture of the tests, not a logic of the library.
+cqent: 1
+kind: ruleset
+id: p50b-hyper-op
+format: hyper
+context_compat: [multiset]
+lift: { ruleset: gentzen-2s, context: additive, axioms: bare }
+rules:
+  - { id: EW, role: structural, structural: { kind: weakening, slot: components },
+      label: { unicode: "EW", latex: "\\mathrm{EW}" }, premises: ["Ξ"], conclusion: "Ξ ‖ Γ ⇒ Δ" }
+  - { id: EC, role: structural, structural: { kind: contraction, slot: components },
+      label: { unicode: "EC", latex: "\\mathrm{EC}" }, premises: ["Ξ ‖ Γ ⇒ Δ ‖ Γ ⇒ Δ"], conclusion: "Ξ ‖ Γ ⇒ Δ" }
+---
+cqent: 1
+kind: ruleset
+id: p50b-hyper-struct
+format: hyper
+context_compat: [multiset]
+lift: { ruleset: structural-2s, context: additive, axioms: bare }
+rules: []
+---
+cqent: 1
+kind: logic
+id: p50b-hyper
+name: { es: "Hipersecuentes mínimos", en: "Minimal hypersequents" }
+language:
+  connectives: [neg, and, or, imp]
+sequent:
+  format: hyper
+  context: multiset
+  component: { context: multiset }
+include: [p50b-hyper-op, p50b-hyper-struct]
+switches:
+  identity: "on"
+  weakening_left: "on"
+  weakening_right: "on"
+semantics:
+  kind: hyper
+  component:
+    kind: fold
+    matrix: cl2
+    left_fold: and
+    right_fold: or
+    imp: imp
+    empty_left: top
+    empty_right: bot
+    designated: ["1"]
+    sound_only: true
+search: { strategy: backward, complete: false, depth: 12 }

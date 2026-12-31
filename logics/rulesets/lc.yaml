@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Extra rules of Casari's LC and of the abelian logic LG [Pao02 Defs. 2.14-2.15, p. 58]. Pao02 gives →L*,
+# ⅋L* and ⊗R* with one generic premise and a side condition on where B occurs; here each is split in two
+# cases: (a) is the rule of LL (already in gentzen-2s and linear-2s) and (b) is added below. Case (b) of
+# ⅋L* and ⊗R* is the reader's adaptation of the restrictions on p. 58 (docs/fichas/gentzen-subestructurales-2.md,
+# doubt D9). BW and BC are the balanced weakening and contraction, structural rules without a slot. BW carries
+# 'search: true' so that the backward search can use it (the search ignores such rules otherwise); BC grows the
+# sequent going backwards and is excluded from the search ('search: false').
+cqent: 1
+kind: ruleset
+id: lc-rules
+format: two-sided
+context_compat: [multiset, set]
+rules:
+  - { id: imp_L_b, connective: imp, role: operational, label: { unicode: "→L*(b)", latex: "\\to L^{*}(b)" },
+      premises: ["B, Γ ⇒ Δ, A", "Π ⇒ Σ"], conclusion: "A ⊃ B, Γ, Π ⇒ Δ, Σ", source: { ref: Pao02, where: "Def. 2.14, p. 58" } }
+  - { id: par_L_b, connective: par, role: operational, label: { unicode: "⅋L*(b)", latex: "\\parr L^{*}(b)" },
+      premises: ["A, B, Γ ⇒ Δ", "Π ⇒ Σ"], conclusion: "A ⅋ B, Γ, Π ⇒ Δ, Σ", source: { ref: Pao02, where: "Def. 2.14, p. 58" } }
+  - { id: tensor_R_b, connective: tensor, role: operational, label: { unicode: "⊗R*(b)", latex: "\\otimes R^{*}(b)" },
+      premises: ["Γ ⇒ B, Δ, A", "Π ⇒ Σ"], conclusion: "Γ, Π ⇒ Δ, Σ, A ⊗ B", source: { ref: Pao02, where: "Def. 2.14, p. 58" } }
+  - { id: BW, role: structural, search: true, structural: { kind: other }, label: { unicode: "BW", latex: "\\mathrm{BW}" },
+      premises: ["Γ ⇒ Δ"], conclusion: "A, Γ ⇒ Δ, A", source: { ref: Pao02, where: "Def. 2.14, p. 58" } }
+  - { id: BC, role: structural, search: false, structural: { kind: other }, label: { unicode: "BC", latex: "\\mathrm{BC}" },
+      premises: ["A, A, Γ ⇒ Δ, A, A"], conclusion: "A, Γ ⇒ Δ, A", source: { ref: Pao02, where: "Def. 2.14, p. 58" } }

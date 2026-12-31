@@ -1,0 +1,259 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Validity calculi S⁺_X and invalidity calculi S⁻_X of Da Ré and Pailos [DP22 Defs. 2.1-2.4,
+# 3.1-3.4; PD23 §8.2] for X in K3, LP, ST, TS, with the constants ⊤, ⊥ and ½ (λ in DP22).
+# The shared operational rules are in logics/rulesets/s-calculi.yaml. The conditional is the
+# abbreviation ¬A ∨ B (decision D14). S⁺ is checked against its semantics; S⁻ has none because an
+# antisequent is not an inference. These are the level-0 pieces from which core/meta/sxy.ts
+# builds the calculi S⁺_{X/Y} and S⁻_{X/Y} of any level [PD23 Defs. 8.2.5-8.2.18].
+cqent: 1
+kind: logic
+id: s-plus-st
+name: { es: "S⁺ de ST (validez)", en: "S⁺ for ST (validity)" }
+sources:
+  - { ref: DP22, where: "Def. 2.4, §2" }
+  - { ref: PD23, where: "§8.2" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot, half]
+  abbreviations: { imp: "¬A ∨ B" }
+sequent: { format: two-sided, context: multiset }
+include: [s-plus-ops, s-plus-neg-classical]
+rules:
+  - { id: id_at, role: axiom, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "Γ, P ⇒ P, Δ", when: ["atom(P)", "each(Γ, atom|const)", "each(Δ, atom|const)"], source: { ref: DP22, where: "Def. 2.4" } }
+  - { id: id_const, role: axiom, label: { unicode: "Id*", latex: "\\mathrm{Id}^{*}" },
+      conclusion: "Γ, C ⇒ C, Δ", when: ["const(C)", "each(Γ, atom|const)", "each(Δ, atom|const)"], source: { ref: DP22, where: "Def. 2.4" } }
+  - { id: top_R, role: axiom, label: { unicode: "⊤", latex: "\\top" },
+      conclusion: "Γ ⇒ ⊤, Δ", when: ["each(Γ, atom|const)", "each(Δ, atom|const)"], source: { ref: DP22, where: "Def. 2.4" } }
+  - { id: not_top_L, role: axiom, label: { unicode: "¬⊤", latex: "\\neg\\top" },
+      conclusion: "Γ, ¬⊤ ⇒ Δ", when: ["each(Γ, atom|const)", "each(Δ, atom|const)"], source: { ref: DP22, where: "Def. 2.4" } }
+  - { id: bot_L, role: axiom, label: { unicode: "⊥", latex: "\\bot" },
+      conclusion: "Γ, ⊥ ⇒ Δ", when: ["each(Γ, atom|const)", "each(Δ, atom|const)"], source: { ref: DP22, where: "Def. 2.4" } }
+  - { id: not_bot_R, role: axiom, label: { unicode: "¬⊥", latex: "\\neg\\bot" },
+      conclusion: "Γ ⇒ ¬⊥, Δ", when: ["each(Γ, atom|const)", "each(Δ, atom|const)"], source: { ref: DP22, where: "Def. 2.4" } }
+  - { id: half_R, role: axiom, label: { unicode: "Rλ", latex: "R\\lambda" },
+      conclusion: "Γ ⇒ ½, Δ", when: ["each(Γ, atom|const)", "each(Δ, atom|const)"], source: { ref: DP22, where: "Def. 2.4" } }
+  - { id: half_L, role: axiom, label: { unicode: "Lλ", latex: "L\\lambda" },
+      conclusion: "½, Γ ⇒ Δ", when: ["each(Γ, atom|const)", "each(Δ, atom|const)"], source: { ref: DP22, where: "Def. 2.4" } }
+semantics:
+  kind: standard
+  matrix: sk
+  standard: { prem: { values: ["1"] }, conc: { values: ["1", "½"] } }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "DP22 Lemma 2.6 (all rules are invertible) and Thm. 2.10 (soundness and completeness)"
+  depth: 200
+tags: [kleene, calculus, metainferential, level-0]
+---
+cqent: 1
+kind: logic
+id: s-plus-ts
+name: { es: "S⁺ de TS (validez)", en: "S⁺ for TS (validity)" }
+sources:
+  - { ref: DP22, where: "Def. 2.3, §2" }
+  - { ref: PD23, where: "§8.2" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot, half]
+  abbreviations: { imp: "¬A ∨ B" }
+sequent: { format: two-sided, context: multiset }
+include: [s-plus-ops, s-plus-neg-classical]
+rules:
+  - { id: bot_top_L, role: axiom, label: { unicode: "⊥", latex: "\\bot" },
+      conclusion: "⊥, Γ ⇒ Δ", when: ["each(Γ, atom|const)", "each(Δ, atom|const)"], source: { ref: DP22, where: "Def. 2.3" } }
+  - { id: bot_top_R, role: axiom, label: { unicode: "⊤", latex: "\\top" },
+      conclusion: "Γ ⇒ ⊤, Δ", when: ["each(Γ, atom|const)", "each(Δ, atom|const)"], source: { ref: DP22, where: "Def. 2.3" } }
+semantics:
+  kind: standard
+  matrix: sk
+  standard: { prem: { values: ["1", "½"] }, conc: { values: ["1"] } }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "DP22 Lemma 2.6 (all rules are invertible) and Thm. 2.10 (soundness and completeness)"
+  depth: 200
+tags: [kleene, calculus, metainferential, level-0]
+---
+cqent: 1
+kind: logic
+id: s-plus-k3
+name: { es: "S⁺ de K3 (validez)", en: "S⁺ for K3 (validity)" }
+sources:
+  - { ref: DP22, where: "Def. 2.1, §2" }
+  - { ref: PD23, where: "§8.2" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot, half]
+  abbreviations: { imp: "¬A ∨ B" }
+sequent: { format: two-sided, context: multiset }
+include: [s-plus-ops, s-plus-neg-kleene]
+rules:
+  - { id: id_lit, role: axiom, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "Γ, P ⇒ P, Δ", when: ["literal(P)", "each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.1" } }
+  - { id: id_const, role: axiom, label: { unicode: "Id*", latex: "\\mathrm{Id}^{*}" },
+      conclusion: "Γ, C ⇒ C, Δ", when: ["const(C)", "each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.1" } }
+  - { id: top_R, role: axiom, label: { unicode: "⊤", latex: "\\top" },
+      conclusion: "Γ ⇒ ⊤, Δ", when: ["each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.1" } }
+  - { id: not_top_L, role: axiom, label: { unicode: "¬⊤", latex: "\\neg\\top" },
+      conclusion: "Γ, ¬⊤ ⇒ Δ", when: ["each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.1" } }
+  - { id: bot_L, role: axiom, label: { unicode: "⊥", latex: "\\bot" },
+      conclusion: "Γ, ⊥ ⇒ Δ", when: ["each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.1" } }
+  - { id: not_bot_R, role: axiom, label: { unicode: "¬⊥", latex: "\\neg\\bot" },
+      conclusion: "Γ ⇒ ¬⊥, Δ", when: ["each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.1" } }
+  - { id: half_L, role: axiom, label: { unicode: "λ", latex: "\\lambda" },
+      conclusion: "½, Γ ⇒ Δ", when: ["each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.1" } }
+  - { id: not_half_L, role: axiom, label: { unicode: "¬λ", latex: "\\neg\\lambda" },
+      conclusion: "¬½, Γ ⇒ Δ", when: ["each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.1" } }
+  - { id: efsq_at, role: axiom, label: { unicode: "EFSQ", latex: "\\mathrm{EFSQ}" },
+      conclusion: "P, ¬P, Γ ⇒ Δ", when: ["atom(P)", "each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.1" } }
+  - { id: efsq_const, role: axiom, label: { unicode: "EFSQ*", latex: "\\mathrm{EFSQ}^{*}" },
+      conclusion: "C, ¬C, Γ ⇒ Δ", when: ["const(C)", "each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.1" } }
+semantics:
+  kind: standard
+  matrix: sk
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "DP22 Lemma 2.6 (all rules are invertible) and Thm. 2.10 (soundness and completeness)"
+  depth: 200
+tags: [kleene, calculus, metainferential, level-0]
+---
+cqent: 1
+kind: logic
+id: s-plus-lp
+name: { es: "S⁺ de LP (validez)", en: "S⁺ for LP (validity)" }
+sources:
+  - { ref: DP22, where: "Def. 2.2, §2" }
+  - { ref: PD23, where: "§8.2" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot, half]
+  abbreviations: { imp: "¬A ∨ B" }
+sequent: { format: two-sided, context: multiset }
+include: [s-plus-ops, s-plus-neg-kleene]
+rules:
+  - { id: id_lit, role: axiom, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "Γ, P ⇒ P, Δ", when: ["literal(P)", "each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.2" } }
+  - { id: id_const, role: axiom, label: { unicode: "Id*", latex: "\\mathrm{Id}^{*}" },
+      conclusion: "Γ, C ⇒ C, Δ", when: ["const(C)", "each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.2" } }
+  - { id: top_R, role: axiom, label: { unicode: "⊤", latex: "\\top" },
+      conclusion: "Γ ⇒ ⊤, Δ", when: ["each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.2" } }
+  - { id: not_top_L, role: axiom, label: { unicode: "¬⊤", latex: "\\neg\\top" },
+      conclusion: "Γ, ¬⊤ ⇒ Δ", when: ["each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.2" } }
+  - { id: bot_L, role: axiom, label: { unicode: "⊥", latex: "\\bot" },
+      conclusion: "Γ, ⊥ ⇒ Δ", when: ["each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.2" } }
+  - { id: not_bot_R, role: axiom, label: { unicode: "¬⊥", latex: "\\neg\\bot" },
+      conclusion: "Γ ⇒ ¬⊥, Δ", when: ["each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.2" } }
+  - { id: half_R, role: axiom, label: { unicode: "λ", latex: "\\lambda" },
+      conclusion: "Γ ⇒ ½, Δ", when: ["each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.2" } }
+  - { id: not_half_R, role: axiom, label: { unicode: "¬λ", latex: "\\neg\\lambda" },
+      conclusion: "Γ ⇒ ¬½, Δ", when: ["each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.2" } }
+  - { id: lem_at, role: axiom, label: { unicode: "LEM", latex: "\\mathrm{LEM}" },
+      conclusion: "Γ ⇒ P, ¬P, Δ", when: ["atom(P)", "each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.2" } }
+  - { id: lem_const, role: axiom, label: { unicode: "LEM*", latex: "\\mathrm{LEM}^{*}" },
+      conclusion: "Γ ⇒ C, ¬C, Δ", when: ["const(C)", "each(Γ, literal|const|negConst:top|negConst:bot|negConst:half)", "each(Δ, literal|const|negConst:top|negConst:bot|negConst:half)"], source: { ref: DP22, where: "Def. 2.2" } }
+semantics:
+  kind: standard
+  matrix: sk
+  standard: { prem: { values: ["1", "½"] }, conc: { values: ["1", "½"] } }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "DP22 Lemma 2.6 (all rules are invertible) and Thm. 2.10 (soundness and completeness)"
+  depth: 200
+tags: [kleene, calculus, metainferential, level-0]
+---
+cqent: 1
+kind: logic
+id: s-minus-st
+name: { es: "S⁻ de ST (invalidez)", en: "S⁻ for ST (invalidity)" }
+sources:
+  - { ref: DP22, where: "Def. 3.4, §3" }
+  - { ref: PD23, where: "§8.2" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot, half]
+  abbreviations: { imp: "¬A ∨ B" }
+sequent: { format: antisequent, context: multiset }
+include: [s-minus-ops, s-minus-neg-classical]
+rules:
+  - { id: ax, role: axiom, label: { unicode: "Id⁻", latex: "\\mathrm{Id}^{-}" },
+      conclusion: "Γ ⇏ Δ", when: ["each(Γ, atom|const:top|negConst:bot)", "each(Δ, atom|const:bot|negConst:top)", "disjoint(Γ, Δ)"], source: { ref: DP22, where: "Def. 3.4" } }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "DP22 Thm. 3.5 (soundness and completeness); the search is exhaustive and has no structural rules"
+  depth: 200
+tags: [kleene, calculus, metainferential, level-0]
+---
+cqent: 1
+kind: logic
+id: s-minus-ts
+name: { es: "S⁻ de TS (invalidez)", en: "S⁻ for TS (invalidity)" }
+sources:
+  - { ref: DP22, where: "Def. 3.3, §3" }
+  - { ref: PD23, where: "§8.2" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot, half]
+  abbreviations: { imp: "¬A ∨ B" }
+sequent: { format: antisequent, context: multiset }
+include: [s-minus-ops, s-minus-neg-classical]
+rules:
+  - { id: ax, role: axiom, label: { unicode: "Id⁻", latex: "\\mathrm{Id}^{-}" },
+      conclusion: "Γ ⇏ Δ", when: ["each(Γ, atom|const)", "each(Δ, atom|const)", "lacks(Δ, ⊤)", "lacks(Γ, ⊥)"], source: { ref: DP22, where: "Def. 3.3" } }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "DP22 Thm. 3.5 (soundness and completeness); the search is exhaustive and has no structural rules"
+  depth: 200
+tags: [kleene, calculus, metainferential, level-0]
+---
+cqent: 1
+kind: logic
+id: s-minus-k3
+name: { es: "S⁻ de K3 (invalidez)", en: "S⁻ for K3 (invalidity)" }
+sources:
+  - { ref: DP22, where: "Def. 3.1, §3" }
+  - { ref: PD23, where: "§8.2" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot, half]
+  abbreviations: { imp: "¬A ∨ B" }
+sequent: { format: antisequent, context: multiset }
+include: [s-minus-ops, s-minus-neg-kleene]
+rules:
+  - { id: ax, role: axiom, label: { unicode: "Id⁻", latex: "\\mathrm{Id}^{-}" },
+      conclusion: "Γ ⇏ Δ", when: ["each(Γ, literal|const:top|negConst:bot)", "each(Δ, literal|const:bot|const:half|negConst:half|negConst:top)", "noComplementary(Γ)", "disjoint(Γ, Δ)"], source: { ref: DP22, where: "Def. 3.1" } }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "DP22 Thm. 3.5 (soundness and completeness); the search is exhaustive and has no structural rules"
+  depth: 200
+tags: [kleene, calculus, metainferential, level-0]
+---
+cqent: 1
+kind: logic
+id: s-minus-lp
+name: { es: "S⁻ de LP (invalidez)", en: "S⁻ for LP (invalidity)" }
+sources:
+  - { ref: DP22, where: "Def. 3.2, §3" }
+  - { ref: PD23, where: "§8.2" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot, half]
+  abbreviations: { imp: "¬A ∨ B" }
+sequent: { format: antisequent, context: multiset }
+include: [s-minus-ops, s-minus-neg-kleene]
+rules:
+  - { id: ax, role: axiom, label: { unicode: "Id⁻", latex: "\\mathrm{Id}^{-}" },
+      conclusion: "Γ ⇏ Δ", when: ["each(Γ, literal|const:top|negConst:bot|const:half|negConst:half)", "each(Δ, literal|const:bot|negConst:top)", "noComplementary(Δ)", "disjoint(Γ, Δ)"], source: { ref: DP22, where: "Def. 3.2" } }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "DP22 Thm. 3.5 (soundness and completeness); the search is exhaustive and has no structural rules"
+  depth: 200
+tags: [kleene, calculus, metainferential, level-0]

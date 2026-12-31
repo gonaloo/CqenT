@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G3C^Ω: classical G3C with inferences of every level inside the sequents [CTL22 §5, Thm. 3,
+# Cors. 4-5]. It is G3SKω read over classical valuations: both labels designate {1}, so the
+# labels carry no information and the quasi-initial sequents `t:P ⇒ s:P` are axioms too. The
+# rules R⇒ and L⇒ are those of G3SKω; `Γ ▷ Δ` of the source is the sequent `Γ ⇒ Δ` here.
+# `Γ ⇒ Δ` of level n is C-valid iff `⇒ (Γ ⇒ Δ)` is derivable iff `⇒ low^n(Γ ⇒ Δ)` is derivable in
+# G3cp (complete and terminating; LK is only searched with a bound): the bridge below is that
+# last reading [CTL22 Fact 4]. `rules` replaces the list of the parent, so R⇒ and L⇒ are
+# repeated here next to the extra axiom.
+cqent: 1
+kind: logic
+id: g3c-omega
+extends: g3sk-omega
+name: { es: "G3C^Ω (clásico, inferencias de todo nivel)", en: "G3C^Ω (classical, inferences of every level)" }
+sources:
+  - { ref: CTL22, where: "§5, Thm. 3, Cors. 4-5, pp. 1432-1434" }
+rules:
+  - { id: init_ts, role: axiom, label: { unicode: "Init(ts)", latex: "\\mathrm{Init}_{ts}" },
+      conclusion: "t:P, Γ ⇒ Δ, s:P", when: ["atom(P)"], source: { ref: CTL22, where: "§5 (one label)" } }
+  - id: arrow_R
+    role: operational
+    invertible: true
+    label: { unicode: "R⇒", latex: "R\\Rightarrow" }
+    premises: ["x:Γ, Θ ⇒ Σ, y:Δ"]
+    conclusion: "Θ ⇒ Σ, (Γ ⇒^{xy} Δ)"
+    source: { ref: CTL22, where: "§5, R⇒" }
+  - id: arrow_L
+    role: operational
+    invertible: true
+    label: { unicode: "L⇒", latex: "L\\Rightarrow" }
+    premises:
+      - { each: { bind: A, over: Γ }, seq: "Θ ⇒ Σ, x:A" }
+      - { each: { bind: B, over: Δ }, seq: "y:B, Θ ⇒ Σ" }
+    conclusion: "(Γ ⇒^{xy} Δ), Θ ⇒ Σ"
+    source: { ref: CTL22, where: "§5, L⇒" }
+semantics:
+  kind: labelled
+  matrix: cl2
+  labels: { s: ["1"], t: ["1"] }
+search:
+  complete_source: "CTL22 Thm. 3 (G3C^Ω is complete; every rule is invertible) read over G3SKω with collapsed labels"
+bridges:
+  - { translation: lower-ctl22, target: g3cp, source: { ref: CTL22, where: "Fact 4, p. 1432" } }
+scope:
+  es: "Es G3SKω sobre valuaciones clásicas con una etiqueta efectiva; la equivalencia con el G3C^Ω impreso es la del §5 de CTL22."
+  en: "It is G3SKω over classical valuations with one effective label; the equivalence with the printed G3C^Ω is that of CTL22 §5."
+  fragment: false
+tags: [classical, calculus, metainferential, labelled]

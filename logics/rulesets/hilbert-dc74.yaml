@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Postulates of da Costa's paraconsistent systems C1, Cn and C_omega [dC74 sec. 1.1, pp. 498-501].
+# Theorem-only format `⊢ A` (V22). A° := ¬(A ∧ ¬A) is written ∘A (the abbreviation `cons` of each
+# logic); A^(n) := A° ∧ A°° ∧ ... (n conjuncts, grouped to the left) is written out in full.
+# Postulate (3), modus ponens, is the ruleset hilbert-mp. Rule ids: P1..P11 are postulates (1)-(11),
+# P12..P15 are (12)-(15) of C1 and P12n..P15n are (12n)-(15n) of Cn.
+cqent: 1
+kind: ruleset
+id: dc74-positive
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: P1, role: axiom, label: { unicode: "(1)", latex: "(1)" }, conclusion: "⊢ A ⊃ (B ⊃ A)", source: { ref: dC74, where: "p. 498" } }
+  - { id: P2, role: axiom, label: { unicode: "(2)", latex: "(2)" }, conclusion: "⊢ (A ⊃ B) ⊃ ((A ⊃ (B ⊃ C)) ⊃ (A ⊃ C))", source: { ref: dC74, where: "p. 498" } }
+  - { id: P4, role: axiom, connective: and, label: { unicode: "(4)", latex: "(4)" }, conclusion: "⊢ (A ∧ B) ⊃ A", source: { ref: dC74, where: "p. 498" } }
+  - { id: P5, role: axiom, connective: and, label: { unicode: "(5)", latex: "(5)" }, conclusion: "⊢ (A ∧ B) ⊃ B", source: { ref: dC74, where: "p. 498" } }
+  - { id: P6, role: axiom, connective: and, label: { unicode: "(6)", latex: "(6)" }, conclusion: "⊢ A ⊃ (B ⊃ (A ∧ B))", source: { ref: dC74, where: "p. 498" } }
+  - { id: P7, role: axiom, connective: or, label: { unicode: "(7)", latex: "(7)" }, conclusion: "⊢ A ⊃ (A ∨ B)", source: { ref: dC74, where: "p. 498" } }
+  - { id: P8, role: axiom, connective: or, label: { unicode: "(8)", latex: "(8)" }, conclusion: "⊢ B ⊃ (A ∨ B)", source: { ref: dC74, where: "p. 498" } }
+  - { id: P9, role: axiom, connective: or, label: { unicode: "(9)", latex: "(9)" }, conclusion: "⊢ (A ⊃ C) ⊃ ((B ⊃ C) ⊃ ((A ∨ B) ⊃ C))", source: { ref: dC74, where: "p. 498" } }
+  - { id: P10, role: axiom, connective: neg, label: { unicode: "(10)", latex: "(10)" }, conclusion: "⊢ A ∨ ¬A", source: { ref: dC74, where: "p. 498" } }
+  - { id: P11, role: axiom, connective: neg, label: { unicode: "(11)", latex: "(11)" }, conclusion: "⊢ ¬¬A ⊃ A", source: { ref: dC74, where: "p. 498" } }
+---
+cqent: 1
+kind: ruleset
+id: dc74-c1
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: P12, role: axiom, label: { unicode: "(12)", latex: "(12)" }, conclusion: "⊢ ∘B ⊃ ((A ⊃ B) ⊃ ((A ⊃ ¬B) ⊃ ¬A))", source: { ref: dC74, where: "p. 499" } }
+  - { id: P13, role: axiom, label: { unicode: "(13)", latex: "(13)" }, conclusion: "⊢ (∘A ∧ ∘B) ⊃ ∘(A ∧ B)", source: { ref: dC74, where: "p. 499" } }
+  - { id: P14, role: axiom, label: { unicode: "(14)", latex: "(14)" }, conclusion: "⊢ (∘A ∧ ∘B) ⊃ ∘(A ∨ B)", source: { ref: dC74, where: "p. 499" } }
+  - { id: P15, role: axiom, label: { unicode: "(15)", latex: "(15)" }, conclusion: "⊢ (∘A ∧ ∘B) ⊃ ∘(A ⊃ B)", source: { ref: dC74, where: "p. 499" } }
+---
+cqent: 1
+kind: ruleset
+id: dc74-c2
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: P12n, role: axiom, label: { unicode: "(12₂)", latex: "(12_2)" },
+      conclusion: "⊢ (∘B ∧ ∘∘B) ⊃ ((A ⊃ B) ⊃ ((A ⊃ ¬B) ⊃ ¬A))", source: { ref: dC74, where: "p. 500, n = 2" } }
+  - { id: P13n, role: axiom, label: { unicode: "(13₂)", latex: "(13_2)" },
+      conclusion: "⊢ ((∘A ∧ ∘∘A) ∧ (∘B ∧ ∘∘B)) ⊃ (∘(A ∧ B) ∧ ∘∘(A ∧ B))", source: { ref: dC74, where: "p. 500, n = 2" } }
+  - { id: P14n, role: axiom, label: { unicode: "(14₂)", latex: "(14_2)" },
+      conclusion: "⊢ ((∘A ∧ ∘∘A) ∧ (∘B ∧ ∘∘B)) ⊃ (∘(A ∨ B) ∧ ∘∘(A ∨ B))", source: { ref: dC74, where: "p. 500, n = 2" } }
+  - { id: P15n, role: axiom, label: { unicode: "(15₂)", latex: "(15_2)" },
+      conclusion: "⊢ ((∘A ∧ ∘∘A) ∧ (∘B ∧ ∘∘B)) ⊃ (∘(A ⊃ B) ∧ ∘∘(A ⊃ B))", source: { ref: dC74, where: "p. 500, n = 2" } }
+---
+cqent: 1
+kind: ruleset
+id: dc74-c3
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: P12n, role: axiom, label: { unicode: "(12₃)", latex: "(12_3)" },
+      conclusion: "⊢ ((∘B ∧ ∘∘B) ∧ ∘∘∘B) ⊃ ((A ⊃ B) ⊃ ((A ⊃ ¬B) ⊃ ¬A))", source: { ref: dC74, where: "p. 500, n = 3" } }
+  - { id: P13n, role: axiom, label: { unicode: "(13₃)", latex: "(13_3)" },
+      conclusion: "⊢ (((∘A ∧ ∘∘A) ∧ ∘∘∘A) ∧ ((∘B ∧ ∘∘B) ∧ ∘∘∘B)) ⊃ ((∘(A ∧ B) ∧ ∘∘(A ∧ B)) ∧ ∘∘∘(A ∧ B))", source: { ref: dC74, where: "p. 500, n = 3" } }
+  - { id: P14n, role: axiom, label: { unicode: "(14₃)", latex: "(14_3)" },
+      conclusion: "⊢ (((∘A ∧ ∘∘A) ∧ ∘∘∘A) ∧ ((∘B ∧ ∘∘B) ∧ ∘∘∘B)) ⊃ ((∘(A ∨ B) ∧ ∘∘(A ∨ B)) ∧ ∘∘∘(A ∨ B))", source: { ref: dC74, where: "p. 500, n = 3" } }
+  - { id: P15n, role: axiom, label: { unicode: "(15₃)", latex: "(15_3)" },
+      conclusion: "⊢ (((∘A ∧ ∘∘A) ∧ ∘∘∘A) ∧ ((∘B ∧ ∘∘B) ∧ ∘∘∘B)) ⊃ ((∘(A ⊃ B) ∧ ∘∘(A ⊃ B)) ∧ ∘∘∘(A ⊃ B))", source: { ref: dC74, where: "p. 500, n = 3" } }

@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G0i: intuitionistic propositional logic with independent contexts and weakening and
+# contraction as primitive rules; Cut is admissible [NvP01 §5.1, p. 88, rules on p. 89, Thm. 5.1.2].
+# The language is & ∨ ⊃ ⊥ and ¬A abbreviates A ⊃ ⊥ [NvP01 §5.1]. GN and GM (§5.2, pp. 99 and 106),
+# whose rules carry arbitrary multiplicities A^m, are documentation only (plan V34, Anexo R1).
+cqent: 1
+kind: logic
+id: g0i
+name: { es: "G0i (Negri y von Plato)", en: "G0i (Negri and von Plato)" }
+sources:
+  - { ref: NvP01, where: "§5.1, pp. 88-91 (table on p. 89); Thm. 5.1.2 (Cut admissible)" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [bot]
+  display: { imp: "⊃" }
+  abbreviations: { neg: "A ⊃ ⊥" }
+sequent: { format: two-sided, context: multiset, max_right: 1 }
+include: [structural-2s]
+switches:
+  identity: "on"
+  cut: "off"
+  weakening_left: "on"
+  weakening_right: "off"
+  contraction_left: "on"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "L⊥", latex: "L\\bot" },
+      conclusion: "⊥ ⇒ C", source: { ref: NvP01, where: "p. 89" } }
+  - { id: and_L, connective: and, role: operational, invertible: true, label: { unicode: "L&", latex: "L\\&" },
+      premises: ["A, B, Γ ⇒ C"], conclusion: "A ∧ B, Γ ⇒ C", source: { ref: NvP01, where: "p. 89" } }
+  - { id: and_R, connective: and, role: operational, label: { unicode: "R&", latex: "R\\&" },
+      premises: ["Γ ⇒ A", "Δ ⇒ B"], conclusion: "Γ, Δ ⇒ A ∧ B", source: { ref: NvP01, where: "p. 89" } }
+  - { id: or_L, connective: or, role: operational, label: { unicode: "L∨", latex: "L\\vee" },
+      premises: ["A, Γ ⇒ C", "B, Δ ⇒ C"], conclusion: "A ∨ B, Γ, Δ ⇒ C", source: { ref: NvP01, where: "p. 89" } }
+  - { id: or_R1, connective: or, role: operational, label: { unicode: "R∨₁", latex: "R\\vee_1" },
+      premises: ["Γ ⇒ A"], conclusion: "Γ ⇒ A ∨ B", source: { ref: NvP01, where: "p. 89" } }
+  - { id: or_R2, connective: or, role: operational, label: { unicode: "R∨₂", latex: "R\\vee_2" },
+      premises: ["Γ ⇒ B"], conclusion: "Γ ⇒ A ∨ B", source: { ref: NvP01, where: "p. 89" } }
+  - { id: imp_L, connective: imp, role: operational, label: { unicode: "L⊃", latex: "L\\supset" },
+      premises: ["Γ ⇒ A", "B, Δ ⇒ C"], conclusion: "A ⊃ B, Γ, Δ ⇒ C", source: { ref: NvP01, where: "p. 89" } }
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "R⊃", latex: "R\\supset" },
+      premises: ["A, Γ ⇒ B"], conclusion: "Γ ⇒ A ⊃ B", source: { ref: NvP01, where: "p. 89" } }
+admissible:
+  - { rule: cut_split, source: { ref: NvP01, where: "Thm. 5.1.2" } }
+equivalent_to:
+  - { logic: g3ip, source: { ref: NvP01, where: "§5.3 Thm. 5.3.7 and p. 124 (single-succedent sequents)" } }
+search: { strategy: backward, complete: false, contraction_budget: 2, depth: 40,
+  incomplete_source: "weakening and contraction are primitive here: the backward search is bounded (NvP01 §5.1 gives no terminating search for G0i); negative answers come from the equivalent complete calculus G3ip" }
+scope:
+  es: "Solo la parte proposicional de G0i. GN y GM (§5.2, multiplicidades arbitrarias) son solo documentación."
+  en: "Propositional part of G0i only. GN and GM (§5.2, arbitrary multiplicities) are documentation only."
+  fragment: true
+  omitted: ["GN", "GM", "quantifiers"]
+latex: { macros: { "\\Gzi": "\\mathsf{G0i}" } }
+tags: [intuitionistic, gentzen, tanda1]

@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Rules of the validity predicate Val for two-sided sequents [BM13 §4, p. 10 (VP and VD, as principles);
+# TB25 p. 199 (as rules of LK without Cut)]. The terms of Val are quotations ⌜φ⌝ or declared names. A logic
+# that includes this ruleset lists the predicate `val` in `language.predicates`.
+#   VP: from φ ⇒ ψ to ⇒ Val(⌜φ⌝, ⌜ψ⌝), both with empty contexts.
+#   VD: the axiom φ, Val(⌜φ⌝, ⌜ψ⌝) ⇒ ψ (no context: the weakenings add it).
+# The terms are term variables and the formulas are their denotations den(a), as in the rules of T (V8): for a
+# quotation ⌜φ⌝ the denotation is φ (the rules of the sources) and for a declared name it is its sentence, which is what
+# the v-Curry needs (the name v denotes Val(v, ⌜⊥⌝)).
+# TB25 states the meta modus ponens VD' (⇒ φ and ⇒ Val(⌜φ⌝, ⌜ψ⌝) give ⇒ ψ) but VD is the one that fits LK
+# without Cut: VD' is proved from VD and Cut (TB25 Ex. 106, p. 200).
+cqent: 1
+kind: ruleset
+id: val-rules
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: VP, role: operational, label: { unicode: "VP", latex: "\\mathrm{VP}" },
+      premises: ["den(a) ⇒ den(b)"], conclusion: "⇒ Val(a, b)", source: { ref: TB25, where: "p. 199 (VP)" } }
+  - { id: VD, role: axiom, label: { unicode: "VD", latex: "\\mathrm{VD}" },
+      conclusion: "den(a), Val(a, b) ⇒ den(b)", source: { ref: TB25, where: "p. 199 (VD)" } }

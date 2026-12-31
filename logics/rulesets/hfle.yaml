@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# HFLe and HFLe+(com) [CGT08 Fig. 1, p. 3; Fig. 3, p. 6]: FLe (the ruleset fl-m) with the ADDITIVE side
+# context G (the same in all premises), the axioms with context, and the external rules EW and EC. The
+# components have at most one formula on the right (the stoup of CGT08 Def. 5.1). The constants follow
+# Anexo R1: CGT08's 0 is the id 'bot' and CGT08's bottom is the id 'zero'; the fusion is 'fuse'.
+cqent: 1
+kind: ruleset
+id: hfle-fl
+format: hyper
+context_compat: [multiset]
+lift: { ruleset: fl-m, context: additive, axioms: context }
+rules: []
+---
+cqent: 1
+kind: ruleset
+id: hfle-external
+format: hyper
+context_compat: [multiset]
+rules:
+  - { id: EW, role: structural, structural: { kind: weakening, slot: components },
+      label: { unicode: "EW", latex: "\\mathrm{EW}" }, premises: ["Ξ"], conclusion: "Ξ ‖ Γ ⇒ Δ",
+      source: { ref: CGT08, where: "Fig. 1, p. 3" } }
+  - { id: EC, role: structural, structural: { kind: contraction, slot: components },
+      label: { unicode: "EC", latex: "\\mathrm{EC}" }, premises: ["Ξ ‖ Γ ⇒ Δ ‖ Γ ⇒ Δ"], conclusion: "Ξ ‖ Γ ⇒ Δ",
+      source: { ref: CGT08, where: "Fig. 1, p. 3" } }
+---
+# The communication rule (com) [CGT08 Fig. 3, p. 6].
+cqent: 1
+kind: ruleset
+id: hfle-com
+format: hyper
+context_compat: [multiset]
+rules:
+  - { id: com, role: structural, structural: { kind: other }, label: { unicode: "(com)", latex: "(\\mathrm{com})" },
+      premises: ["Ξ ‖ Δ1, Γ1 ⇒ Θ1", "Ξ ‖ Δ2, Γ2 ⇒ Θ2"], conclusion: "Ξ ‖ Δ2, Γ1 ⇒ Θ1 ‖ Δ1, Γ2 ⇒ Θ2",
+      source: { ref: CGT08, where: "Fig. 3, p. 6" } }

@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Display calculus LR of Paoli [Pao02] (P5.3c), Defs. 4.16-4.17, pp. 131-133. Structures: ∅ (empty),
+# X;Y (intensional), X,Y (extensional, antecedent only), X\Y (consequent only) and *X (changes the
+# type). Neither `;` nor `,` is associative or commutative by itself: every law is an explicit
+# reduction rule, applied only with `search: false`. The letters follow Pao02 ((W,) is thinning
+# and (C,) is contraction, the reverse of Bel82; docs/fichas/display.md, doubt 12).
+# The operational rules of LR+ (∧R, ∨R, →R, ⊗R) are not written out in the ficha: they are the ones
+# of the Gentzen presentation of DR02 sec. 4.9 (docs/fichas/bunches.md, sec. 4.6) read in display
+# form. (⊕R) is corrected to `X ⇒ A;B / X ⇒ A⊕B` (plan v1.1 D9; the printed conclusion has `Y`).
+# The distribution rule (D.) cited for DSP-53 is not in the ficha and is not included.
+---
+cqent: 1
+kind: ruleset
+id: lr-pao02
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: id, role: axiom, structural: { kind: identity }, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "A ⇒ A", source: { ref: Pao02, where: "Def. 4.17, p. 132" } }
+  - { id: cut, role: structural, structural: { kind: cut }, search: false, label: { unicode: "Simcut", latex: "\\mathrm{Simcut}" },
+      premises: ["X ⇒ A", "A ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Pao02, where: "Def. 4.17, p. 133" } }
+  - { id: dp1, label: { unicode: "dp₁", latex: "\\mathrm{dp}_1" }, equivalent: ["X ; Y ⇒ Z", "X ⇒ *Y ; Z"], source: { ref: Pao02, where: "Def. 4.16, p. 132, row 1" } }
+  - { id: dp2, label: { unicode: "dp₂", latex: "\\mathrm{dp}_2" }, equivalent: ["X ⇒ Y ; Z", "X ; *Z ⇒ Y", "X ; *Y ⇒ Z"], source: { ref: Pao02, where: "Def. 4.16, p. 132, row 2" } }
+  - { id: dp3, label: { unicode: "dp₃", latex: "\\mathrm{dp}_3" }, equivalent: ["X ⇒ Y", "*Y ⇒ *X", "**X ⇒ Y"], source: { ref: Pao02, where: "Def. 4.16, p. 132, row 3" } }
+  - { id: dp4, label: { unicode: "dp₄", latex: "\\mathrm{dp}_4" }, equivalent: ["X , Y ⇒ Z", "X ⇒ Y \\ Z", "Y ⇒ X \\ Z"], source: { ref: Pao02, where: "Def. 4.16, p. 132, row 4" } }
+  - { id: A_semi, role: structural, structural: { kind: other }, search: false, label: { unicode: "(A;)", latex: "(\\mathrm{A};)" },
+      premises: ["X ; (Y ; Z) ⇒ W"], conclusion: "(X ; Y) ; Z ⇒ W", source: { ref: Pao02, where: "Def. 4.17, p. 132" } }
+  - { id: Ap_semi, role: structural, structural: { kind: other }, search: false, label: { unicode: "(A′;)", latex: "(\\mathrm{A}';)" },
+      premises: ["X ; (Y ; Z) ⇒ W"], conclusion: "(Y ; X) ; Z ⇒ W", source: { ref: Pao02, where: "Def. 4.17, p. 132" } }
+  - { id: E_semi, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "(E;)", latex: "(\\mathrm{E};)" },
+      premises: ["(X ; Y) ; Z ⇒ W"], conclusion: "(X ; Z) ; Y ⇒ W", source: { ref: Pao02, where: "Def. 4.17, p. 132" } }
+  - { id: C_semi, role: structural, structural: { kind: contraction }, search: false, label: { unicode: "(C;)", latex: "(\\mathrm{C};)" },
+      premises: ["(X ; Y) ; Y ⇒ Z"], conclusion: "X ; Y ⇒ Z", source: { ref: Pao02, where: "Def. 4.17, p. 132" } }
+  - { id: A_comma, role: structural, structural: { kind: other }, search: false, label: { unicode: "(A,)", latex: "(\\mathrm{A},)" },
+      premises: ["X , (Y , Z) ⇒ W"], conclusion: "(X , Y) , Z ⇒ W", source: { ref: Pao02, where: "Def. 4.17, p. 132" } }
+  - { id: W_comma, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(W,)", latex: "(\\mathrm{W},)" },
+      premises: ["X ⇒ Y"], conclusion: "X , Z ⇒ Y", source: { ref: Pao02, where: "Def. 4.17, p. 132 (thinning)" } }
+  - { id: E_comma, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "(E,)", latex: "(\\mathrm{E},)" },
+      premises: ["X , Y ⇒ W"], conclusion: "Y , X ⇒ W", source: { ref: Pao02, where: "Def. 4.17, p. 132" } }
+  - { id: C_comma, role: structural, structural: { kind: contraction }, search: false, label: { unicode: "(C,)", latex: "(\\mathrm{C},)" },
+      premises: ["X , X ⇒ Z"], conclusion: "X ⇒ Z", source: { ref: Pao02, where: "Def. 4.17, p. 132" } }
+  - { id: empty_I, role: structural, structural: { kind: other }, search: false, label: { unicode: "(∅I)", latex: "(\\emptyset\\mathrm{I})" },
+      premises: ["X ⇒ Y"], conclusion: "∅ ; X ⇒ Y", source: { ref: Pao02, where: "Def. 4.17, p. 132" } }
+  - { id: empty_E, role: structural, structural: { kind: other }, search: false, label: { unicode: "(∅E)", latex: "(\\emptyset\\mathrm{E})" },
+      premises: ["∅ ; X ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Pao02, where: "Def. 4.17, p. 132" } }
+  - { id: and_R, role: operational, connective: and, label: { unicode: "∧R", latex: "\\wedge R" },
+      premises: ["X ⇒ A", "X ⇒ B"], conclusion: "X ⇒ A ∧ B", source: { ref: Pao02, where: "Def. 4.17, p. 133 (LR+); DR02 sec. 4.9" } }
+  - { id: and_L, role: operational, connective: and, label: { unicode: "∧L", latex: "\\wedge L" },
+      premises: ["A , B ⇒ X"], conclusion: "A ∧ B ⇒ X", source: { ref: Pao02, where: "Def. 4.17, p. 133" } }
+  - { id: or_R1, role: operational, connective: or, label: { unicode: "∨R", latex: "\\vee R" },
+      premises: ["X ⇒ A"], conclusion: "X ⇒ A ∨ B", source: { ref: Pao02, where: "Def. 4.17, p. 133 (LR+); DR02 sec. 4.9" } }
+  - { id: or_R2, role: operational, connective: or, label: { unicode: "∨R", latex: "\\vee R" },
+      premises: ["X ⇒ B"], conclusion: "X ⇒ A ∨ B", source: { ref: Pao02, where: "Def. 4.17, p. 133 (LR+); DR02 sec. 4.9" } }
+  - { id: or_L, role: operational, connective: or, label: { unicode: "∨L", latex: "\\vee L" },
+      premises: ["A ⇒ X", "B ⇒ X"], conclusion: "A ∨ B ⇒ X", source: { ref: Pao02, where: "Def. 4.17, p. 133" } }
+  - { id: imp_R, role: operational, connective: imp, label: { unicode: "→R", latex: "\\to R" },
+      premises: ["X ; A ⇒ B"], conclusion: "X ⇒ A → B", source: { ref: Pao02, where: "Def. 4.17, p. 133 (LR+); DR02 sec. 4.9" } }
+  - { id: imp_L, role: operational, connective: imp, label: { unicode: "→L", latex: "\\to L" },
+      premises: ["X ⇒ A", "B ⇒ Y"], conclusion: "A → B ⇒ *X ; Y", source: { ref: Pao02, where: "Def. 4.17, p. 133" } }
+  - { id: tensor_R, role: operational, connective: lr_tensor, label: { unicode: "⊗R", latex: "\\otimes R" },
+      premises: ["X ⇒ A", "Y ⇒ B"], conclusion: "X ; Y ⇒ A ⊗ B", source: { ref: Pao02, where: "Def. 4.17, p. 133 (LR+); DR02 sec. 4.9" } }
+  - { id: tensor_L, role: operational, connective: lr_tensor, label: { unicode: "⊗L", latex: "\\otimes L" },
+      premises: ["A ; B ⇒ X"], conclusion: "A ⊗ B ⇒ X", source: { ref: Pao02, where: "Def. 4.17, p. 133" } }
+  - { id: plus_R, role: operational, connective: plus, label: { unicode: "⊕R", latex: "\\oplus R" },
+      premises: ["X ⇒ A ; B"], conclusion: "X ⇒ A ⊕ B", source: { ref: Pao02, where: "Def. 4.17, p. 133 (corrected: the printed conclusion has Y; plan D9)" } }
+  - { id: plus_L, role: operational, connective: plus, label: { unicode: "⊕L", latex: "\\oplus L" },
+      premises: ["A ⇒ X", "B ⇒ Y"], conclusion: "A ⊕ B ⇒ X ; Y", source: { ref: Pao02, where: "Def. 4.17, p. 133" } }
+  - { id: one_R, role: axiom, connective: one, label: { unicode: "1R", latex: "1R" },
+      conclusion: "∅ ⇒ 1", source: { ref: Pao02, where: "Def. 4.17, p. 133" } }
+  - { id: one_L, role: operational, connective: one, label: { unicode: "1L", latex: "1L" },
+      premises: ["∅ ⇒ X"], conclusion: "1 ⇒ X", source: { ref: Pao02, where: "Def. 4.17, p. 133" } }
+  - { id: zero_L, role: axiom, connective: zero, label: { unicode: "0L", latex: "0L" },
+      conclusion: "0 ⇒ ∅", source: { ref: Pao02, where: "Def. 4.17, p. 133" } }
+  - { id: zero_R, role: operational, connective: zero, label: { unicode: "0R", latex: "0R" },
+      premises: ["X ⇒ ∅"], conclusion: "X ⇒ 0", source: { ref: Pao02, where: "Def. 4.17, p. 133" } }
+  - { id: neg_L, role: operational, connective: neg, label: { unicode: "¬L", latex: "\\neg L" },
+      premises: ["*A ⇒ X"], conclusion: "¬A ⇒ X", source: { ref: Pao02, where: "Def. 4.17, p. 133" } }
+  - { id: neg_R, role: operational, connective: neg, label: { unicode: "¬R", latex: "\\neg R" },
+      premises: ["X ⇒ *A"], conclusion: "X ⇒ ¬A", source: { ref: Pao02, where: "Def. 4.17, p. 133" } }

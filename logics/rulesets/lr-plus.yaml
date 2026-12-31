@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+#
+# Gentzen calculus LR+ of R+ (DR02 sec. 4.9, pp. 98-101), as data. Sequents `X ⇒ A`: `X` is a bunch
+# whose operators `;` (intensional) and `,` (extensional) are `ac: multiset` (the permutation and the
+# alternation of DR02 are implicit in the canonical form; the contraction is explicit), `A` a formula.
+# The conditional is written `⊃` (it shows as `→` through `display`). Differences with DR02 (see the
+# `scope` of lr-plus): the antecedent is never empty (`t ⇒ A` stands for `⇒ A`, as in AB92 sec. 61),
+# and Cut is not a rule of the search calculus.
+cqent: 1
+kind: ruleset
+id: lr-plus-ops
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: id, role: axiom, switch: identity, structural: { kind: identity },
+      label: { unicode: "Id", latex: "\\mathrm{Id}" }, conclusion: "A ⇒ A",
+      source: { ref: DR02, where: "sec. 4.9, p. 98" } }
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "⇒→", latex: "\\Rightarrow\\to" },
+      premises: ["X ; A ⇒ B"], conclusion: "X ⇒ A ⊃ B", source: { ref: DR02, where: "sec. 4.9, p. 99" } }
+  - { id: imp_L, connective: imp, role: operational, label: { unicode: "→⇒", latex: "\\to\\Rightarrow" },
+      premises: ["X ⇒ A", "W⟦B⟧ ⇒ C"], conclusion: "W⟦X ; A ⊃ B⟧ ⇒ C", source: { ref: DR02, where: "sec. 4.9, p. 99" } }
+  - { id: and_R, connective: and, role: operational, invertible: true, label: { unicode: "⇒∧", latex: "\\Rightarrow\\wedge" },
+      premises: ["X ⇒ A", "X ⇒ B"], conclusion: "X ⇒ A ∧ B", source: { ref: DR02, where: "sec. 4.9, p. 99" } }
+  - { id: and_L, connective: and, role: operational, invertible: true, label: { unicode: "∧⇒", latex: "\\wedge\\Rightarrow" },
+      premises: ["W⟦A , B⟧ ⇒ C"], conclusion: "W⟦A ∧ B⟧ ⇒ C", source: { ref: DR02, where: "sec. 4.9, p. 99" } }
+  - { id: or_R1, connective: or, role: operational, label: { unicode: "⇒∨₁", latex: "\\Rightarrow\\vee_1" },
+      premises: ["X ⇒ A"], conclusion: "X ⇒ A ∨ B", source: { ref: DR02, where: "sec. 4.9, p. 99" } }
+  - { id: or_R2, connective: or, role: operational, label: { unicode: "⇒∨₂", latex: "\\Rightarrow\\vee_2" },
+      premises: ["X ⇒ B"], conclusion: "X ⇒ A ∨ B", source: { ref: DR02, where: "sec. 4.9, p. 99" } }
+  - { id: or_L, connective: or, role: operational, invertible: true, label: { unicode: "∨⇒", latex: "\\vee\\Rightarrow" },
+      premises: ["W⟦A⟧ ⇒ C", "W⟦B⟧ ⇒ C"], conclusion: "W⟦A ∨ B⟧ ⇒ C", source: { ref: DR02, where: "sec. 4.9, p. 99" } }
+  - { id: fuse_R, connective: bn_fuse, role: operational, label: { unicode: "⇒∘", latex: "\\Rightarrow\\circ" },
+      premises: ["X ⇒ A", "Y ⇒ B"], conclusion: "X ; Y ⇒ A ∘ B", source: { ref: DR02, where: "sec. 4.9, p. 99" } }
+  - { id: fuse_L, connective: bn_fuse, role: operational, invertible: true, label: { unicode: "∘⇒", latex: "\\circ\\Rightarrow" },
+      premises: ["W⟦A ; B⟧ ⇒ C"], conclusion: "W⟦A ∘ B⟧ ⇒ C", source: { ref: DR02, where: "sec. 4.9, p. 99" } }
+  - { id: t_L, connective: bn_t, role: operational, label: { unicode: "t⇒", latex: "t\\Rightarrow" },
+      premises: ["W⟦X⟧ ⇒ A"], conclusion: "W⟦X ; t⟧ ⇒ A", source: { ref: DR02, where: "sec. 4.9, p. 100 (AB92 sec. 61.2: antecedent never empty)" } }
+  # contraction `β∗β` of DR02, one rule per operator (permutation is implicit); the search does not use it (explosive backwards)
+  - { id: contr_semi, role: structural, search: false, structural: { kind: other },
+      label: { unicode: "W;", latex: "\\mathrm{W}_{;}" },
+      premises: ["W⟦X ; X⟧ ⇒ A"], conclusion: "W⟦X⟧ ⇒ A", source: { ref: DR02, where: "sec. 4.9, p. 98" } }
+  - { id: contr_comma, role: structural, search: false, structural: { kind: other },
+      label: { unicode: "W,", latex: "\\mathrm{W}_{,}" },
+      premises: ["W⟦X , X⟧ ⇒ A"], conclusion: "W⟦X⟧ ⇒ A", source: { ref: DR02, where: "sec. 4.9, p. 98" } }
+  # thinning, only on the extensional comma (the whole point of LR+)
+  - { id: thin, role: structural, search: true, structural: { kind: other },
+      label: { unicode: "K,", latex: "\\mathrm{K}_{,}" },
+      premises: ["W⟦X⟧ ⇒ A"], conclusion: "W⟦X , Y⟧ ⇒ A", source: { ref: DR02, where: "sec. 4.9, p. 98 (only with the extensional comma)" } }
+  # DERIVED rule, not in DR02: the intensional context distributes over the extensional comma. It is
+  # contr_comma on `(X , Y) ; Z` followed by two thinnings, so it adds no theorem; the search uses it
+  # in place of the contraction (explosive backwards) to give each member of a `,` its own copy of Z.
+  - { id: dist_comma, role: structural, search: true, structural: { kind: other },
+      label: { unicode: "dist", latex: "\\mathrm{dist}" },
+      premises: ["W⟦(X ; Z) , (Y ; Z)⟧ ⇒ A"], conclusion: "W⟦(X , Y) ; Z⟧ ⇒ A",
+      source: { ref: DR02, where: "sec. 4.9, p. 98 (derived from contraction and thinning; reader's choice)" } }

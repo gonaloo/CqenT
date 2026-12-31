@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Basic formulas of the Hilbert-style calculus LHJ of Gentzen [Gen35b sec. V.2, p. 419], propositional
+# part; the quantifier schemas 2.51, 2.52 and their rules are the second ruleset below. The ids
+# G2_11 ... G2_42 follow Gentzen's numbering; the rule of inference is modus ponens
+# (hilbert-mp). LHK adds the excluded middle as a schema (see logics/hilbert-gen35.yaml).
+cqent: 1
+kind: ruleset
+id: gen35-lhj
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: G2_11, role: axiom, label: { unicode: "2.11", latex: "2.11" }, conclusion: "⊢ A ⊃ A", source: { ref: Gen35, where: "p. 419" } }
+  - { id: G2_12, role: axiom, label: { unicode: "2.12", latex: "2.12" }, conclusion: "⊢ A ⊃ (B ⊃ A)", source: { ref: Gen35, where: "p. 419" } }
+  - { id: G2_13, role: axiom, label: { unicode: "2.13", latex: "2.13" }, conclusion: "⊢ (A ⊃ (A ⊃ B)) ⊃ (A ⊃ B)", source: { ref: Gen35, where: "p. 419" } }
+  - { id: G2_14, role: axiom, label: { unicode: "2.14", latex: "2.14" }, conclusion: "⊢ (A ⊃ (B ⊃ C)) ⊃ (B ⊃ (A ⊃ C))", source: { ref: Gen35, where: "p. 419" } }
+  - { id: G2_15, role: axiom, label: { unicode: "2.15", latex: "2.15" }, conclusion: "⊢ (A ⊃ B) ⊃ ((B ⊃ C) ⊃ (A ⊃ C))", source: { ref: Gen35, where: "p. 419" } }
+  - { id: G2_21, role: axiom, connective: and, label: { unicode: "2.21", latex: "2.21" }, conclusion: "⊢ (A ∧ B) ⊃ A", source: { ref: Gen35, where: "p. 419" } }
+  - { id: G2_22, role: axiom, connective: and, label: { unicode: "2.22", latex: "2.22" }, conclusion: "⊢ (A ∧ B) ⊃ B", source: { ref: Gen35, where: "p. 419" } }
+  - { id: G2_23, role: axiom, connective: and, label: { unicode: "2.23", latex: "2.23" }, conclusion: "⊢ (A ⊃ B) ⊃ ((A ⊃ C) ⊃ (A ⊃ (B ∧ C)))", source: { ref: Gen35, where: "p. 419" } }
+  - { id: G2_31, role: axiom, connective: or, label: { unicode: "2.31", latex: "2.31" }, conclusion: "⊢ A ⊃ (A ∨ B)", source: { ref: Gen35, where: "p. 419" } }
+  - { id: G2_32, role: axiom, connective: or, label: { unicode: "2.32", latex: "2.32" }, conclusion: "⊢ B ⊃ (A ∨ B)", source: { ref: Gen35, where: "p. 419" } }
+  - { id: G2_33, role: axiom, connective: or, label: { unicode: "2.33", latex: "2.33" }, conclusion: "⊢ (A ⊃ C) ⊃ ((B ⊃ C) ⊃ ((A ∨ B) ⊃ C))", source: { ref: Gen35, where: "p. 419" } }
+  - { id: G2_41, role: axiom, connective: neg, label: { unicode: "2.41", latex: "2.41" }, conclusion: "⊢ (A ⊃ B) ⊃ ((A ⊃ ¬B) ⊃ ¬A)", source: { ref: Gen35, where: "p. 419" } }
+  - { id: G2_42, role: axiom, connective: neg, label: { unicode: "2.42", latex: "2.42" }, conclusion: "⊢ ¬A ⊃ (A ⊃ B)", source: { ref: Gen35, where: "p. 419" } }
+---
+# Quantifier part of LHJ [Gen35b sec. V.2, pp. 419-420]: schemas 2.51, 2.52 and the two rules. The
+# source writes Fa for the result of putting the free variable a in the place of x; here A[t/x].
+# C is the formula that does not depend on a. The variable condition (a does not occur in the lower
+# formula) is `fresh(y)`. A[t/x] is computed, not matched: 2.51 and 2.52 are checked by the kernel
+# from a given substitution and cannot be applied backwards.
+cqent: 1
+kind: ruleset
+id: gen35-quant
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: G2_51, role: axiom, connective: forall, label: { unicode: "2.51", latex: "2.51" }, conclusion: "⊢ (∀x A) ⊃ A[t/x]", source: { ref: Gen35, where: "p. 419" } }
+  - { id: G2_52, role: axiom, connective: exists, label: { unicode: "2.52", latex: "2.52" }, conclusion: "⊢ A[t/x] ⊃ (∃x A)", source: { ref: Gen35, where: "p. 419" } }
+  - { id: G_all, role: operational, connective: forall, label: { unicode: "∀-rule", latex: "\\forall\\text{-rule}" },
+      premises: ["⊢ C ⊃ A[y/x]"], conclusion: "⊢ C ⊃ (∀x A)", when: ["fresh(y)"], source: { ref: Gen35, where: "p. 420" } }
+  - { id: G_ex, role: operational, connective: exists, label: { unicode: "∃-rule", latex: "\\exists\\text{-rule}" },
+      premises: ["⊢ A[y/x] ⊃ C"], conclusion: "⊢ (∃x A) ⊃ C", when: ["fresh(y)"], source: { ref: Gen35, where: "p. 420" } }

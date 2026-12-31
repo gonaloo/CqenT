@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The rules of 3SK [TB25 Defs. 4.5.1-4.5.4, pp. 141-142, after R12 §4.2]: identity on atoms, the three
+# weakenings, the three Cuts (never used by the search) and the operational rules of ¬, ∧ and ∨ with
+# SHARED contexts. Moved out of logics/3sk.yaml so that other logics (st-3sk-t) can include them.
+cqent: 1
+kind: ruleset
+id: 3sk
+format: three-sided
+context_compat: [set]
+rules:
+  - { id: id, role: axiom, structural: { kind: identity }, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "P | P | P", when: ["atom(P)"], source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+  - { id: W0, role: structural, structural: { kind: weakening, slot: zero }, label: { unicode: "0W", latex: "0\\mathrm{W}" },
+      premises: ["Γ | Σ | Δ"], conclusion: "Γ, Π | Σ | Δ", source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+  - { id: Wh, role: structural, structural: { kind: weakening, slot: half }, label: { unicode: "½W", latex: "\\tfrac{1}{2}\\mathrm{W}" },
+      premises: ["Γ | Σ | Δ"], conclusion: "Γ | Σ, Π | Δ", source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+  - { id: W1, role: structural, structural: { kind: weakening, slot: one }, label: { unicode: "1W", latex: "1\\mathrm{W}" },
+      premises: ["Γ | Σ | Δ"], conclusion: "Γ | Σ | Δ, Π", source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+  - { id: cut_01, role: structural, search: false, structural: { kind: cut }, label: { unicode: "Cut(0,1)", latex: "\\mathrm{Cut}(0,1)" },
+      premises: ["Γ, A | Σ | Δ", "Γ | Σ | Δ, A"], conclusion: "Γ | Σ | Δ", source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+  - { id: cut_0h, role: structural, search: false, structural: { kind: cut }, label: { unicode: "Cut(0,½)", latex: "\\mathrm{Cut}(0,\\tfrac{1}{2})" },
+      premises: ["Γ, A | Σ | Δ", "Γ | Σ, A | Δ"], conclusion: "Γ | Σ | Δ", source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+  - { id: cut_h1, role: structural, search: false, structural: { kind: cut }, label: { unicode: "Cut(½,1)", latex: "\\mathrm{Cut}(\\tfrac{1}{2},1)" },
+      premises: ["Γ | Σ, A | Δ", "Γ | Σ | Δ, A"], conclusion: "Γ | Σ | Δ", source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+  - { id: neg_0, connective: neg, role: operational, invertible: true, label: { unicode: "0¬", latex: "0\\neg" },
+      premises: ["Γ | Σ | Δ, A"], conclusion: "Γ, ¬A | Σ | Δ", source: { ref: TB25, where: "Def. 4.5.4, p. 142" } }
+  - { id: neg_h, connective: neg, role: operational, invertible: true, label: { unicode: "½¬", latex: "\\tfrac{1}{2}\\neg" },
+      premises: ["Γ | Σ, A | Δ"], conclusion: "Γ | Σ, ¬A | Δ", source: { ref: TB25, where: "Def. 4.5.4, p. 142" } }
+  - { id: neg_1, connective: neg, role: operational, invertible: true, label: { unicode: "1¬", latex: "1\\neg" },
+      premises: ["Γ, A | Σ | Δ"], conclusion: "Γ | Σ | Δ, ¬A", source: { ref: TB25, where: "Def. 4.5.4, p. 142" } }
+  - { id: and_0, connective: and, role: operational, invertible: true, label: { unicode: "0∧", latex: "0\\wedge" },
+      premises: ["Γ, A, B | Σ | Δ"], conclusion: "Γ, A ∧ B | Σ | Δ", source: { ref: TB25, where: "Def. 4.5.4, p. 142" } }
+  - { id: and_h, connective: and, role: operational, invertible: true, label: { unicode: "½∧", latex: "\\tfrac{1}{2}\\wedge" },
+      premises: ["Γ | Σ, A, B | Δ", "Γ | Σ, A | Δ, A", "Γ | Σ, B | Δ, B"], conclusion: "Γ | Σ, A ∧ B | Δ",
+      source: { ref: TB25, where: "Def. 4.5.4, p. 142" } }
+  - { id: and_1, connective: and, role: operational, invertible: true, label: { unicode: "1∧", latex: "1\\wedge" },
+      premises: ["Γ | Σ | Δ, A", "Γ | Σ | Δ, B"], conclusion: "Γ | Σ | Δ, A ∧ B", source: { ref: TB25, where: "Def. 4.5.4, p. 142" } }
+  - { id: or_0, connective: or, role: operational, invertible: true, label: { unicode: "0∨", latex: "0\\vee" },
+      premises: ["Γ, A | Σ | Δ", "Γ, B | Σ | Δ"], conclusion: "Γ, A ∨ B | Σ | Δ", source: { ref: TB25, where: "Def. 4.5.4, p. 142" } }
+  - { id: or_h, connective: or, role: operational, invertible: true, label: { unicode: "½∨", latex: "\\tfrac{1}{2}\\vee" },
+      premises: ["Γ | Σ, A, B | Δ", "Γ, A | Σ, A | Δ", "Γ, B | Σ, B | Δ"], conclusion: "Γ | Σ, A ∨ B | Δ",
+      source: { ref: TB25, where: "Def. 4.5.4, p. 142" } }
+  - { id: or_1, connective: or, role: operational, invertible: true, label: { unicode: "1∨", latex: "1\\vee" },
+      premises: ["Γ | Σ | Δ, A, B"], conclusion: "Γ | Σ | Δ, A ∨ B", source: { ref: TB25, where: "Def. 4.5.4, p. 142" } }

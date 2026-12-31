@@ -1,0 +1,133 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: dl-b
+name: { es: "DL{b} (lógica display booleana de Belnap)", en: "DL{b} (Belnap's boolean display logic)" }
+sources:
+  - { ref: Bel82, where: "secs. 3.2-3.4 (postulates), sec. 5.1, p. 396 (the boolean family)" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot]
+  struct_ops: [dsp_unit, dsp_comp, dsp_star]
+sequent: { format: struct }
+include: [bel82-base, bel82-unit, bel82-K, bel82-W]
+semantics:
+  kind: struct-reading
+  matrix: cl2
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+  imp: imp
+  reading:
+    dsp_unit: { ant: "⊤", cons: "⊥" }
+    dsp_star: { ant: "¬ c($1)", cons: "¬ a($1)" }
+    dsp_comp: { ant: "a($1) ∧ a($2)", cons: "c($1) ∨ c($2)" }
+  exact: true
+  semantic_source: { ref: Bel82, where: "sec. 5.1, p. 396" }
+search: { strategy: backward, complete: false, depth: 20 }
+tags: [display, boolean]
+---
+cqent: 1
+kind: logic
+id: dl-r
+name: { es: "DL{r} (lógica display relevante de Belnap)", en: "DL{r} (Belnap's relevant display logic)" }
+sources:
+  - { ref: Bel82, where: "secs. 3.2-3.4 (postulates), sec. 5.2, p. 397 (family r)" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot]
+  struct_ops: [dsp_unit, dsp_comp, dsp_star]
+sequent: { format: struct }
+include: [bel82-base, bel82-unit, bel82-Istar-plus, bel82-B, bel82-C, bel82-W]
+search: { strategy: backward, complete: false, depth: 20 }
+scope:
+  es: "Solo la familia r de Belnap (reglas estructurales I+, I-, I*+, I*-, B, C, W). Sin semántica de marcos ternarios: la relación con R (DSP-13) queda sin probar (nota «Añadido en prueba», p. 398)."
+  en: "Belnap's family r only (structural rules I+, I-, I*+, I*-, B, C, W). No ternary-frame semantics: the relation with R (DSP-13) is not tested (the note added in proof, p. 398)."
+  fragment: false
+  omitted: [semantics]
+tags: [display, relevant]
+---
+cqent: 1
+kind: logic
+id: dl-rb
+name: { es: "DL{r,b} (display: familia relevante con negación booleana)", en: "DL{r,b} (display: the relevant family with boolean negation)" }
+sources:
+  - { ref: Bel82, where: "secs. 3.2-3.4 (postulates), sec. 5.2, p. 397 (families r and b together)" }
+language:
+  connectives: [neg, and, or, imp, dsp_neg_b, dsp_and_b, dsp_or_b, dsp_imp_b]
+  constants: [top, bot, dsp_top_b, dsp_bot_b]
+  struct_ops: [dsp_unit, dsp_comp, dsp_star, dsp_unit_b, dsp_comp_b, dsp_minus]
+sequent: { format: struct }
+include: [bel82-base, bel82-unit, bel82-Istar-plus, bel82-B, bel82-C, bel82-W, bel82-base-b, bel82-red-b]
+search: { strategy: backward, complete: false, depth: 20 }
+scope:
+  es: "Dos familias de Belnap, r y b (sec. 5.2). Los conectivos y operadores de la segunda llevan el índice b. Sin semántica: la relación con CR/RC (DSP-13) queda sin probar."
+  en: "Belnap's two families r and b (sec. 5.2). The connectives and operators of the second carry the index b. No semantics: the relation with CR/RC (DSP-13) is not tested."
+  fragment: false
+  omitted: [semantics]
+tags: [display, relevant, boolean]
+---
+cqent: 1
+kind: logic
+id: dkt
+name: { es: "DKt (lógica display de Wansing para Kt)", en: "DKt (Wansing's display logic for Kt)" }
+sources:
+  - { ref: Wan98, where: "ch. 3, Def. 3.10, p. 40 (rules), Tables II and III, pp. 38-39" }
+language:
+  connectives: [neg, and, or, imp, dsp_equiv, box, dia, dsp_pbox, dsp_pdia]
+  constants: [top, bot]
+  struct_ops: [dsp_unit, dsp_comp, dsp_pstar, dsp_bullet]
+sequent: { format: struct }
+include: [wan98-base, wan98-bullet, wan98-future, wan98-past, wan98-units, wan98-structure, wan98-mn-future, wan98-mn-past]
+search: { strategy: backward, complete: false, depth: 20 }
+scope:
+  es: "Cálculo display sin semántica asociada en CqenT (la completitud respecto de Kt, Teor. 3.17, no se verifica). Corte (admisible, Teor. 3.14) fuera de la búsqueda."
+  en: "Display calculus with no attached semantics in CqenT (completeness for Kt, Thm. 3.17, is not checked). Cut (admissible, Thm. 3.14) is outside the search."
+  fragment: false
+  omitted: [semantics]
+tags: [display, modal, tense]
+---
+cqent: 1
+kind: logic
+id: dk
+name: { es: "DK (lógica display de Wansing para K)", en: "DK (Wansing's display logic for K)" }
+sources:
+  - { ref: Wan98, where: "ch. 3, Def. 3.10, p. 40 (DKt without the rules of [P] and <P>)" }
+language:
+  connectives: [neg, and, or, imp, dsp_equiv, box, dia]
+  constants: [top, bot]
+  struct_ops: [dsp_unit, dsp_comp, dsp_pstar, dsp_bullet]
+sequent: { format: struct }
+include: [wan98-base, wan98-bullet, wan98-future, wan98-units, wan98-structure, wan98-mn-future]
+search: { strategy: backward, complete: false, depth: 20 }
+scope:
+  es: "Cálculo display sin semántica asociada en CqenT (completitud fuerte respecto de K, Cor. 3.18, no se verifica)."
+  en: "Display calculus with no attached semantics in CqenT (strong completeness for K, Cor. 3.18, is not checked)."
+  fragment: false
+  omitted: [semantics]
+tags: [display, modal]
+---
+cqent: 1
+kind: logic
+id: dcpl
+name: { es: "DCPL (lógica display de Wansing para la lógica proposicional clásica)", en: "DCPL (Wansing's display logic for classical propositional logic)" }
+sources:
+  - { ref: Wan98, where: "ch. 3, Def. 3.10, p. 40 (DK without the rules of [F] and <F>), Cor. 3.19, p. 46" }
+language:
+  connectives: [neg, and, or, imp, dsp_equiv]
+  constants: [top, bot]
+  struct_ops: [dsp_unit, dsp_comp, dsp_pstar]
+sequent: { format: struct }
+include: [wan98-base, wan98-units, wan98-structure]
+semantics:
+  kind: struct-reading
+  matrix: cl2-equiv
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+  imp: imp
+  reading:
+    dsp_unit: { ant: "⊤", cons: "⊥" }
+    dsp_pstar: { ant: "¬ c($1)", cons: "¬ a($1)" }
+    dsp_comp: { ant: "a($1) ∧ a($2)", cons: "c($1) ∨ c($2)" }
+  exact: true
+  semantic_source: { ref: Wan98, where: "ch. 3, Cor. 3.19, p. 46 (strong completeness for CPL)" }
+search: { strategy: backward, complete: false, depth: 20 }
+tags: [display, classical]

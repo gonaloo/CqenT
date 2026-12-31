@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G4ip (Dyckhoff's contraction-free calculus): G3ip with L⊃ split by the form of its antecedent
+# [NvP01 §5.5, p. 122]. There is no rule for ⊥ ⊃ B (reader's doubt D5). Backward search terminates.
+# ¬A abbreviates A ⊃ ⊥.
+cqent: 1
+kind: logic
+id: g4ip
+name: { es: "G4ip (Dyckhoff)", en: "G4ip (Dyckhoff)" }
+sources:
+  - { ref: NvP01, where: "§5.5, pp. 122-125 (rules on p. 122); Props. 5.5.1, 5.5.2, Thms. 5.5.3-5.5.5" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [bot]
+  display: { imp: "⊃" }
+  abbreviations: { neg: "A ⊃ ⊥" }
+sequent: { format: two-sided, context: multiset, max_right: 1 }
+include: [g3ip-core]
+switches:
+  identity: "off"
+  cut: "off"
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  - { id: imp_L0, connective: imp, role: operational, invertible: true, label: { unicode: "L0⊃", latex: "L0\\supset" },
+      premises: ["P, B, Γ ⇒ E"], conclusion: "P, P ⊃ B, Γ ⇒ E", when: ["atom(P)"], source: { ref: NvP01, where: "p. 122" } }
+  - { id: imp_Land, connective: imp, role: operational, invertible: true, label: { unicode: "L&⊃", latex: "L\\&\\supset" },
+      premises: ["C ⊃ (D ⊃ B), Γ ⇒ E"], conclusion: "(C ∧ D) ⊃ B, Γ ⇒ E", source: { ref: NvP01, where: "p. 122" } }
+  - { id: imp_Lor, connective: imp, role: operational, invertible: true, label: { unicode: "L∨⊃", latex: "L\\vee\\supset" },
+      premises: ["C ⊃ B, D ⊃ B, Γ ⇒ E"], conclusion: "(C ∨ D) ⊃ B, Γ ⇒ E", source: { ref: NvP01, where: "p. 122" } }
+  - { id: imp_Limp, connective: imp, role: operational, label: { unicode: "L⊃⊃", latex: "L\\supset\\supset" },
+      premises: ["C, D ⊃ B, Γ ⇒ D", "B, Γ ⇒ E"], conclusion: "(C ⊃ D) ⊃ B, Γ ⇒ E", source: { ref: NvP01, where: "p. 122" } }
+search: { strategy: backward, complete: true, complete_source: "NvP01 §5.5, p. 122 (backward proof search in G4ip terminates)", depth: 200 }
+scope:
+  es: "Solo la parte proposicional."
+  en: "Propositional part only."
+  fragment: true
+  omitted: ["quantifiers"]
+latex: { macros: { "\\Gfip": "\\mathsf{G4ip}" } }
+tags: [intuitionistic, gentzen, tanda1]

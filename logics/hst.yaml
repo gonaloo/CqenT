@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# HST of Fjellstad [Fje22 Def. 3.2, pp. 1331-1332]: the labelled nested calculus of the language of ¬, ∨ and
+# one nullary constant λ (value ½). Read as data: G3SKω (`g3sk-omega`: the rules ∨L, ∨R, ¬L, ¬R, the three
+# initial sequents and the two rules for an inference object, [⇒]L = `arrow_L` and [⇒]R = `arrow_R`, whose label
+# `xy` is the tree of D22) plus the two axioms of λ of `g3sk-half` (λL, λR), restricted to ¬, ∨ and λ.
+# `∧` and `⊃` are abbreviations in the source (p. 1341) and are not primitive here.
+# The label is any `xy` (`label_from` only decides how a metainference written as `Π ⇒ₙ Σ` is encoded).
+# EHST (Fje22 Defs. 5.3-5.4) is not registered: ωL and ωR only move the label of the level (`encode.label_from:
+# st-hierarchy`, already in g3sk-omega) and add no system (hst.md, doubt 3).
+cqent: 1
+kind: logic
+id: hst
+extends: g3sk-omega
+name: { es: "HST (Fjellstad)", en: "HST (Fjellstad)" }
+sources:
+  - { ref: Fje22, where: "Def. 3.2, pp. 1331-1332" }
+  - { ref: CTL22, where: "§7, Thm. 4; §3.3, note 13" }
+language:
+  connectives: [neg, or]
+  constants: [half]
+include: [g3sk-rules]
+rules:
+  - id: arrow_R
+    role: operational
+    invertible: true
+    label: { unicode: "R⇒", latex: "R\\Rightarrow" }
+    premises: ["x:Γ, Θ ⇒ Σ, y:Δ"]
+    conclusion: "Θ ⇒ Σ, (Γ ⇒^{xy} Δ)"
+    source: { ref: Fje22, where: "Def. 3.2, [⇒]R" }
+  - id: arrow_L
+    role: operational
+    invertible: true
+    label: { unicode: "L⇒", latex: "L\\Rightarrow" }
+    premises:
+      - { each: { bind: A, over: Γ }, seq: "Θ ⇒ Σ, x:A" }
+      - { each: { bind: B, over: Δ }, seq: "y:B, Θ ⇒ Σ" }
+    conclusion: "(Γ ⇒^{xy} Δ), Θ ⇒ Σ"
+    source: { ref: Fje22, where: "Def. 3.2, [⇒]L" }
+  - { id: half_R, connective: half, role: axiom, label: { unicode: "λR", latex: "\\lambda R" },
+      conclusion: "Γ ⇒ Δ, t:½", source: { ref: Fje22, where: "Def. 3.2, λR" } }
+  - { id: half_L, connective: half, role: axiom, label: { unicode: "λL", latex: "\\lambda L" },
+      conclusion: "s:½, Γ ⇒ Δ", source: { ref: Fje22, where: "Def. 3.2, λL" } }
+scope:
+  es: "Equivalencia con G3SKω [D], no afirmada por Fje22: la comparación de las reglas de Def. 3.2 con g3sk-omega y g3sk-half es de la ficha (hst.md, duda 1), y Fje22 no cita a CTL22. Lenguaje reducido a ¬, ∨ y λ (∧ y ⊃ son abreviaturas en la fuente). Sin EHST (la etiqueta ω solo traslada la del nivel: ver encode.label_from) y sin las semánticas de rebanada con árbol de etiquetas arbitrario más allá de lo que ya da g3sk-omega."
+  en: "Equivalence with G3SKω [D], not claimed by Fje22: the comparison of the rules of Def. 3.2 with g3sk-omega and g3sk-half is the sheet's (hst.md, doubt 1), and Fje22 does not cite CTL22. Language reduced to ¬, ∨ and λ (∧ and ⊃ are abbreviations in the source). No EHST (the label ω only moves the label of the level: see encode.label_from) and no slice semantics with an arbitrary label tree beyond what g3sk-omega gives."
+  fragment: true
+  omitted: ["EHST (ωL, ωR)", "∧ and ⊃ as primitives"]
+tags: [kleene, calculus, metainferential, labelled, tanda4]

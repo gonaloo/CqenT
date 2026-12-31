@@ -1,0 +1,53 @@
+{
+  "name": "cqent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CqenT — sequent calculus for substructural and metainferential logics",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build.mjs",
+    "build:web": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run --passWithNoTests",
+    "test:facts": "vitest run tests/facts --passWithNoTests",
+    "test:latex": "vitest run tests/latex --passWithNoTests",
+    "lint": "eslint . && node scripts/check-headers.mjs && node scripts/check-boundaries.mjs",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "limitations": "node scripts/limitations.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "bundle:logics": "node scripts/bundle-logics.mjs",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tauri-apps/cli": "^2.13.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^10.17.0",
+    "fast-check": "^4.11.0",
+    "jsdom": "^31.3.0",
+    "opentype.js": "^2.0.2",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "katex": "^0.19.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "yaml": "^2.9.1"
+  }
+}

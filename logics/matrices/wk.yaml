@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Weak Kleene: the intermediate value is infectious in every binary operation.
+cqent: 1
+kind: matrix
+id: wk
+name: "Weak Kleene"
+domain: ["0", "½", "1"]
+constants: { top: 2, bot: 0, half: 1 }
+ops:
+  neg: [2, 1, 0]
+  and: [[0, 1, 0], [1, 1, 1], [0, 1, 2]]
+  or: [[0, 1, 2], [1, 1, 1], [2, 1, 2]]
+  imp: [[2, 1, 2], [1, 1, 1], [0, 1, 2]]
+source: { ref: PD23, where: "p. 29" }

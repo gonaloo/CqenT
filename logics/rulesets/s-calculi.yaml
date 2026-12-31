@@ -1,0 +1,136 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Shared rules of the validity calculi S⁺_X and of the invalidity calculi S⁻_X of Da Ré and
+# Pailos [DP22 Defs. 2.1-2.4, 3.1-3.4; PD23 §8.2] for X in ST, TS, K3, LP. The axioms, which
+# differ from one logic to another, are in logics/s-calculi.yaml.
+# Contexts are multisets [DP22]. All rules of S⁺ are invertible [DP22 Lemma 2.6].
+cqent: 1
+kind: ruleset
+id: s-plus-ops
+format: two-sided
+context_compat: [multiset, set]
+rules:
+  - { id: and_L, connective: and, role: operational, invertible: true,
+      label: { unicode: "∧L", latex: "\\wedge L" },
+      premises: ["Γ, A, B ⇒ Δ"], conclusion: "Γ, A ∧ B ⇒ Δ", source: { ref: DP22, where: "§2, pp. 328-332" } }
+  - { id: and_R, connective: and, role: operational, invertible: true,
+      label: { unicode: "∧R", latex: "\\wedge R" },
+      premises: ["Γ ⇒ A, Δ", "Γ ⇒ B, Δ"], conclusion: "Γ ⇒ A ∧ B, Δ", source: { ref: DP22, where: "§2, pp. 328-332" } }
+  - { id: or_L, connective: or, role: operational, invertible: true,
+      label: { unicode: "∨L", latex: "\\vee L" },
+      premises: ["Γ, A ⇒ Δ", "Γ, B ⇒ Δ"], conclusion: "Γ, A ∨ B ⇒ Δ", source: { ref: DP22, where: "§2, pp. 328-332" } }
+  - { id: or_R, connective: or, role: operational, invertible: true,
+      label: { unicode: "∨R", latex: "\\vee R" },
+      premises: ["Γ ⇒ A, B, Δ"], conclusion: "Γ ⇒ A ∨ B, Δ", source: { ref: DP22, where: "§2, pp. 328-332" } }
+---
+# K3 and LP: no direct rules for the negation of a compound formula; only through De Morgan.
+cqent: 1
+kind: ruleset
+id: s-plus-neg-kleene
+format: two-sided
+context_compat: [multiset, set]
+rules:
+  - { id: nn_L, connective: neg, role: operational, invertible: true,
+      label: { unicode: "L¬¬", latex: "L\\neg\\neg" },
+      premises: ["Γ, A ⇒ Δ"], conclusion: "Γ, ¬¬A ⇒ Δ", source: { ref: DP22, where: "Defs. 2.1, 2.2" } }
+  - { id: nn_R, connective: neg, role: operational, invertible: true,
+      label: { unicode: "R¬¬", latex: "R\\neg\\neg" },
+      premises: ["Γ ⇒ A, Δ"], conclusion: "Γ ⇒ ¬¬A, Δ", source: { ref: DP22, where: "Defs. 2.1, 2.2" } }
+  - { id: nand_L, connective: neg, role: operational, invertible: true,
+      label: { unicode: "L¬∧", latex: "L\\neg\\wedge" },
+      premises: ["Γ, ¬A ∨ ¬B ⇒ Δ"], conclusion: "Γ, ¬(A ∧ B) ⇒ Δ", source: { ref: DP22, where: "Defs. 2.1, 2.2" } }
+  - { id: nand_R, connective: neg, role: operational, invertible: true,
+      label: { unicode: "R¬∧", latex: "R\\neg\\wedge" },
+      premises: ["Γ ⇒ ¬A ∨ ¬B, Δ"], conclusion: "Γ ⇒ ¬(A ∧ B), Δ", source: { ref: DP22, where: "Defs. 2.1, 2.2" } }
+  - { id: nor_L, connective: neg, role: operational, invertible: true,
+      label: { unicode: "L¬∨", latex: "L\\neg\\vee" },
+      premises: ["Γ, ¬A ∧ ¬B ⇒ Δ"], conclusion: "Γ, ¬(A ∨ B) ⇒ Δ", source: { ref: DP22, where: "Defs. 2.1, 2.2" } }
+  - { id: nor_R, connective: neg, role: operational, invertible: true,
+      label: { unicode: "R¬∨", latex: "R\\neg\\vee" },
+      premises: ["Γ ⇒ ¬A ∧ ¬B, Δ"], conclusion: "Γ ⇒ ¬(A ∨ B), Δ", source: { ref: DP22, where: "Defs. 2.1, 2.2" } }
+---
+# ST and TS: the usual classical rules for negation.
+cqent: 1
+kind: ruleset
+id: s-plus-neg-classical
+format: two-sided
+context_compat: [multiset, set]
+rules:
+  - { id: neg_L, connective: neg, role: operational, invertible: true,
+      label: { unicode: "¬L", latex: "\\neg L" },
+      premises: ["Γ ⇒ A, Δ"], conclusion: "Γ, ¬A ⇒ Δ", source: { ref: DP22, where: "Defs. 2.3, 2.4" } }
+  - { id: neg_R, connective: neg, role: operational, invertible: true,
+      label: { unicode: "¬R", latex: "\\neg R" },
+      premises: ["A, Γ ⇒ Δ"], conclusion: "Γ ⇒ ¬A, Δ", source: { ref: DP22, where: "Defs. 2.3, 2.4" } }
+---
+# Invalidity calculi S⁻_X. A derivable antisequent `Γ ⇏ Δ` says that the inference Γ ⇒ Δ is
+# invalid [DP22 Thm. 3.5]. Rules that are an equivalence are invertible; the choice of a
+# conjunct on the right (R∧⁻) or of a disjunct on the left (L∨⁻) is not.
+cqent: 1
+kind: ruleset
+id: s-minus-ops
+format: antisequent
+context_compat: [multiset, set]
+rules:
+  - { id: eseq, role: axiom, label: { unicode: "ESeq", latex: "\\mathrm{ESeq}" },
+      conclusion: "⇏", source: { ref: DP22, where: "§3, Defs. 3.1-3.4" } }
+  - { id: LK_m, role: structural, search: false, structural: { kind: other }, label: { unicode: "LK⁻", latex: "LK^{-}" },
+      premises: ["Γ, Σ ⇏ Δ"], conclusion: "Γ ⇏ Δ", source: { ref: DP22, where: "§3; Fact 3.6 (eliminable)" } }
+  - { id: RK_m, role: structural, search: false, structural: { kind: other }, label: { unicode: "RK⁻", latex: "RK^{-}" },
+      premises: ["Γ ⇏ Π, Δ"], conclusion: "Γ ⇏ Δ", source: { ref: DP22, where: "§3; Fact 3.6 (eliminable)" } }
+  - { id: and_L, connective: and, role: operational, invertible: true,
+      label: { unicode: "∧L⁻", latex: "\\wedge L^{-}" },
+      premises: ["Γ, A, B ⇏ Δ"], conclusion: "Γ, A ∧ B ⇏ Δ", source: { ref: DP22, where: "§3" } }
+  - { id: and_R1, connective: and, role: operational,
+      label: { unicode: "∧R⁻", latex: "\\wedge R^{-}" },
+      premises: ["Γ ⇏ A, Δ"], conclusion: "Γ ⇏ A ∧ B, Δ", source: { ref: DP22, where: "§3" } }
+  - { id: and_R2, connective: and, role: operational,
+      label: { unicode: "∧R⁻′", latex: "\\wedge R^{-\\prime}" },
+      premises: ["Γ ⇏ B, Δ"], conclusion: "Γ ⇏ A ∧ B, Δ", source: { ref: DP22, where: "§3" } }
+  - { id: or_L1, connective: or, role: operational,
+      label: { unicode: "∨L⁻", latex: "\\vee L^{-}" },
+      premises: ["Γ, A ⇏ Δ"], conclusion: "Γ, A ∨ B ⇏ Δ", source: { ref: DP22, where: "§3" } }
+  - { id: or_L2, connective: or, role: operational,
+      label: { unicode: "∨L⁻′", latex: "\\vee L^{-\\prime}" },
+      premises: ["Γ, B ⇏ Δ"], conclusion: "Γ, A ∨ B ⇏ Δ", source: { ref: DP22, where: "§3" } }
+  - { id: or_R, connective: or, role: operational, invertible: true,
+      label: { unicode: "∨R⁻", latex: "\\vee R^{-}" },
+      premises: ["Γ ⇏ A, B, Δ"], conclusion: "Γ ⇏ A ∨ B, Δ", source: { ref: DP22, where: "§3" } }
+---
+cqent: 1
+kind: ruleset
+id: s-minus-neg-kleene
+format: antisequent
+context_compat: [multiset, set]
+rules:
+  - { id: nn_L, connective: neg, role: operational, invertible: true,
+      label: { unicode: "L¬¬⁻", latex: "L\\neg\\neg^{-}" },
+      premises: ["Γ, A ⇏ Δ"], conclusion: "Γ, ¬¬A ⇏ Δ", source: { ref: DP22, where: "§3, Defs. 3.1, 3.2" } }
+  - { id: nn_R, connective: neg, role: operational, invertible: true,
+      label: { unicode: "R¬¬⁻", latex: "R\\neg\\neg^{-}" },
+      premises: ["Γ ⇏ A, Δ"], conclusion: "Γ ⇏ ¬¬A, Δ", source: { ref: DP22, where: "§3, Defs. 3.1, 3.2" } }
+  - { id: nand_L, connective: neg, role: operational, invertible: true,
+      label: { unicode: "L¬∧⁻", latex: "L\\neg\\wedge^{-}" },
+      premises: ["Γ, ¬A ∨ ¬B ⇏ Δ"], conclusion: "Γ, ¬(A ∧ B) ⇏ Δ", source: { ref: DP22, where: "§3, Defs. 3.1, 3.2" } }
+  - { id: nand_R, connective: neg, role: operational, invertible: true,
+      label: { unicode: "R¬∧⁻", latex: "R\\neg\\wedge^{-}" },
+      premises: ["Γ ⇏ ¬A ∨ ¬B, Δ"], conclusion: "Γ ⇏ ¬(A ∧ B), Δ", source: { ref: DP22, where: "§3, Defs. 3.1, 3.2" } }
+  - { id: nor_L, connective: neg, role: operational, invertible: true,
+      label: { unicode: "L¬∨⁻", latex: "L\\neg\\vee^{-}" },
+      premises: ["Γ, ¬A ∧ ¬B ⇏ Δ"], conclusion: "Γ, ¬(A ∨ B) ⇏ Δ", source: { ref: DP22, where: "§3, Defs. 3.1, 3.2" } }
+  - { id: nor_R, connective: neg, role: operational, invertible: true,
+      label: { unicode: "R¬∨⁻", latex: "R\\neg\\vee^{-}" },
+      premises: ["Γ ⇏ ¬A ∧ ¬B, Δ"], conclusion: "Γ ⇏ ¬(A ∨ B), Δ", source: { ref: DP22, where: "§3, Defs. 3.1, 3.2" } }
+---
+cqent: 1
+kind: ruleset
+id: s-minus-neg-classical
+format: antisequent
+context_compat: [multiset, set]
+rules:
+  - { id: neg_L, connective: neg, role: operational, invertible: true,
+      label: { unicode: "¬L⁻", latex: "\\neg L^{-}" },
+      premises: ["Γ ⇏ A, Δ"], conclusion: "Γ, ¬A ⇏ Δ", source: { ref: DP22, where: "§3, Defs. 3.3, 3.4" } }
+  - { id: neg_R, connective: neg, role: operational, invertible: true,
+      label: { unicode: "¬R⁻", latex: "\\neg R^{-}" },
+      premises: ["A, Γ ⇏ Δ"], conclusion: "Γ ⇏ ¬A, Δ", source: { ref: DP22, where: "§3, Defs. 3.3, 3.4" } }

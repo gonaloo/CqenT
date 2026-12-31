@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Hypersequent calculi GLC and GS5 [Wan98 sec. 11.1.2-11.1.3, pp. 173-174]; the rules are Avron's. Wansing prints
+# only the modal rules, the partition and the communication rule: the Boolean and structural rules of the
+# components are the reader's reconstruction [D] by an ADDITIVE lift of the rules of LK (GS5) and of LJ (GLC)
+# (plan v1.1 P5.2b2). The side context is additive, as in Wan98 p. 173; the components are multisets (D1).
+cqent: 1
+kind: ruleset
+id: hyper-wan98-gentzen
+format: hyper
+context_compat: [multiset]
+lift: { ruleset: gentzen-2s, context: additive, axioms: bare }
+rules: []
+---
+cqent: 1
+kind: ruleset
+id: hyper-wan98-structural
+format: hyper
+context_compat: [multiset]
+lift: { ruleset: structural-2s, context: additive, axioms: bare }
+rules: []
+---
+# External weakening and contraction of components (the standard external rules of the source).
+cqent: 1
+kind: ruleset
+id: hyper-wan98-external
+format: hyper
+context_compat: [multiset]
+rules:
+  - { id: EW, role: structural, structural: { kind: weakening, slot: components },
+      label: { unicode: "EW", latex: "\\mathrm{EW}" }, premises: ["Ξ"], conclusion: "Ξ ‖ Γ ⇒ Δ",
+      source: { ref: Wan98, where: "sec. 11.1, p. 172" } }
+  - { id: EC, role: structural, structural: { kind: contraction, slot: components },
+      label: { unicode: "EC", latex: "\\mathrm{EC}" }, premises: ["Ξ ‖ Γ ⇒ Δ ‖ Γ ⇒ Δ"], conclusion: "Ξ ‖ Γ ⇒ Δ",
+      source: { ref: Wan98, where: "sec. 11.1, p. 172" } }
+---
+# GS5: the modal rules and the modalized partition [Wan98 sec. 11.1.2, pp. 173-174].
+cqent: 1
+kind: ruleset
+id: hyper-wan98-s5
+format: hyper
+context_compat: [multiset]
+rules:
+  - { id: boxR, role: operational, connective: box, label: { unicode: "(⇒□)", latex: "(\\Rightarrow\\Box)" },
+      premises: ["Ξ ‖ □Δ ⇒ A"], conclusion: "Ξ ‖ □Δ ⇒ □A",
+      source: { ref: Wan98, where: "sec. 11.1.2, p. 174" } }
+  - { id: boxL, role: operational, connective: box, label: { unicode: "(□⇒)", latex: "(\\Box\\Rightarrow)" },
+      premises: ["Ξ ‖ A, Γ ⇒ Δ"], conclusion: "Ξ ‖ □A, Γ ⇒ Δ",
+      source: { ref: Wan98, where: "sec. 11.1.2, p. 174" } }
+  - { id: splitBox, role: structural, structural: { kind: other }, label: { unicode: "Split□", latex: "\\mathrm{Split}_{\\Box}" },
+      premises: ["Ξ ‖ □Γ1, Γ2 ⇒ □Δ1, Δ2"], conclusion: "Ξ ‖ □Γ1 ⇒ □Δ1 ‖ Γ2 ⇒ Δ2",
+      source: { ref: Wan98, where: "sec. 11.1.2, p. 174" } }
+---
+# GLC: the intuitionistic partition and the communication rule [Wan98 sec. 11.1.3, p. 174].
+cqent: 1
+kind: ruleset
+id: hyper-wan98-glc
+format: hyper
+context_compat: [multiset]
+rules:
+  - { id: splitInt, role: structural, structural: { kind: other }, label: { unicode: "Split", latex: "\\mathrm{Split}" },
+      premises: ["Ξ ‖ Γ, Δ ⇒ A"], conclusion: "Ξ ‖ Γ ⇒ A ‖ Δ ⇒ A",
+      source: { ref: Wan98, where: "sec. 11.1.3, p. 174" } }
+  - { id: comm, role: structural, structural: { kind: other }, label: { unicode: "Comm", latex: "\\mathrm{Comm}" },
+      premises: ["Ξ1 ‖ Γ1 ⇒ A", "Ξ2 ‖ Γ2 ⇒ B"], conclusion: "Ξ1 ‖ Ξ2 ‖ Γ1 ⇒ B ‖ Γ2 ⇒ A",
+      source: { ref: Wan98, where: "sec. 11.1.3, p. 174 (image)" } }

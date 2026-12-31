@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The Hilbert-style calculi LHJ (intuitionistic) and LHK (classical) of Gentzen [Gen35b sec. V.2,
+# pp. 419-420], propositional part (V4: no quantifiers yet). Theorem-only format `⊢ A` (V22).
+# Gentzen proves LHJ equivalent to NJ and LJ and LHK to NK and LK (sec. V, p. 428-429); the
+# equivalence is checked on a pool in tests/derived/hilbert-nd.derived.test.ts. The negation of
+# the source is primitive (there is no constant for falsity).
+cqent: 1
+kind: logic
+id: lhj
+name: { es: "LHJ (Gentzen, intuicionista, Hilbert)", en: "LHJ (Gentzen, intuitionistic, Hilbert)" }
+sources:
+  - { ref: Gen35, where: "sec. V.2, p. 419: basic formulas 2.11-2.42 and modus ponens (Gentzen's Untersuchungen II, 'Gen35b')" }
+language:
+  connectives: [imp, and, or, neg]
+  display: { and: "&" }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp, gen35-lhj]
+equivalent_to:
+  - { logic: g3ip, source: { ref: Gen35, where: "sec. V, p. 428 (LHJ, NJ and LJ are equivalent; a sequent is equivalent to its formula, sec. V.1, pp. 417-418); LJ and G3ip derive the same sequents (NvP01 ch. 2)" } }
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor; la parte proposicional de LHJ. Falta el cálculo de predicados (esquemas 2.51, 2.52 y reglas de ∀ y ∃)."
+  en: "Verifier and Constructor only; the propositional part of LHJ. The predicate part (schemas 2.51, 2.52 and the rules for ∀ and ∃) is missing."
+  fragment: true
+  omitted: ["esquemas y reglas de cuantificadores", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, classical, intuitionistic, stage1]
+---
+cqent: 1
+kind: logic
+id: lhk
+name: { es: "LHK (Gentzen, clásico, Hilbert)", en: "LHK (Gentzen, classical, Hilbert)" }
+sources:
+  - { ref: Gen35, where: "sec. V.2, p. 420: LHJ plus the schema A ∨ ¬A" }
+extends: lhj
+rules:
+  - { id: G_lem, role: axiom, label: { unicode: "A∨¬A", latex: "A \\vee \\neg A" }, conclusion: "⊢ A ∨ ¬A",
+      source: { ref: Gen35, where: "p. 420 (the added schema has no number in the source)" } }
+equivalent_to:
+  - { logic: g3cp, source: { ref: Gen35, where: "sec. V, p. 429 (LHK, NK and LK are equivalent); LK and G3cp derive the same sequents (NvP01 ch. 3)" } }
+scope:
+  es: "Solo el verificador y el Constructor; la parte proposicional de LHK (LHJ más A ∨ ¬A)."
+  en: "Verifier and Constructor only; the propositional part of LHK (LHJ plus A ∨ ¬A)."
+  fragment: true
+  omitted: ["esquemas y reglas de cuantificadores", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, classical, stage1]
+---
+cqent: 1
+kind: logic
+id: fo-lhj
+name: { es: "LHJ de primer orden (Gentzen, intuicionista, Hilbert)", en: "First-order LHJ (Gentzen, intuitionistic, Hilbert)" }
+sources:
+  - { ref: Gen35, where: "sec. V.2, pp. 419-420: basic formulas 2.11-2.52, modus ponens and the two quantifier rules" }
+language:
+  connectives: [imp, and, or, neg]
+  quantifiers: [forall, exists]
+  terms:
+    variables: { names: [x, y, z, u, v, w], indexed: true }
+  display: { and: "&", imp: "⊃" }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp, gen35-lhj, gen35-quant]
+# no search: matching a sequent against 2.51 or 2.52 would need to solve A[t/x]
+search: { strategy: none }
+scope:
+  es: "Solo el verificador, sin búsqueda: el término de A[t/x] de los esquemas 2.51 y 2.52 se da, no se deduce."
+  en: "Verifier only, no search: the term of A[t/x] in the schemas 2.51 and 2.52 is given, not solved."
+  fragment: true
+  omitted: ["derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, intuitionistic, first-order]
+---
+cqent: 1
+kind: logic
+id: fo-lhk
+name: { es: "LHK de primer orden (Gentzen, clásico, Hilbert)", en: "First-order LHK (Gentzen, classical, Hilbert)" }
+sources:
+  - { ref: Gen35, where: "sec. V.2, p. 420: LHJ plus the schema A ∨ ¬A" }
+extends: fo-lhj
+rules:
+  - { id: G_lem, role: axiom, label: { unicode: "A∨¬A", latex: "A \\vee \\neg A" }, conclusion: "⊢ A ∨ ¬A",
+      source: { ref: Gen35, where: "p. 420 (the added schema has no number in the source)" } }
+scope:
+  es: "Solo el verificador, sin búsqueda (LHJ de primer orden más A ∨ ¬A)."
+  en: "Verifier only, no search (first-order LHJ plus A ∨ ¬A)."
+  fragment: true
+  omitted: ["derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, classical, first-order]

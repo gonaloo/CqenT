@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# N-ILLe and N-CLL [Tro92 ch. 6, Table 7, p. 57; Lemma 6.2, p. 56; Thm. 6.4, p. 58] (V22):
+# natural deduction in sequent style with exponentials, propositional. Tro92's ⊸ is `lolli`.
+# Verifier and Constructor: the search only uses the introduction rules.
+cqent: 1
+kind: logic
+id: n-ille
+name: { es: "N-ILLe (deducción natural lineal intuicionista)", en: "N-ILLe (intuitionistic linear natural deduction)" }
+sources:
+  - { ref: Tro92, where: "ch. 6, Table 7, p. 57 (without the 0-rule); Lemma 6.2, p. 56; Thm. 6.4, p. 58" }
+language:
+  connectives: [lolli, tensor, with, plus, bang]
+  constants: [one, bot, top, zero]
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [nd-tro92]
+search: { strategy: backward, complete: false, incomplete_source: "the elimination rules have a free formula (like Cut): the search uses only the introductions (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor; proposicional con exponenciales (sin cuantificadores ni términos lambda lineales, §6.6-6.7)."
+  en: "Verifier and Constructor only; propositional with exponentials (no quantifiers or linear lambda terms, secs. 6.6-6.7)."
+  fragment: true
+  omitted: ["cuantificadores", "términos lambda lineales (§6.6-6.7)", "búsqueda de pruebas"]
+tags: [natural-deduction, linear, intuitionistic, stage1]
+---
+cqent: 1
+kind: logic
+id: n-cll
+name: { es: "N-CLL (deducción natural lineal clásica)", en: "N-CLL (classical linear natural deduction)" }
+sources:
+  - { ref: Tro92, where: "ch. 6, Table 7, p. 57 (N-ILLe plus the 0-rule); Thm. 6.4, p. 58" }
+language:
+  connectives: [lolli, tensor, with, plus, bang]
+  constants: [one, bot, top, zero]
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [nd-tro92, nd-tro92-cll]
+search: { strategy: backward, complete: false, incomplete_source: "the elimination rules have a free formula (like Cut): the search uses only the introductions (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor; proposicional con exponenciales. ? y + no son primitivos (se definen por De Morgan, Tabla 7)."
+  en: "Verifier and Constructor only; propositional with exponentials. ? and + are not primitive (defined by De Morgan, Table 7)."
+  fragment: true
+  omitted: ["cuantificadores", "? y + como conectivos primitivos", "búsqueda de pruebas"]
+tags: [natural-deduction, linear, stage1]

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+src-tauri/target/
+*.log
+.DS_Store
+# Source PDFs are copyrighted: never commit them
+Fuentes/
+docs/fuentes/

@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Hypersequent calculus HFLe of [CGT08 Fig. 1, p. 3] and its extension HFLe+(com) with the communication rule
+# [CGT08 Fig. 3, p. 6]. HFLe is FLe with additive side context; the components are single-conclusion.
+cqent: 1
+kind: logic
+id: hfle
+name: { es: "HFLe (hipersecuentes para FLe)", en: "HFLe (hypersequents for FLe)" }
+sources:
+  - { ref: CGT08, where: "sec. 5, Fig. 1, p. 3; Defs. 5.1-5.2" }
+language:
+  connectives: [fuse, under, and, or]
+  constants: [one, bot, top, zero]
+  display: { under: "→", fuse: "·" }
+sequent: { format: hyper, context: multiset, component: { context: multiset, max_right: 1 } }
+include: [hfle-fl, hfle-external]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+search: { strategy: backward, complete: false, depth: 10,
+  incomplete_source: "CGT08 Cor. 8.6 gives uniform cut elimination, not a decision procedure here; the search is bounded" }
+scope:
+  es: "Constantes según el Anexo R1: el 0 de CGT08 es el id bot (Γ ⇒ / Γ ⇒ 0) y su ⊥ es el id zero; · es la fusión. Contexto lateral aditivo y axiomas con contexto (Fig. 1). Componentes de una conclusión (el stoup de la Def. 5.1). Sin semántica: la de FLe-álgebras (Lema 8.1, Teor. 8.3 y 8.5) no está implementada; sus teoremas de solidez y completitud quedan como enunciados."
+  en: "Constants as in Anexo R1: CGT08's 0 is the id bot (Γ ⇒ / Γ ⇒ 0) and its bottom is the id zero; · is the fusion. Additive side context and axioms with context (Fig. 1). Single-conclusion components (the stoup of Def. 5.1). No semantics: the one by FLe-algebras (Lemma 8.1, Thms. 8.3 and 8.5) is not implemented; its soundness and completeness theorems stay as statements."
+  fragment: false
+  omitted: ["semántica algebraica (Lema 8.1)", "regla (wnm) (Ej. 6.5)"]
+latex: { macros: { "\\HFLe": "\\mathsf{HFLe}" } }
+tags: [hypersequent, substructural, stage5]
+---
+cqent: 1
+kind: logic
+id: hfle-com
+name: { es: "HFLe+(com)", en: "HFLe+(com)" }
+sources:
+  - { ref: CGT08, where: "Fig. 3, p. 6 (the rule (com)); sec. 5" }
+language:
+  connectives: [fuse, under, and, or]
+  constants: [one, bot, top, zero]
+  display: { under: "→", fuse: "·" }
+sequent: { format: hyper, context: multiset, component: { context: multiset, max_right: 1 } }
+include: [hfle-fl, hfle-external, hfle-com]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+search: { strategy: backward, complete: false, depth: 10,
+  incomplete_source: "CGT08 proves cut elimination of HFLew+(com) (Fig. 3), not of this system without w; the search is bounded" }
+scope:
+  es: "HFLe más (com). CGT08 nota 1 de la Fig. 2: (com) equivale a la prelinealidad solo con debilitamiento (FLew); aquí no hay debilitamiento y (com) equivale a la linealidad con ∧1 (P′₃). HFLewc+(com) es el cálculo sin corte para Gödel (HYP-16, afirmación de la fuente)."
+  en: "HFLe plus (com). CGT08 note 1 of Fig. 2: (com) is equivalent to prelinearity only with weakening (FLew); here there is no weakening and (com) is equivalent to linearity with ∧1 (P′₃). HFLewc+(com) is the cut-free calculus for Goedel logic (HYP-16, a statement of the source)."
+  fragment: false
+  omitted: ["semántica algebraica (Lema 8.1)", "regla (wnm) (Ej. 6.5)"]
+latex: { macros: { "\\HFLecom": "\\mathsf{HFLe}{+}(\\mathrm{com})" } }
+tags: [hypersequent, substructural, stage5]

@@ -1,0 +1,44 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G3ip + Gem-at: intuitionistic propositional logic plus the excluded-middle rule on atoms
+# [NvP01 §5.4, p. 114]. Gem-at has no principal formula: its atom P is not determined by the
+# conclusion, so (like Cut) the backward search never uses it; Thm. 5.4.12 bounds its use to the atoms
+# of the succedent, but the sources give no search procedure. ¬P abbreviates P ⊃ ⊥.
+cqent: 1
+kind: logic
+id: g3ip-gem
+name: { es: "G3ip + Gem-at (clásica, un consecuente)", en: "G3ip + Gem-at (classical, single succedent)" }
+sources:
+  - { ref: NvP01, where: "§5.4, p. 114 (Gem-at); Cor. 5.4.7 (classical completeness), Thm. 5.4.6, 5.4.9, 5.4.12" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [bot]
+  display: { imp: "⊃" }
+  abbreviations: { neg: "A ⊃ ⊥" }
+sequent: { format: two-sided, context: multiset, max_right: 1 }
+include: [g3ip-core, g3ip-limp]
+switches:
+  identity: "off"
+  cut: "off"
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  - { id: gem_at, role: structural, search: false, structural: { kind: other },
+      label: { unicode: "Gem-at", latex: "\\mathrm{Gem\\text{-}at}" },
+      premises: ["P, Γ ⇒ C", "¬P, Γ ⇒ C"], conclusion: "Γ ⇒ C", when: ["atom(P)"],
+      source: { ref: NvP01, where: "p. 114" } }
+admissible:
+  - { rule: cut_shared, source: { ref: NvP01, where: "Thm. 5.4.4" } }
+search: { strategy: backward, complete: false, contraction_budget: 0, depth: 80,
+  incomplete_source: "the search never applies Gem-at (its atom is not fixed by the conclusion); Thm. 5.4.12 bounds it but gives no procedure" }
+scope:
+  es: "Solo la parte proposicional. La búsqueda no usa Gem-at; el verificador y el Constructor sí."
+  en: "Propositional part only. The search does not use Gem-at; the verifier and the Constructor do."
+  fragment: true
+  omitted: ["quantifiers (Thm. 5.4.15)"]
+latex: { macros: { "\\Gipgem": "\\mathsf{G3ip{+}Gem\\text{-}at}" } }
+tags: [classical, gentzen, tanda1]

@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Hypersequent calculi of [Wan98 sec. 11.1, pp. 171-174] (rules of Avron): GLC for Dummett's LC and GS5 for S5.
+# Wansing prints only the modal rules, the partition and the communication rule; the rest is reconstructed [D].
+cqent: 1
+kind: logic
+id: hyper-glc
+name: { es: "GLC (hipersecuentes para LC)", en: "GLC (hypersequents for LC)" }
+sources:
+  - { ref: Wan98, where: "sec. 11.1.3, p. 174 (Avron)" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  display: { imp: "→" }
+sequent: { format: hyper, context: multiset, component: { context: multiset, max_right: 1 } }
+include: [hyper-wan98-gentzen, hyper-wan98-structural, hyper-wan98-external, hyper-wan98-glc]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "on"
+  weakening_right: "on"
+  contraction_left: "on"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+semantics:
+  kind: hyper
+  component:
+    kind: fold
+    matrix: godel3
+    left_fold: and
+    right_fold: or
+    imp: imp
+    empty_left: top
+    empty_right: bot
+    designated: ["1"]
+    sound_only: true
+search: { strategy: backward, complete: false, contraction_budget: 1, depth: 8,
+  incomplete_source: "Wan98 gives no cut-elimination or completeness proof for GLC (it cites Avron); the search is bounded" }
+scope:
+  es: "Los componentes tienen una sola conclusión (Wan98 p. 174, como LJ). Wansing imprime solo la partición intuicionista y la comunicación; las reglas booleanas y estructurales internas (con corte y contracción izquierda) son la reconstrucción del lector [D] por un lift aditivo de las reglas de LJ, con contexto lateral aditivo. Sin constantes. Semántica: solo refutador por la matriz de Gödel de tres valores, un modelo de LC (sound_only: no prueba nada; la cadena de tres elementos no es completa para LC). Completitud y eliminación del corte: no probadas en la fuente (cita a Avron)."
+  en: "Components have a single conclusion (Wan98 p. 174, as in LJ). Wansing prints only the intuitionistic partition and the communication rule; the Boolean and the internal structural rules (with cut and left contraction) are the reader's reconstruction [D], an additive lift of the rules of LJ, with additive side context. No constants. Semantics: only a refuter by the three-valued Goedel matrix, a model of LC (sound_only: it proves nothing; the three-element chain is not complete for LC). Completeness and cut elimination: not proved in the source (it cites Avron)."
+  fragment: false
+  omitted: ["completitud y eliminación del corte (Avron, no está en la biblioteca)", "constantes ⊤ y ⊥"]
+  missing_sources: ["Avron 1991b"]
+latex: { macros: { "\\GLC": "\\mathsf{GLC}" } }
+tags: [hypersequent, intuitionistic, stage5]
+---
+cqent: 1
+kind: logic
+id: hyper-gs5
+name: { es: "GS5 (hipersecuentes para S5)", en: "GS5 (hypersequents for S5)" }
+sources:
+  - { ref: Wan98, where: "sec. 11.1.2, pp. 173-174 (Avron)" }
+language:
+  connectives: [neg, and, or, imp, box, dia]
+  abbreviations: { dia: "¬□¬A" }
+  constants: []
+  display: { imp: "⊃" }
+sequent: { format: hyper, context: multiset, component: { context: multiset } }
+include: [hyper-wan98-gentzen, hyper-wan98-structural, hyper-wan98-external, hyper-wan98-s5]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "on"
+  weakening_right: "on"
+  contraction_left: "on"
+  contraction_right: "on"
+  exchange_left: implicit
+  exchange_right: implicit
+search: { strategy: backward, complete: false, contraction_budget: 1, depth: 8,
+  incomplete_source: "Wan98 states the cut-free calculus GS5 without proof (it cites Avron); the search is bounded" }
+scope:
+  es: "□ primitivo y ◇A := ¬□¬A. Wansing imprime solo (⇒□), (□⇒) y la partición modalizada; las reglas booleanas y estructurales internas son la reconstrucción del lector [D] por un lift aditivo de las reglas de LK, con contexto lateral aditivo. Sin semántica (la sección no la da); la no validez en S4 de HYP-15 se prueba con el refutador de modal-s4. La regla (⇒□) no es débilmente explícita (Wan98 p. 172)."
+  en: "Primitive □ and ◇A := ¬□¬A. Wansing prints only (⇒□), (□⇒) and the modalized partition; the Boolean and the internal structural rules are the reader's reconstruction [D], an additive lift of the rules of LK, with additive side context. No semantics (the section gives none); the invalidity in S4 of HYP-15 is shown with the refuter of modal-s4. The rule (⇒□) is not weakly explicit (Wan98 p. 172)."
+  fragment: false
+  omitted: ["completitud y eliminación del corte (Avron, no está en la biblioteca)"]
+  missing_sources: ["Avron 1991b"]
+latex: { macros: { "\\GSfive": "\\mathsf{GS5}" } }
+tags: [hypersequent, modal, stage5]

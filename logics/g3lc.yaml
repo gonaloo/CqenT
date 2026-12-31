@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G3LC: a multisuccedent calculus for Dummett's logic LC (linear intuitionistic logic of values), obtained from
+# G3ipm by changing two rules: L⊃ keeps the succedent context in its first premise, and R⊃ is replaced by the
+# rule SR⊃ of Sonobe, with n >= 1 principal implications and one premise for each of them [NvP01 §7.3,
+# pp. 160-162]. Reading of the sheet (D3): the succedent context of the i-th premise is the set of ALL the
+# implications of the conclusion except the i-th principal one; the non-implicational formulas of the
+# conclusion are dropped. In the format: Θ are the principal implications, `each` runs over them with `split`
+# (antecedent and consequent) and `rest` (the other principal ones followed by the implications of Δ).
+# W, C and Cut are admissible (Lemma 7.3.1, Prop. 7.3.6, Thm. 7.3.7). ¬A abbreviates A ⊃ ⊥.
+cqent: 1
+kind: logic
+id: g3lc
+name: { es: "G3LC (lógica de Dummett, Negri y von Plato)", en: "G3LC (Dummett's logic, Negri and von Plato)" }
+sources:
+  - { ref: NvP01, where: "§7.3, pp. 160-164 (rules; Lemmas 7.3.1-7.3.2, Prop. 7.3.6, Thm. 7.3.7)" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [bot]
+  display: { imp: "⊃" }
+  abbreviations: { neg: "A ⊃ ⊥" }
+sequent: { format: two-sided, context: multiset }
+switches:
+  identity: "off"
+  cut: "off"
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  - { id: ax, role: axiom, label: { unicode: "Ax", latex: "\\mathrm{Ax}" },
+      conclusion: "P, Γ ⇒ Δ, P", when: ["atom(P)"], source: { ref: NvP01, where: "p. 108" } }
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "L⊥", latex: "L\\bot" },
+      conclusion: "⊥, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 108" } }
+  - { id: and_L, connective: and, role: operational, invertible: true, label: { unicode: "L&", latex: "L\\&" },
+      premises: ["A, B, Γ ⇒ Δ"], conclusion: "A ∧ B, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 108" } }
+  - { id: and_R, connective: and, role: operational, invertible: true, label: { unicode: "R&", latex: "R\\&" },
+      premises: ["Γ ⇒ Δ, A", "Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ∧ B", source: { ref: NvP01, where: "p. 108" } }
+  - { id: or_L, connective: or, role: operational, invertible: true, label: { unicode: "L∨", latex: "L\\vee" },
+      premises: ["A, Γ ⇒ Δ", "B, Γ ⇒ Δ"], conclusion: "A ∨ B, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 108" } }
+  - { id: or_R, connective: or, role: operational, invertible: true, label: { unicode: "R∨", latex: "R\\vee" },
+      premises: ["Γ ⇒ Δ, A, B"], conclusion: "Γ ⇒ Δ, A ∨ B", source: { ref: NvP01, where: "p. 108" } }
+  - { id: imp_L, connective: imp, role: operational, label: { unicode: "L⊃", latex: "L\\supset" },
+      premises: ["A ⊃ B, Γ ⇒ Δ, A", "B, Γ ⇒ Δ"], conclusion: "A ⊃ B, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 160" } }
+  - id: imp_SR
+    connective: imp
+    role: operational
+    label: { unicode: "SR⊃", latex: "SR\\supset" }
+    premises:
+      - each: { bind: X, over: Θ, split: { connective: imp, into: [A, B] }, rest: { name: Θ′, from: Δ, only: imp } }
+        seq: "A, Γ ⇒ Θ′, B"
+    conclusion: "Γ ⇒ Δ, Θ"
+    when: ["nonempty(Θ)", "each(Θ, head:imp)"]
+    source: { ref: NvP01, where: "p. 160 (rule of Sonobe)" }
+admissible:
+  - { rule: cut_shared, source: { ref: NvP01, where: "Thm. 7.3.7" } }
+search: { strategy: backward, complete: false, contraction_budget: 0, depth: 60,
+  incomplete_source: "NvP01 §7.3 states no completeness or termination result for the backward search of G3LC (SR⊃ may grow the succedent)" }
+scope:
+  es: "Solo la parte proposicional; la regla Dmt-at sobre átomos (que la fuente muestra insuficiente, p. 161) no entra. SR⊃ sigue la lectura D3 de la ficha, no un texto de la fuente."
+  en: "Propositional part only; the rule Dmt-at on atoms (which the source shows to be insufficient, p. 161) is not included. SR⊃ follows reading D3 of the sheet, not a text of the source."
+  fragment: true
+  omitted: ["Dmt-at", "quantifiers"]
+latex: { macros: { "\\GLC": "\\mathsf{G3LC}" } }
+tags: [intuitionistic, dummett, gentzen, tanda4]

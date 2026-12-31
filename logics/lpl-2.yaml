@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# LPL_2: LA plus bounded contraction CL^2, CR^2 ((n+1) copies contract to n copies, n = 2)
+# [Pao02 Def. 2.17, p. 63]. Pao02 relates LPL_n to Łukasiewicz's Ł_{n+1} without a theorem (p. 63), so
+# there is no semantics here. With the ordinary contraction (n = 1) one gets LK (Table 2.2, p. 64).
+cqent: 1
+kind: logic
+id: lpl-2
+extends: la
+name: { es: "LPL_2 (afín con contracción acotada 2)", en: "LPL_2 (affine with bounded contraction 2)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.17, p. 63; Prop. 2.22, p. 65; Table 2.2, p. 64" }
+switches:
+  contraction_left: { bound: 2 }
+  contraction_right: { bound: 2 }
+semantics: { kind: none }
+search:
+  complete: false
+  contraction_budget: 2
+  depth: 40
+  incomplete_source: "the bounded contraction makes the backward search non-exhaustive"
+tags: [substructural, affine, bounded-contraction, tanda1]
+latex: { macros: { "\\LPLtwo": "\\mathsf{LPL}_{2}" } }

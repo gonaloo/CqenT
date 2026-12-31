@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# C_min: values f, t, ⊤ (⊤ is a VALUE here, not the constant), designated {t, ⊤}. The non-determinism is the
+# choice inside the designated set: neg ⊤ = {t, ⊤}; a true-making cell of and / or / imp is {t, ⊤}.
+cqent: 1
+kind: matrix
+id: cmin
+name: "C_min (three-valued Nmatrix)"
+nondeterministic: true
+domain: ["f", "t", "⊤"]
+ops:
+  neg: [[1], [0], [1, 2]]
+  and: [[[0], [0], [0]], [[0], [1, 2], [1, 2]], [[0], [1, 2], [1, 2]]]
+  or: [[[0], [1, 2], [1, 2]], [[1, 2], [1, 2], [1, 2]], [[1, 2], [1, 2], [1, 2]]]
+  imp: [[[1, 2], [1, 2], [1, 2]], [[0], [1, 2], [1, 2]], [[0], [1, 2], [1, 2]]]
+source: { ref: AL05, where: "Def. 3.7, p. 248" }

@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# CLNW: the sequent calculus S_CL of classical logic without the weakening rules LK and RK [DaRe21 Defs. 2.1
+# and 3.1, pp. 371 and 374]. Identity only for atoms, contexts shared in all two-premise rules, contraction
+# on both sides, Cut^A with shared contexts (eliminable, Rem. 3.2). The conditional is the abbreviation
+# φ → ψ := ¬φ ∨ ψ (p. 372). Da Ré's LK/RK (block weakening) and LW/RW (contraction) swap the project's
+# convention; here the structural rules are the project's CL and CR. There is no complete semantics
+# (Rem. 3.11); Prop. 3.8 characterizes the form of the derivable sequents.
+cqent: 1
+kind: logic
+id: clnw
+name: { es: "CLNW (clásica sin debilitamiento)", en: "CLNW (classical without weakening)" }
+sources:
+  - { ref: DaRe21, where: "Defs. 2.1 and 3.1, pp. 371 and 374; Prop. 3.8, p. 377" }
+  - { ref: TB25, where: "Thm. 5.3.4, p. 192 (cites DaRe21 Prop. 3.8)" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  display: { imp: "→" }
+  abbreviations: { imp: "¬A ∨ B" }
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s, clnw]
+switches:
+  identity: "on"
+  cut: shared
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "on"
+  contraction_right: "on"
+  exchange_left: implicit
+  exchange_right: implicit
+admissible:
+  - { rule: cut_shared, source: { ref: DaRe21, where: "Rem. 3.2, p. 375" } }
+search: { strategy: backward, complete: false, contraction_budget: 2, depth: 40,
+  incomplete_source: "contraction is active; DaRe21 gives no decision procedure" }
+scope:
+  es: "Sin semántica completa (DaRe21 Rem. 3.11): solo se implementa el cálculo. Dos observaciones de la fuente (3.3 (i) y 3.14) contradicen su propio cálculo: ver docs/errata-gentzen.md."
+  en: "No complete semantics (DaRe21 Rem. 3.11): only the calculus is implemented. Two remarks of the source (3.3 (i) and 3.14) contradict its own calculus: see docs/errata-gentzen.md."
+  fragment: false
+latex: { macros: { "\\CLNW": "\\mathsf{CLNW}" } }
+tags: [classical, non-weakening, tanda1]

@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Natural deduction N-ILLe and N-CLL for linear logic [Tro92 ch. 6, Table 7, p. 57]: sequents
+# `Γ ⊢ A` with a multiset Γ and ONE formula on the right; introductions and eliminations; the
+# discharged assumption is moved to the context (a single copy: ⊸I needs exactly one A).
+# Propositional (no ∀ and ∃, V4). Notation (annex R1 point 7): the `0` of Tro92 is bot, the `⊥` of Tro92
+# is zero. The rule of the double negation of N-CLL (Γ, A ⊸ 0 ⊢ 0 / Γ ⊢ A) is in nd-tro92-cll.
+cqent: 1
+kind: ruleset
+id: nd-tro92
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: ax, role: axiom, label: { unicode: "Ax", latex: "\\mathrm{Ax}" }, conclusion: "A ⊢ A", source: { ref: Tro92, where: "Table 7, p. 57" } }
+  - { id: top_I, role: axiom, connective: top, label: { unicode: "⊤I", latex: "\\top I" }, conclusion: "Γ ⊢ ⊤", source: { ref: Tro92, where: "Table 7, p. 57 (T I)" } }
+  - { id: zero_E, role: axiom, connective: zero, label: { unicode: "0E", latex: "0E" }, conclusion: "Γ, 0 ⊢ A", source: { ref: Tro92, where: "Table 7, p. 57 (⊥ E of Tro92)" } }
+  - { id: one_I, role: axiom, connective: one, label: { unicode: "1I", latex: "1I" }, conclusion: "⊢ 1", source: { ref: Tro92, where: "Table 7, p. 57" } }
+  - { id: one_E, role: operational, connective: one, label: { unicode: "1E", latex: "1E" },
+      premises: ["Γ ⊢ 1", "Δ ⊢ A"], conclusion: "Γ, Δ ⊢ A", source: { ref: Tro92, where: "Table 7, p. 57" } }
+  - { id: tensor_I, role: operational, connective: tensor, label: { unicode: "⊗I", latex: "\\otimes I" },
+      premises: ["Γ ⊢ A", "Δ ⊢ B"], conclusion: "Γ, Δ ⊢ A ⊗ B", source: { ref: Tro92, where: "Table 7, p. 57 (*I)" } }
+  - { id: tensor_E, role: operational, connective: tensor, label: { unicode: "⊗E", latex: "\\otimes E" },
+      premises: ["Γ ⊢ A ⊗ B", "Δ, A, B ⊢ C"], conclusion: "Γ, Δ ⊢ C", source: { ref: Tro92, where: "Table 7, p. 57 (*E)" } }
+  - { id: with_I, role: operational, connective: with, label: { unicode: "&I", latex: "\\&I" },
+      premises: ["Γ ⊢ A", "Γ ⊢ B"], conclusion: "Γ ⊢ A & B", source: { ref: Tro92, where: "Table 7, p. 57 (∩I)" } }
+  - { id: with_E1, role: operational, connective: with, label: { unicode: "&E₁", latex: "\\&E_1" },
+      premises: ["Γ ⊢ A & B"], conclusion: "Γ ⊢ A", source: { ref: Tro92, where: "Table 7, p. 57 (∩E)" } }
+  - { id: with_E2, role: operational, connective: with, label: { unicode: "&E₂", latex: "\\&E_2" },
+      premises: ["Γ ⊢ A & B"], conclusion: "Γ ⊢ B", source: { ref: Tro92, where: "Table 7, p. 57 (∩E)" } }
+  - { id: plus_I1, role: operational, connective: plus, label: { unicode: "⊕I₁", latex: "\\oplus I_1" },
+      premises: ["Γ ⊢ A"], conclusion: "Γ ⊢ A ⊕ B", source: { ref: Tro92, where: "Table 7, p. 57 (∪I)" } }
+  - { id: plus_I2, role: operational, connective: plus, label: { unicode: "⊕I₂", latex: "\\oplus I_2" },
+      premises: ["Γ ⊢ B"], conclusion: "Γ ⊢ A ⊕ B", source: { ref: Tro92, where: "Table 7, p. 57 (∪I)" } }
+  - { id: plus_E, role: operational, connective: plus, label: { unicode: "⊕E", latex: "\\oplus E" },
+      premises: ["Δ ⊢ A ⊕ B", "A, Γ ⊢ C", "B, Γ ⊢ C"], conclusion: "Γ, Δ ⊢ C", source: { ref: Tro92, where: "Table 7, p. 57 (∪E)" } }
+  - { id: lolli_I, role: operational, connective: lolli, label: { unicode: "⊸I", latex: "\\multimap I" },
+      premises: ["Γ, A ⊢ B"], conclusion: "Γ ⊢ A ⊸ B", source: { ref: Tro92, where: "Table 7, p. 57" } }
+  - { id: lolli_E, role: operational, connective: lolli, label: { unicode: "⊸E", latex: "\\multimap E" },
+      premises: ["Γ ⊢ A ⊸ B", "Δ ⊢ A"], conclusion: "Γ, Δ ⊢ B", source: { ref: Tro92, where: "Table 7, p. 57" } }
+  - { id: bang_I, role: operational, connective: bang, label: { unicode: "!I", latex: "!I" },
+      premises: ["Γ ⊢ A"], conclusion: "Γ ⊢ !A", when: ["each(Γ, head:bang)"],
+      source: { ref: Tro92, where: "Table 7, p. 57 (!Γ ⊢ A / !Γ ⊢ !A)" } }
+  - { id: bang_Ew, role: operational, connective: bang, label: { unicode: "!Eʷ", latex: "!E^{w}" },
+      premises: ["Γ ⊢ !B", "Δ ⊢ A"], conclusion: "Γ, Δ ⊢ A", source: { ref: Tro92, where: "Table 7, p. 57 (weakening)" } }
+  - { id: bang_E, role: operational, connective: bang, label: { unicode: "!E", latex: "!E" },
+      premises: ["Γ ⊢ !B", "Δ, B ⊢ A"], conclusion: "Γ, Δ ⊢ A", source: { ref: Tro92, where: "Table 7, p. 57 (dereliction)" } }
+  - { id: bang_Ec, role: operational, connective: bang, label: { unicode: "!Eᶜ", latex: "!E^{c}" },
+      premises: ["Γ ⊢ !B", "Δ, !B, !B ⊢ A"], conclusion: "Γ, Δ ⊢ A", source: { ref: Tro92, where: "Table 7, p. 57 (contraction)" } }
+---
+cqent: 1
+kind: ruleset
+id: nd-tro92-cll
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: dn, role: operational, connective: bot, label: { unicode: "0", latex: "0" },
+      premises: ["Γ, A ⊸ ⊥ ⊢ ⊥"], conclusion: "Γ ⊢ A",
+      source: { ref: Tro92, where: "Table 7, p. 57 (the 0-rule of N-CLL: Γ, A ⊸ 0 ⊢ 0 / Γ ⊢ A; Tro92's 0 is the project's bot)" } }

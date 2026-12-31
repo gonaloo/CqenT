@@ -1,0 +1,2665 @@
+{
+  "$comment": "SPDX-License-Identifier: GPL-3.0-or-later / Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors",
+  "$id": "https://cqent.invalid/schema.json",
+  "title": "CqenT definition documents",
+  "definitions": {
+    "sourceRef": {
+      "type": "object",
+      "required": [
+        "ref",
+        "where"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "where": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "i18n": {
+      "type": "object",
+      "required": [
+        "es",
+        "en"
+      ],
+      "properties": {
+        "es": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "formatName": {
+      "enum": [
+        "two-sided",
+        "one-sided",
+        "three-sided",
+        "labelled",
+        "antisequent",
+        "meta",
+        "hyper",
+        "struct"
+      ]
+    },
+    "contextKind": {
+      "enum": [
+        "sequence",
+        "multiset",
+        "set"
+      ]
+    },
+    "connective": {
+      "type": "object",
+      "required": [
+        "id",
+        "arity",
+        "fixity",
+        "prec",
+        "unicode",
+        "latex"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "arity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "fixity": {
+          "enum": [
+            "prefix",
+            "postfix",
+            "infixl",
+            "infixr",
+            "infixn"
+          ]
+        },
+        "prec": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unicode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "latex": {
+          "type": "string"
+        },
+        "latex_variants": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "binder": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "vocabulary": {
+      "type": "object",
+      "required": [
+        "cqent",
+        "kind",
+        "connectives"
+      ],
+      "properties": {
+        "cqent": {
+          "const": 1
+        },
+        "kind": {
+          "const": "vocabulary"
+        },
+        "id": {
+          "type": "string"
+        },
+        "connectives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/connective"
+          }
+        },
+        "predicates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/predicate"
+          }
+        },
+        "structural_operators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/structuralOperator"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "matrix": {
+      "type": "object",
+      "required": [
+        "cqent",
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "cqent": {
+          "const": 1
+        },
+        "kind": {
+          "const": "matrix"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string"
+          }
+        },
+        "constants": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "ops": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array"
+          }
+        },
+        "nondeterministic": {
+          "type": "boolean"
+        },
+        "source": {
+          "$ref": "#/definitions/sourceRef"
+        },
+        "atom_values": {
+          "$ref": "#/definitions/atomValues"
+        },
+        "infect": {
+          "type": "object",
+          "required": [
+            "base",
+            "element"
+          ],
+          "properties": {
+            "base": {
+              "type": "string"
+            },
+            "element": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "domain",
+            "ops"
+          ],
+          "not": {
+            "required": [
+              "infect"
+            ]
+          }
+        },
+        {
+          "required": [
+            "infect"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "domain"
+                ]
+              },
+              {
+                "required": [
+                  "ops"
+                ]
+              },
+              {
+                "required": [
+                  "constants"
+                ]
+              },
+              {
+                "required": [
+                  "nondeterministic"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "conclusion",
+        "role"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "label": {
+          "type": "object",
+          "required": [
+            "unicode",
+            "latex"
+          ],
+          "properties": {
+            "unicode": {
+              "type": "string"
+            },
+            "latex": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "premises": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "each",
+                  "seq"
+                ],
+                "properties": {
+                  "each": {
+                    "type": "object",
+                    "required": [
+                      "bind",
+                      "over"
+                    ],
+                    "properties": {
+                      "bind": {
+                        "type": "string"
+                      },
+                      "over": {
+                        "type": "string"
+                      },
+                      "split": {
+                        "type": "object",
+                        "required": [
+                          "connective",
+                          "into"
+                        ],
+                        "properties": {
+                          "connective": {
+                            "type": "string"
+                          },
+                          "into": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "minItems": 1
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "rest": {
+                        "type": "object",
+                        "required": [
+                          "name",
+                          "from",
+                          "only"
+                        ],
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "from": {
+                            "type": "string"
+                          },
+                          "only": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "seq": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "conclusion": {
+          "type": "string"
+        },
+        "when": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "role": {
+          "enum": [
+            "axiom",
+            "operational",
+            "structural"
+          ]
+        },
+        "structural": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "identity",
+                "cut",
+                "weakening",
+                "contraction",
+                "exchange",
+                "other"
+              ]
+            },
+            "slot": {
+              "enum": [
+                "left",
+                "right",
+                "items",
+                "zero",
+                "half",
+                "one",
+                "premises",
+                "conclusions",
+                "components"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "switch": {
+          "type": "string",
+          "pattern": "^[a-z_]+(=[a-z]+)?$"
+        },
+        "connective": {
+          "type": "string"
+        },
+        "invertible": {
+          "type": "boolean"
+        },
+        "source": {
+          "$ref": "#/definitions/sourceRef"
+        },
+        "search": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ruleset": {
+      "type": "object",
+      "required": [
+        "cqent",
+        "kind",
+        "id",
+        "format",
+        "context_compat",
+        "rules"
+      ],
+      "properties": {
+        "cqent": {
+          "const": 1
+        },
+        "kind": {
+          "const": "ruleset"
+        },
+        "id": {
+          "type": "string"
+        },
+        "format": {
+          "$ref": "#/definitions/formatName"
+        },
+        "context_compat": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/contextKind"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/definitions/rule"
+              },
+              {
+                "$ref": "#/definitions/equivalentRule"
+              }
+            ]
+          }
+        },
+        "lift": {
+          "type": "object",
+          "required": [
+            "ruleset",
+            "context",
+            "axioms"
+          ],
+          "properties": {
+            "ruleset": {
+              "type": "string"
+            },
+            "context": {
+              "enum": [
+                "additive",
+                "multiplicative"
+              ]
+            },
+            "axioms": {
+              "enum": [
+                "bare",
+                "context"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "switchValue": {
+      "oneOf": [
+        {
+          "enum": [
+            "on",
+            "off",
+            "implicit",
+            "split",
+            "shared"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "bound"
+          ],
+          "properties": {
+            "bound": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "logic": {
+      "type": "object",
+      "required": [
+        "cqent",
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "cqent": {
+          "const": 1
+        },
+        "kind": {
+          "const": "logic"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_+-]*$"
+        },
+        "name": {
+          "$ref": "#/definitions/i18n"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/sourceRef"
+          }
+        },
+        "extends": {
+          "type": "string"
+        },
+        "language": {
+          "type": "object",
+          "properties": {
+            "connectives": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "constants": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "display": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "abbreviations": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "params",
+                      "body"
+                    ],
+                    "properties": {
+                      "params": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "body": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "duals": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "atom_negation": {
+              "type": "string"
+            },
+            "predicates": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "struct_ops": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "quantifiers": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "terms": {
+              "type": "object",
+              "properties": {
+                "variables": {
+                  "oneOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "names"
+                      ],
+                      "properties": {
+                        "names": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "indexed": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                },
+                "constants": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "functions": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "predicates": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "sequent": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "$ref": "#/definitions/formatName"
+            },
+            "context": {
+              "$ref": "#/definitions/contextKind"
+            },
+            "min_left": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_left": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max_right": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "level": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_conclusions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "min_right": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "arrow": {
+              "enum": [
+                "⇒",
+                "⊢",
+                "|∼"
+              ]
+            },
+            "component": {
+              "type": "object",
+              "required": [
+                "context"
+              ],
+              "properties": {
+                "context": {
+                  "$ref": "#/definitions/contextKind"
+                },
+                "min_left": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max_left": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "min_right": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max_right": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false
+            },
+            "min_components": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "holes": {
+              "type": "boolean"
+            },
+            "right_formula": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "switches": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "identity",
+              "cut",
+              "weakening_left",
+              "weakening_right",
+              "contraction_left",
+              "contraction_right",
+              "exchange_left",
+              "exchange_right"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/definitions/switchValue"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/definitions/rule"
+              },
+              {
+                "$ref": "#/definitions/equivalentRule"
+              }
+            ]
+          }
+        },
+        "admissible": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "rule"
+            ],
+            "properties": {
+              "rule": {
+                "type": "string"
+              },
+              "source": {
+                "$ref": "#/definitions/sourceRef"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "equivalent_to": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "logic"
+            ],
+            "properties": {
+              "logic": {
+                "type": "string"
+              },
+              "source": {
+                "$ref": "#/definitions/sourceRef"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "semantics": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "none",
+                "standard",
+                "p_matrix",
+                "q_matrix",
+                "three-sided",
+                "labelled",
+                "fold-reading",
+                "fold",
+                "hyper",
+                "struct-reading",
+                "kripke",
+                "fo",
+                "preferential",
+                "klm-monotone",
+                "ternary"
+              ]
+            },
+            "matrix": {
+              "type": "string"
+            },
+            "standard": {
+              "type": "object",
+              "required": [
+                "prem",
+                "conc"
+              ],
+              "properties": {
+                "prem": {
+                  "$ref": "#/definitions/valueSet"
+                },
+                "conc": {
+                  "$ref": "#/definitions/valueSet"
+                }
+              },
+              "additionalProperties": false
+            },
+            "default_notion": {
+              "enum": [
+                "local",
+                "global",
+                "global2"
+              ]
+            },
+            "valuations": {
+              "type": "object",
+              "required": [
+                "base"
+              ],
+              "properties": {
+                "base": {
+                  "enum": [
+                    "atoms",
+                    "legal",
+                    "uniform"
+                  ]
+                },
+                "fixpoint": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "left_fold": {
+              "type": "string"
+            },
+            "right_fold": {
+              "type": "string"
+            },
+            "imp": {
+              "type": "string"
+            },
+            "empty_left": {
+              "type": "string"
+            },
+            "empty_right": {
+              "type": "string"
+            },
+            "designated": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "sound_only": {
+              "type": "boolean"
+            },
+            "slots": {
+              "type": "object",
+              "required": [
+                "zero",
+                "half",
+                "one"
+              ],
+              "properties": {
+                "zero": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "half": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "one": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "labels": {
+              "type": "object",
+              "required": [
+                "s",
+                "t"
+              ],
+              "properties": {
+                "s": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "t": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "exact": {
+              "type": "boolean"
+            },
+            "semantic_source": {
+              "$ref": "#/definitions/sourceRef"
+            },
+            "items": {
+              "type": "object",
+              "properties": {
+                "left": {
+                  "type": "string"
+                },
+                "right": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "fold": {
+              "type": "string"
+            },
+            "empty": {
+              "type": "string"
+            },
+            "conditions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "if",
+                  "then"
+                ],
+                "properties": {
+                  "if": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "then": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "premises": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "conclusions": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "rejected": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "accepted": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "unit": {
+              "type": "boolean"
+            },
+            "reading": {
+              "oneOf": [
+                {
+                  "enum": [
+                    "disjunctive",
+                    "negated-conjunctive"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "required": [
+                      "ant",
+                      "cons"
+                    ],
+                    "properties": {
+                      "ant": {
+                        "type": "string"
+                      },
+                      "cons": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              ]
+            },
+            "component": {
+              "type": "object",
+              "required": [
+                "kind"
+              ]
+            },
+            "modal": {
+              "type": "object",
+              "required": [
+                "box"
+              ],
+              "properties": {
+                "box": {
+                  "type": "string"
+                },
+                "dia": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "frame": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "reflexive",
+                  "transitive",
+                  "symmetric",
+                  "serial",
+                  "euclidean"
+                ]
+              }
+            },
+            "max_worlds": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_atoms": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "quantifiers": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "max_domain": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_models": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "system": {
+              "enum": [
+                "c",
+                "cl",
+                "p",
+                "cm"
+              ]
+            },
+            "model_kinds": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "preferential",
+                  "preferential-simple",
+                  "simple-cumulative"
+                ]
+              }
+            },
+            "max_states": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "structural": {
+              "type": "object",
+              "required": [
+                "seq",
+                "unit"
+              ],
+              "properties": {
+                "seq": {
+                  "type": "string"
+                },
+                "comma": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "connectives": {
+              "type": "object",
+              "properties": {
+                "imp": {
+                  "type": "string"
+                },
+                "lpm": {
+                  "type": "string"
+                },
+                "fuse": {
+                  "type": "string"
+                },
+                "and": {
+                  "type": "string"
+                },
+                "or": {
+                  "type": "string"
+                },
+                "t": {
+                  "type": "string"
+                },
+                "top": {
+                  "type": "string"
+                },
+                "bot": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "max_points": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_nodes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_valuations": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "fold-reading"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "matrix",
+                  "left_fold",
+                  "right_fold",
+                  "imp",
+                  "empty_left",
+                  "empty_right",
+                  "designated",
+                  "sound_only"
+                ],
+                "properties": {
+                  "sound_only": {
+                    "const": true
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "three-sided"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "matrix",
+                  "slots"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "labelled"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "matrix",
+                  "labels"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "fold"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "matrix"
+                ],
+                "oneOf": [
+                  {
+                    "required": [
+                      "sound_only"
+                    ],
+                    "properties": {
+                      "sound_only": {
+                        "const": true
+                      },
+                      "exact": false
+                    }
+                  },
+                  {
+                    "required": [
+                      "exact",
+                      "semantic_source"
+                    ],
+                    "properties": {
+                      "exact": {
+                        "const": true
+                      },
+                      "sound_only": {
+                        "const": false
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "p_matrix"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "matrix",
+                  "premises",
+                  "conclusions"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "q_matrix"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "matrix",
+                  "rejected",
+                  "accepted"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "hyper"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "component"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "kripke"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "matrix",
+                  "modal",
+                  "frame",
+                  "sound_only",
+                  "semantic_source"
+                ],
+                "properties": {
+                  "sound_only": {
+                    "const": true
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "struct-reading"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "matrix",
+                  "standard",
+                  "imp",
+                  "reading"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "fo"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "matrix",
+                  "standard",
+                  "quantifiers",
+                  "sound_only",
+                  "semantic_source"
+                ],
+                "properties": {
+                  "sound_only": {
+                    "const": true
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "preferential"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "matrix",
+                  "system",
+                  "model_kinds",
+                  "sound_only",
+                  "semantic_source"
+                ],
+                "properties": {
+                  "sound_only": {
+                    "const": true
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "klm-monotone"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "matrix",
+                  "exact",
+                  "semantic_source"
+                ],
+                "properties": {
+                  "exact": {
+                    "const": true
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "ternary"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "structural",
+                  "connectives",
+                  "sound_only",
+                  "semantic_source"
+                ],
+                "properties": {
+                  "sound_only": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "search": {
+          "type": "object",
+          "properties": {
+            "strategy": {
+              "enum": [
+                "backward",
+                "none"
+              ]
+            },
+            "complete": {
+              "type": "boolean"
+            },
+            "complete_source": {
+              "type": "string"
+            },
+            "incomplete_source": {
+              "type": "string"
+            },
+            "contraction_budget": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "depth": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "not_invertible": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "loop_modulo_contraction": {
+              "type": "boolean"
+            },
+            "instances": {
+              "type": "object",
+              "properties": {
+                "term_depth": {
+                  "enum": [
+                    0,
+                    1
+                  ]
+                },
+                "per_formula": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "if": {
+            "required": [
+              "complete"
+            ],
+            "properties": {
+              "complete": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "complete_source"
+            ]
+          }
+        },
+        "encode": {
+          "type": "object",
+          "required": [
+            "from",
+            "to"
+          ],
+          "properties": {
+            "from": {
+              "enum": [
+                "two-sided",
+                "meta"
+              ]
+            },
+            "to": {
+              "enum": [
+                "three-sided",
+                "labelled",
+                "struct"
+              ]
+            },
+            "zero": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              }
+            },
+            "half": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              }
+            },
+            "one": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "L",
+                  "R"
+                ]
+              }
+            },
+            "left": {
+              "enum": [
+                "s",
+                "t"
+              ]
+            },
+            "right": {
+              "enum": [
+                "s",
+                "t"
+              ]
+            },
+            "label_from": {
+              "type": "string"
+            },
+            "left_join": {
+              "type": "string"
+            },
+            "right_join": {
+              "type": "string"
+            },
+            "unit": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "latex": {
+          "type": "object",
+          "properties": {
+            "macros": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "derive": {
+          "type": "object",
+          "required": [
+            "inverses"
+          ],
+          "properties": {
+            "inverses": {
+              "oneOf": [
+                {
+                  "const": "all"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              ]
+            },
+            "source": {
+              "$ref": "#/definitions/sourceRef"
+            }
+          },
+          "additionalProperties": false
+        },
+        "rule_derivability": {
+          "type": "object",
+          "required": [
+            "semlogic",
+            "notion",
+            "source"
+          ],
+          "properties": {
+            "semlogic": {
+              "type": "string"
+            },
+            "notion": {
+              "enum": [
+                "local",
+                "global",
+                "global2",
+                "absGlobal"
+              ]
+            },
+            "source": {
+              "$ref": "#/definitions/sourceRef"
+            }
+          },
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "object",
+          "required": [
+            "es",
+            "en",
+            "fragment"
+          ],
+          "properties": {
+            "es": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            },
+            "fragment": {
+              "type": "boolean"
+            },
+            "omitted": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "missing_sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "bridges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "translation",
+              "target"
+            ],
+            "properties": {
+              "translation": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "source": {
+                "$ref": "#/definitions/sourceRef"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "valueSet": {
+      "type": "object",
+      "required": [
+        "values"
+      ],
+      "properties": {
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "stdSpec": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "std",
+            "scheme"
+          ],
+          "properties": {
+            "std": {
+              "type": "string"
+            },
+            "scheme": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "prem",
+            "conc"
+          ],
+          "properties": {
+            "prem": {
+              "$ref": "#/definitions/stdSpec"
+            },
+            "conc": {
+              "$ref": "#/definitions/stdSpec"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "semanticBase": {
+      "type": "object",
+      "required": [
+        "cqent",
+        "kind",
+        "id",
+        "schemes",
+        "formula_standards",
+        "inference_standards",
+        "language"
+      ],
+      "properties": {
+        "cqent": {
+          "const": 1
+        },
+        "kind": {
+          "const": "semantic-base"
+        },
+        "id": {
+          "type": "string"
+        },
+        "schemes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "formula_standards": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "inference_standards": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "aliases": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "language": {
+          "type": "object",
+          "properties": {
+            "connectives": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "constants": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "display": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "abbreviations": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "params",
+                      "body"
+                    ],
+                    "properties": {
+                      "params": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "body": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "duals": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "atom_negation": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/sourceRef"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "family": {
+      "type": "object",
+      "required": [
+        "cqent",
+        "kind",
+        "id",
+        "generator",
+        "base"
+      ],
+      "properties": {
+        "cqent": {
+          "const": 1
+        },
+        "kind": {
+          "const": "family"
+        },
+        "id": {
+          "type": "string"
+        },
+        "generator": {
+          "enum": [
+            "product",
+            "star-hierarchy"
+          ]
+        },
+        "base": {
+          "type": "string"
+        },
+        "params": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "standard": {
+          "$ref": "#/definitions/stdSpec"
+        },
+        "level0": {
+          "$ref": "#/definitions/stdSpec"
+        },
+        "level1": {
+          "$ref": "#/definitions/stdSpec"
+        },
+        "max_level": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "omega": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "variants": {
+          "type": "object",
+          "required": [
+            "constants"
+          ],
+          "properties": {
+            "constants": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "default_notion": {
+          "enum": [
+            "local",
+            "global",
+            "global2"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/sourceRef"
+          }
+        },
+        "truth": {
+          "enum": [
+            "transparent"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "generator": {
+                "const": "product"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "params",
+              "standard"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "generator": {
+                "const": "star-hierarchy"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "level0",
+              "max_level"
+            ]
+          }
+        }
+      ]
+    },
+    "schemas": {
+      "type": "object",
+      "required": [
+        "cqent",
+        "kind",
+        "id",
+        "schemas"
+      ],
+      "properties": {
+        "cqent": {
+          "const": 1
+        },
+        "kind": {
+          "const": "schemas"
+        },
+        "id": {
+          "type": "string"
+        },
+        "schemas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "level",
+              "pattern"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]*$"
+              },
+              "name": {
+                "$ref": "#/definitions/i18n"
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "pattern": {
+                "type": "string"
+              },
+              "group": {
+                "type": "string"
+              },
+              "source": {
+                "$ref": "#/definitions/sourceRef"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "atomValues": {
+      "oneOf": [
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "default": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "classes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "values"
+                ],
+                "properties": {
+                  "prefix": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "suffix": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "values": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "anyOf": [
+                  {
+                    "required": [
+                      "prefix"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "suffix"
+                    ]
+                  }
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "predicate": {
+      "type": "object",
+      "required": [
+        "id",
+        "arity",
+        "unicode"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "arity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unicode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "latex": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "names": {
+      "type": "object",
+      "required": [
+        "cqent",
+        "kind",
+        "id",
+        "name",
+        "names"
+      ],
+      "properties": {
+        "cqent": {
+          "const": 1
+        },
+        "kind": {
+          "const": "names"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/definitions/i18n"
+        },
+        "names": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "params": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][0-9]*$"
+          }
+        },
+        "neg_of": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/sourceRef"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "truthScheme": {
+      "type": "object",
+      "required": [
+        "cqent",
+        "kind",
+        "id",
+        "name",
+        "matrix",
+        "method"
+      ],
+      "properties": {
+        "cqent": {
+          "const": 1
+        },
+        "kind": {
+          "const": "truth-scheme"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/definitions/i18n"
+        },
+        "matrix": {
+          "enum": [
+            "sk",
+            "wk",
+            "classical"
+          ]
+        },
+        "method": {
+          "enum": [
+            "acceptable",
+            "kripke-least",
+            "kripke-all",
+            "kripke-maximal",
+            "kripke-intrinsic",
+            "supervaluation",
+            "revision-n",
+            "revision-sharp",
+            "revision-star"
+          ]
+        },
+        "variant": {
+          "enum": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/sourceRef"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "translation": {
+      "type": "object",
+      "required": [
+        "cqent",
+        "kind",
+        "id",
+        "name",
+        "type"
+      ],
+      "properties": {
+        "cqent": {
+          "const": 1
+        },
+        "kind": {
+          "const": "translation"
+        },
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/definitions/i18n"
+        },
+        "type": {
+          "enum": [
+            "maps",
+            "descent",
+            "correlate"
+          ]
+        },
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        },
+        "maps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "clauses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "map",
+              "connective",
+              "image"
+            ],
+            "properties": {
+              "map": {
+                "type": "string"
+              },
+              "connective": {
+                "type": "string"
+              },
+              "image": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "constants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "map",
+              "constant",
+              "image"
+            ],
+            "properties": {
+              "map": {
+                "type": "string"
+              },
+              "constant": {
+                "type": "string"
+              },
+              "image": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "sequent": {
+          "type": "object",
+          "required": [
+            "left",
+            "right"
+          ],
+          "properties": {
+            "left": {
+              "type": "object",
+              "required": [
+                "map"
+              ],
+              "properties": {
+                "map": {
+                  "type": "string"
+                },
+                "wrap": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "right": {
+              "type": "object",
+              "required": [
+                "map"
+              ],
+              "properties": {
+                "map": {
+                  "type": "string"
+                },
+                "wrap": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "negation": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "fold": {
+          "type": "object",
+          "required": [
+            "empty"
+          ],
+          "properties": {
+            "empty": {
+              "enum": [
+                "negate",
+                "constants",
+                "single"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "steps": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "const": "full"
+            }
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/sourceRef"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "structuralOperator": {
+      "type": "object",
+      "required": [
+        "id",
+        "arity",
+        "unicode",
+        "latex",
+        "fixity",
+        "prec"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "arity": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "unicode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "latex": {
+          "type": "string"
+        },
+        "fixity": {
+          "enum": [
+            "nullary",
+            "prefix",
+            "postfix",
+            "infixl",
+            "infixr",
+            "infixn"
+          ]
+        },
+        "prec": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ac": {
+          "enum": [
+            "multiset",
+            "set"
+          ]
+        },
+        "sort": {
+          "enum": [
+            "both",
+            "ant",
+            "cons",
+            "flip"
+          ]
+        },
+        "arg_sorts": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ant",
+              "cons",
+              "both"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "equivalentRule": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "equivalent"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        },
+        "label": {
+          "type": "object",
+          "required": [
+            "unicode",
+            "latex"
+          ],
+          "properties": {
+            "unicode": {
+              "type": "string"
+            },
+            "latex": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "equivalent": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string"
+          }
+        },
+        "source": {
+          "$ref": "#/definitions/sourceRef"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

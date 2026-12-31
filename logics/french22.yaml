@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The metasequent calculi M, M_R and M_T of French [Fre22 §2-§3] and their tetravaluation semantics. A metasequent
+# `Σ ⇒ σ` is `[Ξ] ⇒₁ [σ]` (level 1, one conclusion). The semantics is the local one of Defs. 5-6 (p. 1464-1465):
+# a valuation refutes `Γ ⇒ Δ` iff every premise accepts (value T or B) and every conclusion rejects (value F or B).
+# As a standard of the project: premises {T, B} (accept) and conclusions {T, N}, the complement of «rejects»
+# {F, B}; the two sets are not nested. The same standard at both levels (`elevate`). The values are those of the
+# matrix `fde`: T = t, F = f, B = b (both), N = n (neither) [the glyphs of the source are lost in the text].
+cqent: 1
+kind: logic
+id: fre22-m
+name: { es: "M (French 2022)", en: "M (French 2022)" }
+sources:
+  - { ref: Fre22, where: "§2, pp. 1455-1458 (rules); Defs. 1-6, pp. 1463-1465; Thms. 7-8" }
+language:
+  connectives: [neg, and, or]
+  constants: []
+sequent: { format: meta, context: set, level: 1, max_conclusions: 1 }
+include: [french22-m]
+semantics:
+  kind: standard
+  matrix: fde
+  standard: { prem: { values: ["T", "B"] }, conc: { values: ["T", "N"] } }
+search: { strategy: backward, complete: false, depth: 4 }
+scope:
+  es: "Contextos como CONJUNTOS (D15): la fuente usa multiconjuntos, así que (CONTR) externo y las cuatro contracciones internas (derivables, Teor. 1) no se listan y se pierde la fidelidad de la presentación (p. ej. la observación de la p. 1459 sobre [A,A] frente a [A]). Solo la noción local (Defs. 5-6); la global (Def. 7, p. 1465) tiene el texto dañado y no se afirma. (ID) y (CUT) externos, (DIL), (Dil) y (CASES) son reglas del cálculo pero la búsqueda no las usa (Teors. 9-10: Cut y CASES son admisibles en M*+). La metarregla de modus ponens de la nota 5 no se prueba. Sin las reglas de eliminación (pE, cE) ni cálculo S_FDE (§4)."
+  en: "Contexts are SETS (D15): the source uses multisets, so the external CONTR and the four internal contractions (derivable, Thm. 1) are not listed and some fidelity of the presentation is lost (e.g. the remark of p. 1459 on [A,A] versus [A]). Local notion only (Defs. 5-6); the global one (Def. 7, p. 1465) has a damaged text and is not claimed. The external (ID) and (CUT), (DIL), (Dil) and (CASES) are rules of the calculus but the search does not use them (Thms. 9-10: Cut and CASES are admissible in M*+). The modus ponens metarule of note 5 is not proved. No elimination rules (pE, cE) and no S_FDE calculus (§4)."
+  fragment: true
+  omitted: ["CONTR and internal contractions (sets)", "elimination rules pE and cE", "the global notion (Def. 7)", "S_FDE (§4)", "modus ponens of note 5"]
+tags: [french, metasequent, tetravaluation, fde, tanda4]
+---
+cqent: 1
+kind: logic
+id: fre22-mr
+extends: fre22-m
+name: { es: "M_R (French 2022; ST)", en: "M_R (French 2022; ST)" }
+sources:
+  - { ref: Fre22, where: "Fig. 1, p. 1458 (internal Id); Defs. 4-6; Thms. 7-8, 11-13" }
+include: [french22-m, french22-id]
+semantics:
+  kind: standard
+  matrix: fde-r
+  standard: { prem: { values: ["T", "B"] }, conc: { values: ["T", "N"] } }
+scope:
+  es: "M más el (Id) interno; semántica de las tetravaluaciones reflexivas (sin B, Def. 4). Equivale esencialmente a ST (Teor. 13 y p. 1474). Mismas pérdidas que fre22-m (conjuntos, solo local)."
+  en: "M plus the internal (Id); semantics of the reflexive tetravaluations (no B, Def. 4). Essentially ST (Thm. 13 and p. 1474). Same losses as fre22-m (sets, local only)."
+  fragment: true
+  omitted: ["CONTR and internal contractions (sets)", "elimination rules pE and cE", "the global notion (Def. 7)", "S_FDE (§4)", "modus ponens of note 5"]
+tags: [french, metasequent, tetravaluation, st, tanda4]
+---
+cqent: 1
+kind: logic
+id: fre22-mt
+extends: fre22-m
+name: { es: "M_T (French 2022; TS)", en: "M_T (French 2022; TS)" }
+sources:
+  - { ref: Fre22, where: "Fig. 1, p. 1458 (internal Cut); Defs. 4-6; Thms. 7-8, 11-13" }
+include: [french22-m, french22-cut]
+semantics:
+  kind: standard
+  matrix: fde-t
+  standard: { prem: { values: ["T", "B"] }, conc: { values: ["T", "N"] } }
+scope:
+  es: "M más el (Cut) interno; semántica de las tetravaluaciones transitivas (sin N, Def. 4). Equivale esencialmente a TS (Teor. 13 y p. 1474). Mismas pérdidas que fre22-m (conjuntos, solo local)."
+  en: "M plus the internal (Cut); semantics of the transitive tetravaluations (no N, Def. 4). Essentially TS (Thm. 13 and p. 1474). Same losses as fre22-m (sets, local only)."
+  fragment: true
+  omitted: ["CONTR and internal contractions (sets)", "elimination rules pE and cE", "the global notion (Def. 7)", "S_FDE (§4)", "modus ponens of note 5"]
+tags: [french, metasequent, tetravaluation, ts, tanda4]

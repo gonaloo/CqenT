@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The four values of Belnap (N none, F false, T true, B both) with the lattice L4: F at the bottom, T at
+# the top, N and B incomparable [Bel77 p. 14]. and = meet, or = join. The negation is the CORRECTED
+# one (N and B are fixed points): the table printed in Bel77 p. 13 is an erratum [DR02 sec. 3.3;
+# AB92 sec. 34.1, p. 34; AB92 sec. 81.2.2, p. 513].
+cqent: 1
+kind: matrix
+id: fde
+name: "FDE (Belnap four values)"
+domain: ["N", "F", "T", "B"]
+ops:
+  neg: [0, 2, 1, 3]
+  and: [[0, 1, 0, 1], [1, 1, 1, 1], [0, 1, 2, 3], [1, 1, 3, 3]]
+  or: [[0, 0, 2, 2], [0, 1, 2, 3], [2, 2, 2, 2], [2, 3, 2, 3]]
+source: { ref: Bel77, where: "p. 14 (and, or); negation from DR02 sec. 3.3" }

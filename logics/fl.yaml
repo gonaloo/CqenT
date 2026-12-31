@@ -1,0 +1,151 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The full Lambek calculus FL and the eight FL_σ, σ ⊆ {e, w, c} [Pao02 App. B.2, pp. 277-281]. Sequences
+# for FL, FL_w, FL_c, FL_wc; multisets with the exchange implicit for the logics with e. θ is at most one
+# formula (max_right: 1). `←` and `→` are Lambek's / and \ displayed as in Pao02 (doubt D17); the constants
+# follow Anexo R1: Pao02's 0 is the id 'bot' and Pao02's ⊥ is the id 'zero'. No semantics: Pao02's
+# (residuated semilattice monoids, p. 280) is not implemented.
+cqent: 1
+kind: logic
+id: fl
+name: { es: "FL (cálculo de Lambek completo)", en: "FL (full Lambek calculus)" }
+sources:
+  - { ref: Pao02, where: "App. B.2, pp. 277-281" }
+language:
+  connectives: [fuse, under, over, and, or]
+  constants: [one, bot, top, zero]
+  display: { under: "→", over: "←" }
+sequent: { format: two-sided, context: sequence, max_right: 1 }
+include: [fl]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: "off"
+  exchange_right: "off"
+admissible:
+  - { rule: cut_split, source: { ref: Pao02, where: "App. B.2, p. 279 (for σ in ∅, e, w, ew, ec)" } }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "Pao02 App. B.2 p. 279 (Cut elimination for FL, no W and no C: every backward step shortens the sequent)"
+  depth: 200
+latex: { macros: { "\\FL": "\\mathsf{FL}" } }
+tags: [substructural, lambek, tanda1]
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: fl-w
+extends: fl
+name: { es: "FL_w", en: "FL_w" }
+sources: [{ ref: Pao02, where: "App. B.2, pp. 277-281 (σ = w)" }]
+switches: { weakening_left: "on", weakening_right: "on" }
+search:
+  complete: false
+  incomplete_source: "the search pushes weakening to the leaves; the single-succedent restriction makes that not known to be exhaustive for FL_w"
+latex: { macros: { "\\FLw": "\\mathsf{FL}_{w}" } }
+tags: [substructural, lambek, tanda1]
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: fl-c
+extends: fl
+name: { es: "FL_c", en: "FL_c" }
+sources: [{ ref: Pao02, where: "App. B.2, pp. 277-281 (σ = c); Cut is not eliminable for FL_c (p. 279)" }]
+switches: { contraction_left: "on" }
+search:
+  complete: false
+  contraction_budget: 2
+  depth: 40
+  incomplete_source: "contraction is active; Cut is not eliminable for FL_c (Pao02 p. 279)"
+latex: { macros: { "\\FLc": "\\mathsf{FL}_{c}" } }
+tags: [substructural, lambek, tanda1]
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: fl-wc
+extends: fl
+name: { es: "FL_wc", en: "FL_wc" }
+sources: [{ ref: Pao02, where: "App. B.2, pp. 277-281 (σ = wc)" }]
+switches: { weakening_left: "on", weakening_right: "on", contraction_left: "on" }
+search:
+  complete: false
+  contraction_budget: 2
+  depth: 40
+  incomplete_source: "contraction is active"
+latex: { macros: { "\\FLwc": "\\mathsf{FL}_{wc}" } }
+tags: [substructural, lambek, tanda1]
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: fl-e
+extends: fl
+name: { es: "FL_e (lógica lineal intuicionista sin exponenciales)", en: "FL_e (intuitionistic linear logic without exponentials)" }
+sources: [{ ref: Pao02, where: "App. B.2, pp. 277-281 (σ = e); p. 279: FL_e is intuitionistic linear logic without exponentials" }]
+sequent: { context: multiset }
+include: [fl-m]
+switches: { exchange_left: implicit, exchange_right: implicit }
+search:
+  complete_source: "Pao02 App. B.2 p. 279 (Cut elimination for FL_e, no W and no C: every backward step shortens the sequent)"
+latex: { macros: { "\\FLe": "\\mathsf{FL}_{e}" } }
+tags: [substructural, lambek, tanda1]
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: fl-ew
+extends: fl-e
+name: { es: "FL_ew (lógica afín intuicionista)", en: "FL_ew (intuitionistic affine logic)" }
+sources: [{ ref: Pao02, where: "App. B.2, pp. 277-281 (σ = ew)" }]
+switches: { weakening_left: "on", weakening_right: "on" }
+search:
+  complete: false
+  incomplete_source: "the search pushes weakening to the leaves; the single-succedent restriction makes that not known to be exhaustive"
+latex: { macros: { "\\FLew": "\\mathsf{FL}_{ew}" } }
+tags: [substructural, lambek, tanda1]
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: fl-ec
+extends: fl-e
+name: { es: "FL_ec (relevante intuicionista)", en: "FL_ec (intuitionistic relevant)" }
+sources: [{ ref: Pao02, where: "App. B.2, pp. 277-281 (σ = ec)" }]
+switches: { contraction_left: "on" }
+search:
+  complete: false
+  contraction_budget: 2
+  depth: 40
+  incomplete_source: "contraction is active"
+latex: { macros: { "\\FLec": "\\mathsf{FL}_{ec}" } }
+tags: [substructural, lambek, tanda1]
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: fl-ewc
+extends: fl-e
+name: { es: "FL_ewc (lógica intuicionista)", en: "FL_ewc (intuitionistic logic)" }
+sources: [{ ref: Pao02, where: "App. B.2, pp. 277-281 (σ = ecw); p. 279: FL_ecw is intuitionistic logic" }]
+switches: { weakening_left: "on", weakening_right: "on", contraction_left: "on" }
+search:
+  complete: false
+  contraction_budget: 2
+  depth: 40
+  incomplete_source: "contraction is active"
+latex: { macros: { "\\FLewc": "\\mathsf{FL}_{ewc}" } }
+tags: [substructural, lambek, tanda1]

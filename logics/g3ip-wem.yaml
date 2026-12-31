@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G3ip + Wem-at: intuitionistic propositional logic plus the weak excluded-middle rule on atoms
+# [NvP01 §7.1, p. 157]. Like Gem-at, Wem-at has no principal formula, so the backward search does not
+# use it. ¬P abbreviates P ⊃ ⊥.
+cqent: 1
+kind: logic
+id: g3ip-wem
+name: { es: "G3ip + Wem-at (ley débil del tercero excluido)", en: "G3ip + Wem-at (weak excluded middle)" }
+sources:
+  - { ref: NvP01, where: "§7.1, pp. 157-158 (Wem-at)" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [bot]
+  display: { imp: "⊃" }
+  abbreviations: { neg: "A ⊃ ⊥" }
+sequent: { format: two-sided, context: multiset, max_right: 1 }
+include: [g3ip-core, g3ip-limp]
+switches:
+  identity: "off"
+  cut: "off"
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  - { id: wem_at, role: structural, search: false, structural: { kind: other },
+      label: { unicode: "Wem-at", latex: "\\mathrm{Wem\\text{-}at}" },
+      premises: ["¬P, Γ ⇒ C", "¬¬P, Γ ⇒ C"], conclusion: "Γ ⇒ C", when: ["atom(P)"],
+      source: { ref: NvP01, where: "p. 157" } }
+search: { strategy: backward, complete: false, contraction_budget: 0, depth: 80,
+  incomplete_source: "the search never applies Wem-at (its atom is not fixed by the conclusion); no source gives a bound for it" }
+scope:
+  es: "Solo la parte proposicional. La búsqueda no usa Wem-at; el verificador y el Constructor sí."
+  en: "Propositional part only. The search does not use Wem-at; the verifier and the Constructor do."
+  fragment: true
+  omitted: ["quantifiers"]
+latex: { macros: { "\\Gipwem": "\\mathsf{G3ip{+}Wem\\text{-}at}" } }
+tags: [intermediate, gentzen, tanda1]

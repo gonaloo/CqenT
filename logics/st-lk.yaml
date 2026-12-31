@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: st-lk
+extends: lk
+name: { es: "ST (LK sin Cut)", en: "ST (LK without Cut)" }
+sources:
+  - { ref: DP22, where: "p. 327" }
+  - { ref: PD23, where: "ch. 3 (ST at level 0)" }
+switches: { cut: "off" }
+# LK without Cut is LK^{-c} of [TB25 Def. 3.2.1] (there without constants): its rules are derivable iff locally
+# st-valid over the Schütte valuations [TB25 Thm. 3.3.29, p. 84, after Girard 1987]. `st-sch` is that semantics.
+rule_derivability:
+  semlogic: st-sch
+  notion: local
+  source: { ref: TB25, where: "Thm. 3.3.29, p. 84 (language without ⊤ and ⊥): derivable in LK^{-c} iff locally st-valid in V^Sch" }
+semantics:
+  kind: standard
+  matrix: sk
+  standard: { prem: { values: ["1"] }, conc: { values: ["1", "½"] } }
+latex: { macros: { "\\ST": "\\mathsf{ST}" } }
+tags: [metainferential, stage1]

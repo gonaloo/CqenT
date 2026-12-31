@@ -1,0 +1,182 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+#
+# Finite systems of sentences (P3.1b; sheet docs/fichas/sistemas-de-oraciones.md, section 6.0) as
+# tables of names, read by core/definitions/sentences.ts: every denotation uses only T n, the
+# Kleene connectives, top and bottom. `params` (B, P, Q) and the free atoms take a classical value
+# when the table is read as a system. `neg_of` pairs [n, m] declare that den(m) is the negation of
+# den(n) (supervaluation variants (b) and (c) of Kri75 p. 711; decision R5(2)). The sources only
+# cite where each sentence appears (no text is copied); GB93 is cited as read from an OCR copy.
+cqent: 1
+kind: names
+id: truth-teller-pair
+tags: [sentence-system]
+name: { es: "Par de veraces", en: "Pair of truth-tellers" }
+names: { a: "T b", b: "T a" }
+sources:
+  - { ref: Kri75, where: "p. 693" }
+---
+cqent: 1
+kind: names
+id: nixon-jones
+tags: [sentence-system]
+name: { es: "Nixon y Jones", en: "Nixon and Jones" }
+# Same structure as the pair of liars: n says that j is false and j says that n is true.
+names: { n: "¬T j", j: "T n" }
+sources:
+  - { ref: Kri75, where: "pp. 691-692" }
+---
+cqent: 1
+kind: names
+id: cycle-4
+tags: [sentence-system]
+name: { es: "Ciclo de 4 nombres", en: "Cycle of four names" }
+names: { a: "¬T b", b: "¬T c", c: "¬T d", d: "¬T a" }
+sources:
+  - { ref: RRM13, where: "Theorem 28 (cycle of four vertices)" }
+---
+cqent: 1
+kind: names
+id: curry-free
+tags: [sentence-system]
+name: { es: "Curry con B libre", en: "Curry with free B" }
+# B is itself a name that says of itself that it is true, so that it is also traversed.
+names: { c: "T c → T b", b: "T b" }
+sources:
+  - { ref: LZ11, where: "note 1, p. 472" }
+---
+cqent: 1
+kind: names
+id: curry-rrm13
+tags: [sentence-system]
+name: { es: "Curry de RRM13 (B es ⊥)", en: "RRM13 Curry (B is ⊥)" }
+names: { a: "¬T a ∨ T b", b: "⊥" }
+sources:
+  - { ref: RRM13, where: "p. 11" }
+---
+cqent: 1
+kind: names
+id: lz11-fichas
+tags: [sentence-system]
+name: { es: "Fichas (A) y (B) de LZ11", en: "LZ11 tokens (A) and (B)" }
+# (A) refers to itself; (B) refers to (A) only, yet both are paradoxical.
+names: { a: "¬T a", b: "¬T a" }
+sources:
+  - { ref: LZ11, where: "p. 475" }
+---
+cqent: 1
+kind: names
+id: kripke-12
+tags: [sentence-system]
+name: { es: "Oración (12) de Kripke", en: "Kripke's sentence (12)" }
+names: { n: "T n ∨ T m", m: "¬(T n ∨ T m)" }
+neg_of: [[n, m]]
+sources:
+  - { ref: Kri75, where: "p. 709 (12)" }
+---
+cqent: 1
+kind: names
+id: liar-excluded-middle
+tags: [sentence-system]
+name: { es: "Mentiroso y su tercero excluido", en: "Liar and its excluded middle" }
+names: { l: "¬T l", s: "T l ∨ ¬T l" }
+sources:
+  - { ref: Kri75, where: "p. 709 note 26 and p. 711" }
+  - { ref: Yab85, where: "p. 315" }
+---
+cqent: 1
+kind: names
+id: truth-teller-excluded-middle
+tags: [sentence-system]
+name: { es: "Veraz y su tercero excluido", en: "Truth-teller and its excluded middle" }
+names: { p: "T p", q: "T p ∨ ¬T p" }
+sources:
+  - { ref: Kri75, where: "p. 709 and note 26" }
+---
+cqent: 1
+kind: names
+id: gb-5d16
+tags: [sentence-system]
+name: { es: "Ejemplo 5D.16 de GB93", en: "GB93 example 5D.16" }
+# Gx =Df [x = a and Gx] or [x = b and not Gx] or [x = c and (Ga or not Gc)], read over the four
+# distinct names a, b, c, d: equalities between distinct names are bottom (sheet, 5.8).
+names:
+  ga: "T ga"
+  gb: "¬T gb"
+  gc: "T ga ∨ ¬T gc"
+  gd: "⊥"
+sources:
+  - { ref: "GB93 (OCR)", where: "5D.16, p. 189" }
+---
+cqent: 1
+kind: names
+id: gb-5a3
+tags: [sentence-system]
+name: { es: "Ejemplo 5A.3 de GB93 (a ≠ b)", en: "GB93 example 5A.3 (a ≠ b)" }
+# P is the classical value of F b: the model decides it (sheet, 5.8).
+names: { ga: "⊤", gb: "P ∧ ¬T gb" }
+params: [P]
+sources:
+  - { ref: "GB93 (OCR)", where: "5A.3, pp. 147-148" }
+---
+cqent: 1
+kind: names
+id: gb-def9
+tags: [sentence-system]
+name: { es: "Definición (9) de GB93", en: "GB93 definition (9)" }
+# P and Q are the classical values of F and H.
+names: { g: "(P ∧ Q) ∨ (P ∧ ¬Q ∧ T g) ∨ (¬P ∧ Q ∧ ¬T g)" }
+params: [P, Q]
+sources:
+  - { ref: "GB93 (OCR)", where: "equation (9), p. 116" }
+---
+cqent: 1
+kind: names
+id: gb-2d1
+tags: [sentence-system]
+name: { es: "Ejemplo 2D.1 de GB93", en: "GB93 example 2D.1" }
+names: { a: "¬T a", b: "¬T a ∧ T b" }
+sources:
+  - { ref: "GB93 (OCR)", where: "2D.1, pp. 72-74" }
+---
+cqent: 1
+kind: names
+id: gb-2d8
+tags: [sentence-system]
+name: { es: "Ejemplo 2D.8 de GB93", en: "GB93 example 2D.8" }
+names: { a: "¬T a", b: "T b" }
+sources:
+  - { ref: "GB93 (OCR)", where: "2D.8, p. 78" }
+---
+cqent: 1
+kind: names
+id: gb-2d7
+tags: [sentence-system]
+name: { es: "Ejemplo 2D.7 de GB93 (p = 2)", en: "GB93 example 2D.7 (p = 2)" }
+names:
+  a: "¬T a"
+  b1: "T b1 ∨ ¬T b1"
+  b2: "(T b1 ∨ ¬T b1) ∧ (T b2 ∨ ¬T b2)"
+sources:
+  - { ref: "GB93 (OCR)", where: "2D.7, p. 77" }
+---
+cqent: 1
+kind: names
+id: gb-star-gap
+tags: [sentence-system]
+name: { es: "S* estrictamente dentro de S# (GB93)", en: "S* strictly inside S# (GB93)" }
+# The sentence T b <-> not T l is valid in S# but not in S* (sheet, VER-GB93-15, derived).
+names: { l: "¬T l", b: "T l" }
+sources:
+  - { ref: "GB93 (OCR)", where: "5C.3(ii), 5C.13 and 5D.20 (derived)" }
+---
+cqent: 1
+kind: names
+id: yablo-3
+tags: [sentence-system]
+name: { es: "Yablo truncado a 3 nombres", en: "Yablo truncated to three names" }
+# Not paradoxical: only the infinite sequence is (RRM13 pp. 6-7). The last name has no successors.
+names: { y1: "¬T y2 ∧ ¬T y3", y2: "¬T y3", y3: "⊤" }
+sources:
+  - { ref: RRM13, where: "pp. 6-7 (truncation)" }
+  - { ref: Yab85, where: "section IV, finite part" }

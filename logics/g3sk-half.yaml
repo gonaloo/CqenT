@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G3SK with a constant λ for the value ½ [CTL22 §3.3, note 13]: `Γ ⇒ Δ, t:λ` and `s:λ, Γ ⇒ Δ`
+# are initial sequents. With this constant Cut_st is no longer admissible: `⇒ t:λ` and
+# `s:λ ⇒` are derivable, `⇒` is not [PD23 p. 92; CTL22 p. 1429].
+cqent: 1
+kind: logic
+id: g3sk-half
+extends: g3sk
+name: { es: "G3SK con la constante ½", en: "G3SK with the constant ½" }
+sources:
+  - { ref: CTL22, where: "§3.3, note 13" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot, half]
+  display: { imp: "⊃" }
+include: [g3sk-rules]
+rules:
+  - { id: half_R, connective: half, role: axiom, label: { unicode: "λR", latex: "\\lambda R" },
+      conclusion: "Γ ⇒ Δ, t:½", source: { ref: CTL22, where: "§3.3, note 13" } }
+  - { id: half_L, connective: half, role: axiom, label: { unicode: "λL", latex: "\\lambda L" },
+      conclusion: "s:½, Γ ⇒ Δ", source: { ref: CTL22, where: "§3.3, note 13" } }

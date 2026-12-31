@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Display calculi of Wansing [Wan98] ch. 11 (P5.3c, first half): DL3 (Lukasiewicz three-valued), DS5 and DLC.
+# Own vocabulary: the two compositions of DL3 (∘ᵢ intensional, ∘ᶜ combinatorial; p. 174-175) and the
+# intuitionistic implication ⊃ₕ of DLC. The unit I, the star * and the bullet • are those of display-vocabulary.yaml.
+cqent: 1
+kind: vocabulary
+connectives:
+  - { id: dsp_himp, arity: 2, fixity: infixr, prec: 20, unicode: "⊃ₕ", aliases: ["=>h"], latex: "\\supset_{h}" }
+structural_operators:
+  - { id: dsp_comp_i, arity: 2, unicode: "∘ᵢ", aliases: ["%i"], latex: "\\circ_{i}", fixity: infixl, prec: 2 }
+  - { id: dsp_comp_c, arity: 2, unicode: "∘ᶜ", aliases: ["%c"], latex: "\\circ_{c}", fixity: infixl, prec: 2 }
+---
+cqent: 1
+kind: logic
+id: dl3
+name: { es: "DL3 (lógica display de Wansing para Ł3)", en: "DL3 (Wansing's display logic for Ł3)" }
+sources:
+  - { ref: Wan98, where: "ch. 11, Def. 11.3, p. 179; Thms. 11.4 and 11.6, p. 180" }
+language:
+  connectives: [neg, imp, and, or]
+  constants: [top, bot]
+  struct_ops: [dsp_unit, dsp_pstar, dsp_comp_i, dsp_comp_c]
+sequent: { format: struct }
+include: [w11-dl3]
+semantics:
+  kind: struct-reading
+  matrix: l3
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+  imp: imp
+  reading:
+    dsp_unit: { ant: "⊤", cons: "⊥" }
+    dsp_pstar: { ant: "¬ c($1)", cons: "¬ a($1)" }
+    dsp_comp_i: { ant: "¬ (a($1) ⊃ ¬ a($2))", cons: "¬ c($1) ⊃ c($2)" }
+    dsp_comp_c: { ant: "a($1) ∧ a($2)", cons: "c($1) ∨ c($2)" }
+  exact: true
+  semantic_source: { ref: Wan98, where: "ch. 11, Thm. 11.6, p. 180 (strong completeness for L3)" }
+search: { strategy: backward, complete: false, depth: 20 }
+scope:
+  es: "Las constantes ⊤ y ⊥ solo figuran en la lectura de I (p. 175: t := p ⊃ p, f := ¬t); no tienen reglas. (I) son solo dos reglas por composición, (I±)ll y (I±)rl (p. 178; ficha display, C3.2), sin (I ex), (ex I) ni (I*). Estructurales: (Mᵢ) sin (Cᵢ), y (C꜀), (M꜀). La derivación de I4 (p. 180) se reconstruyó con justificaciones [D] (la fuente omite pasos)."
+  en: "The constants ⊤ and ⊥ only appear in the reading of I (p. 175: t := p ⊃ p, f := ¬t); they have no rules. (I) is only two rules per composition, (I±)ll and (I±)rl (p. 178; display sheet, C3.2), without (I ex), (ex I) or (I*). Structural: (Mᵢ) without (Cᵢ), and (C꜀), (M꜀). The derivation of I4 (p. 180) was rebuilt with [D] justifications (the source omits steps)."
+  fragment: false
+tags: [display, lukasiewicz]
+---
+cqent: 1
+kind: logic
+id: ds5
+name: { es: "DS5 (lógica display de Wansing para S5)", en: "DS5 (Wansing's display logic for S5)" }
+sources:
+  - { ref: Wan98, where: "ch. 11, Def. 11.7, p. 181; Thm. 11.8, p. 181" }
+language:
+  connectives: [neg, and, or, imp, dsp_equiv, box, dia]
+  constants: [top, bot]
+  struct_ops: [dsp_unit, dsp_comp, dsp_pstar, dsp_bullet]
+sequent: { format: struct }
+include: [wan98-base, wan98-bullet, wan98-future, wan98-units, wan98-structure, w11-s5]
+search: { strategy: backward, complete: false, depth: 20 }
+scope:
+  es: "Cálculo display sin semántica asociada en CqenT (la completitud respecto de S5, Teor. 11.8, no se verifica). Corte fuera de la búsqueda. Las reglas (rT), (r4) y (rB) son de un solo sentido; la alternativa 5′ de la p. 181 está en ds5-5. B se deriva sin corte y 5 con corte (a mano, verificados por el núcleo)."
+  en: "Display calculus with no attached semantics in CqenT (completeness for S5, Thm. 11.8, is not checked). Cut is outside the search. The rules (rT), (r4) and (rB) go in one direction only; the alternative 5′ of p. 181 is in ds5-5. B is derived without cut and 5 with cut (by hand, checked by the kernel)."
+  fragment: false
+  omitted: [semantics]
+tags: [display, modal, s5]
+---
+cqent: 1
+kind: logic
+id: ds5-5
+name: { es: "DS5 con 5′ (variante de Wansing para S5)", en: "DS5 with 5′ (Wansing's variant for S5)" }
+sources:
+  - { ref: Wan98, where: "ch. 11, Def. 11.7 and the alternative rule 5′, p. 181" }
+language:
+  connectives: [neg, and, or, imp, dsp_equiv, box, dia]
+  constants: [top, bot]
+  struct_ops: [dsp_unit, dsp_comp, dsp_pstar, dsp_bullet]
+sequent: { format: struct }
+include: [wan98-base, wan98-bullet, wan98-future, wan98-units, wan98-structure, w11-s5-alt]
+search: { strategy: backward, complete: false, depth: 20 }
+scope:
+  es: "Alternativa de la p. 181: (rT) y 5′ en lugar de (r4) y (rB), en un solo sentido. B y 5 se derivan sin corte (a mano, verificados por el núcleo). Cálculo display sin semántica asociada en CqenT (la completitud respecto de S5 no se verifica). Corte fuera de la búsqueda."
+  en: "Alternative of p. 181: (rT) and 5′ in place of (r4) and (rB), one direction only. B and 5 are derived without cut (by hand, checked by the kernel). Display calculus with no attached semantics in CqenT (completeness for S5 is not checked). Cut is outside the search."
+  fragment: false
+  omitted: [semantics]
+tags: [display, modal, s5]
+---
+cqent: 1
+kind: logic
+id: dlc
+name: { es: "DLC (lógica display de Wansing para LC)", en: "DLC (Wansing's display logic for LC)" }
+sources:
+  - { ref: Wan98, where: "ch. 11, Def. 11.12, p. 183; Thm. 11.14, p. 184" }
+language:
+  connectives: [and, or, dsp_himp]
+  constants: [bot]
+  struct_ops: [dsp_unit, dsp_pstar, dsp_comp_i, dsp_bullet]
+sequent: { format: struct }
+include: [w11-lc]
+search: { strategy: backward, complete: false, depth: 20 }
+scope:
+  es: "La regla (r.3) = X⇒Y ; •X⇒Y ; *•*X⇒Y / •*•*X⇒Y (Def. 11.9 y Tabla V) está incluida [D]: identificarla con la (.3) de la Def. 11.12 es lectura nuestra (la definición solo nombra (.3)). Solo ∘ᵢ (lectura de ⊃ₕ, p. 177), sin ∘ᶜ; (I) son (I±)ll y (I±)rl. No se usa la presentación de Goré con comunicación. (A⊃ₕB) ∨ (B⊃ₕA) no se deriva con las reglas ∨ de la ficha. Sin semántica asociada."
+  en: "The rule (r.3) = X⇒Y ; •X⇒Y ; *•*X⇒Y / •*•*X⇒Y (Def. 11.9 and Table V) is included [D]: identifying it with the (.3) of Def. 11.12 is our reading (the definition only names (.3)). Only ∘ᵢ (reading of ⊃ₕ, p. 177), without ∘ᶜ; (I) is (I±)ll and (I±)rl. Goré's presentation with communication is not used. (A⊃ₕB) ∨ (B⊃ₕA) is not derived with the ∨ rules of the sheet. No attached semantics."
+  fragment: false
+  omitted: [semantics]
+tags: [display, intuitionistic, dummett]

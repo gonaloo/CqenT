@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# LR of Paoli [Pao02] as a display calculus (P5.3c), Defs. 4.13-4.17, pp. 131-133. The structures
+# have two types (antecedent, consequent): the operators carry `sort` and `arg_sorts` (plan R6.3).
+# Instantiating a rule checks them (docs/logic-format.md sec. 11.4, plan R11): an instance with `,`
+# in a consequent or `\` in an antecedent is rejected. Matching does not check them.
+cqent: 1
+kind: vocabulary
+connectives:
+  # The shared `tensor` has the ASCII alias `*`, which is the glyph of the structural star here.
+  - { id: lr_tensor, arity: 2, fixity: infixl, prec: 40, unicode: "⊗", aliases: [], latex: "\\otimes" }
+structural_operators:
+  - { id: lr_empty, arity: 0, unicode: "∅", aliases: [], latex: "\\emptyset", fixity: nullary, prec: 0, sort: both }
+  - { id: lr_semi, arity: 2, unicode: ";", aliases: [], latex: ";", fixity: infixl, prec: 1, sort: both, arg_sorts: [both, both] }
+  - { id: lr_comma, arity: 2, unicode: ",", aliases: [], latex: ",", fixity: infixl, prec: 2, sort: ant, arg_sorts: [ant, ant] }
+  - { id: lr_back, arity: 2, unicode: "\\", aliases: [], latex: "\\backslash", fixity: infixr, prec: 3, sort: cons, arg_sorts: [ant, cons] }
+  - { id: lr_star, arity: 1, unicode: "*", aliases: [], latex: "{*}", fixity: prefix, prec: 5, sort: flip, arg_sorts: [both] }
+---
+cqent: 1
+kind: logic
+id: dl-lr
+name: { es: "LR (cálculo display de Paoli para la lógica relevante R)", en: "LR (Paoli's display calculus for the relevant logic R)" }
+sources:
+  - { ref: Pao02, where: "sec. 4.1.4, Defs. 4.13-4.17, pp. 131-133 (display postulates and rules); Props. 4.6-4.8, pp. 134-135" }
+language:
+  connectives: [neg, and, or, imp, lr_tensor, plus]
+  constants: [one, zero]
+  struct_ops: [lr_empty, lr_semi, lr_comma, lr_back, lr_star]
+  display: { imp: "→" }
+sequent: { format: struct }
+include: [lr-pao02]
+search: { strategy: backward, complete: false, depth: 20 }
+scope:
+  es: "Cálculo display LR de Paoli (R sin la implicación intuicionista, que solo aparece como \\ entre estructuras). Las reglas operacionales de LR⁺ (∧R, ∨R, →R, ⊗R) se leen de DR02 §4.9 (las del tensor, lectura nuestra [D]); (⊕R) está corregida (X en la conclusión, plan D9). Falta la regla de distribución (D.) que Pao02 cita en p. 135 y la ficha no transcribe: la segunda prueba de DSP-53 queda pendiente. La buena formación por tipos (antecedente/consecuente) se comprueba al instanciar una regla (`sort`, R11); un objetivo mal tipado escrito a mano no se rechaza al hacer match. Sin semántica (completitud respecto de R, Prop. 4.7, no se verifica). Sin eliminación del corte (Prop. 4.8) en el motor."
+  en: "Paoli's display calculus LR for R (without the intuitionistic implication, which only appears as \\ between structures). The operational rules of LR+ (∧R, ∨R, →R, ⊗R) are read off DR02 sec. 4.9 (those of the tensor are our reading [D]); (⊕R) is corrected (X in the conclusion, plan D9). The distribution rule (D.) that Pao02 cites on p. 135 is missing from the ficha: the second proof of DSP-53 is pending. Well-formedness by type (antecedent/consequent) is checked when a rule is instantiated (`sort`, R11); an ill-typed goal written by hand is not rejected by matching. No semantics (completeness for R, Prop. 4.7, is not verified). No cut elimination (Prop. 4.8) in the engine."
+  fragment: true
+  omitted: [semantics, "regla (D.) de distribución", "eliminación del corte (Prop. 4.8)"]
+tags: [display, relevant, substructural]

@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# ST in G3SK: the inference Γ ⇒ Δ is valid in ST iff s:Γ ⇒ t:Δ is derivable [CTL22 Obs. 6, Cor. 1].
+cqent: 1
+kind: logic
+id: st-g3sk
+extends: g3sk
+name: { es: "ST en G3SK", en: "ST in G3SK" }
+sources:
+  - { ref: CTL22, where: "Obs. 6, Cor. 1" }
+  - { ref: PD23, where: "§8.1" }
+encode: { from: two-sided, to: labelled, left: s, right: t }

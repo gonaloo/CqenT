@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Minimal modal calculi (P5.0b): the K rule with a mapped context, the T rule and a Kripke refuter.
+# Fixtures of the tests, not logics of the library.
+cqent: 1
+kind: ruleset
+id: p50b-modal-k
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: boxK, role: operational, connective: box, label: { unicode: "□K", latex: "\\Box K" },
+      premises: ["Δ ⇒ A"], conclusion: "Σ, □Δ ⇒ □A, Θ" }
+---
+cqent: 1
+kind: ruleset
+id: p50b-modal-t
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: boxL, role: operational, connective: box, label: { unicode: "□L", latex: "\\Box L" },
+      premises: ["A, Γ ⇒ Δ"], conclusion: "□A, Γ ⇒ Δ" }
+---
+cqent: 1
+kind: logic
+id: p50b-k
+name: { es: "K mínima", en: "Minimal K" }
+language:
+  connectives: [neg, and, or, imp, box, dia]
+  abbreviations: { dia: "¬□¬A" }
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s, gentzen-2s, p50b-modal-k]
+switches:
+  identity: "on"
+  weakening_left: "on"
+  weakening_right: "on"
+semantics:
+  kind: kripke
+  matrix: cl2
+  modal: { box: box, dia: dia }
+  frame: []
+  max_worlds: 3
+  max_atoms: 3
+  sound_only: true
+  semantic_source: { ref: Wan98, where: "Tablas VII y VIII, p. 98" }
+---
+cqent: 1
+kind: logic
+id: p50b-t
+extends: p50b-k
+name: { es: "T mínima", en: "Minimal T" }
+include: [structural-2s, gentzen-2s, p50b-modal-k, p50b-modal-t]
+semantics:
+  kind: kripke
+  matrix: cl2
+  modal: { box: box, dia: dia }
+  frame: [reflexive]
+  max_worlds: 3
+  max_atoms: 3
+  sound_only: true
+  semantic_source: { ref: Wan98, where: "Tablas VII y VIII, p. 98" }

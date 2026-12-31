@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Operational rules of G3c (shared contexts, no structural rules) for the calculi with a truth
+# predicate and the dual semantics [Ros21 Def. 1, p. 2709 (after Troelstra and Schwichtenberg);
+# Rip13 §2.1, pp. 3-5; TB25 §5.3]. Split in two rulesets because Rip13 prints ∨R as two rules
+# (D8): 'g3c-2s' has every rule but ∨R and 'g3c-or-2s' has the ∨R of G3c (Γ ⇒ Δ, A, B).
+cqent: 1
+kind: ruleset
+id: g3c-2s
+format: two-sided
+context_compat: [multiset, set]
+rules:
+  - { id: neg_L, connective: neg, role: operational, invertible: true, label: { unicode: "L¬", latex: "L\\neg" },
+      premises: ["Γ ⇒ Δ, A"], conclusion: "¬A, Γ ⇒ Δ" }
+  - { id: neg_R, connective: neg, role: operational, invertible: true, label: { unicode: "R¬", latex: "R\\neg" },
+      premises: ["A, Γ ⇒ Δ"], conclusion: "Γ ⇒ Δ, ¬A" }
+  - { id: and_L, connective: and, role: operational, invertible: true, label: { unicode: "L∧", latex: "L\\wedge" },
+      premises: ["A, B, Γ ⇒ Δ"], conclusion: "A ∧ B, Γ ⇒ Δ" }
+  - { id: and_R, connective: and, role: operational, invertible: true, label: { unicode: "R∧", latex: "R\\wedge" },
+      premises: ["Γ ⇒ Δ, A", "Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ∧ B" }
+  - { id: or_L, connective: or, role: operational, invertible: true, label: { unicode: "L∨", latex: "L\\vee" },
+      premises: ["A, Γ ⇒ Δ", "B, Γ ⇒ Δ"], conclusion: "A ∨ B, Γ ⇒ Δ" }
+  - { id: imp_L, connective: imp, role: operational, invertible: true, label: { unicode: "L⊃", latex: "L\\supset" },
+      premises: ["Γ ⇒ Δ, A", "B, Γ ⇒ Δ"], conclusion: "A ⊃ B, Γ ⇒ Δ" }
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "R⊃", latex: "R\\supset" },
+      premises: ["A, Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ⊃ B" }
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The ∨R of G3c (both disjuncts in the premise); see 'g3c-2s'.
+cqent: 1
+kind: ruleset
+id: g3c-or-2s
+format: two-sided
+context_compat: [multiset, set]
+rules:
+  - { id: or_R, connective: or, role: operational, invertible: true, label: { unicode: "R∨", latex: "R\\vee" },
+      premises: ["Γ ⇒ Δ, A, B"], conclusion: "Γ ⇒ Δ, A ∨ B" }

@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# LR→ ("lr-impl"): the implicational fragment of the relevant logic R as a sequent calculus with one
+# consequent: Id, permutation, contraction, ⊢→ and →⊢, no weakening, Cut eliminable [DR02 §4.6, pp. 88-90].
+# Contexts are multisets (the permutation is implicit). Sequents are written α ⊢ A. DR02 prints the contraction
+# with a lowercase «a» (a misprint, reader's doubt D12). The variant for deciding (p. 90) replaces →⊢ and the
+# contraction by a rule whose conclusion is any contraction of its context; that rule has no finite
+# description in the format and is not implemented. Decision of P4.3a: only its fully shared instance
+# (imp_L_shared) is declared, with `search: false`, and the search stays `complete: false`.
+cqent: 1
+kind: logic
+id: lr-impl
+name: { es: "LR→ (fragmento implicacional de R)", en: "LR→ (implicational fragment of R)" }
+sources:
+  - { ref: DR02, where: "§4.6, pp. 88-92" }
+language:
+  connectives: [imp]
+  constants: []
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [structural-2s]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "on"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "⊢→", latex: "\\vdash\\to" },
+      premises: ["Γ, A ⊢ B"], conclusion: "Γ ⊢ A → B", source: { ref: DR02, where: "p. 89" } }
+  - { id: imp_L, connective: imp, role: operational, label: { unicode: "→⊢", latex: "\\to\\vdash" },
+      premises: ["Γ ⊢ A", "Δ, B ⊢ C"], conclusion: "Γ, Δ, A → B ⊢ C", source: { ref: DR02, where: "p. 89" } }
+  # The instance of →⊢′ in which the two premises share the whole context (every formula of α, β contracted
+  # once): derivable in LR→ from →⊢ and contraction, so it adds no theorem. The search never uses it.
+  - { id: imp_L_shared, connective: imp, role: operational, search: false, label: { unicode: "→⊢′ₛ", latex: "\\to\\vdash'_s" },
+      premises: ["Γ ⊢ A", "Γ, B ⊢ C"], conclusion: "Γ, A → B ⊢ C", source: { ref: DR02, where: "p. 90 (shared instance, reader's choice)" } }
+admissible:
+  - { rule: cut_split, source: { ref: DR02, where: "§4.6, p. 89 (elimination theorem)" } }
+search: { strategy: backward, complete: false, contraction_budget: 2, depth: 40,
+  incomplete_source: "contraction is primitive; the decision variant of DR02 p. 90 is not expressible in the format" }
+scope:
+  es: "Sin la variante de decisión completa (→⊢′, p. 90) ni la propiedad de subfórmula (p. 92): la variante cambia →⊢ y la contracción por una regla cuya conclusión es cualquier contracción del contexto, y esa regla no tiene descripción finita en el formato. Decisión: se declara solo su instancia de contexto compartido (imp_L_shared, derivada, con search: false) y la búsqueda sigue con contracción acotada y complete: false."
+  en: "Without the full decision variant (→⊢′, p. 90) and the subformula property (p. 92): the variant replaces →⊢ and contraction by a rule whose conclusion is any contraction of the context, and that rule has no finite description in the format. Decision: only its shared-context instance is declared (imp_L_shared, derived, search: false) and the search keeps a bounded contraction and complete: false."
+  fragment: true
+  omitted: ["decision variant →⊢′ (p. 90)"]
+latex: { macros: { "\\LRI": "\\mathsf{LR}_{\\to}" } }
+tags: [relevant, implicational, tanda1]

@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Strong Schutte tables: a cell whose Strong Kleene value is 0 or 1 stays unitary; a cell whose
+# value is ½ becomes {0, ½, 1}. A non-deterministic matrix. Values 0 < ½ < 1.
+cqent: 1
+kind: matrix
+id: schutte-strong
+name: "Strong Schutte tables (three values)"
+nondeterministic: true
+domain: ["0", "½", "1"]
+ops:
+  neg: [[2], [0, 1, 2], [0]]
+  and: [[[0], [0], [0]], [[0], [0, 1, 2], [0, 1, 2]], [[0], [0, 1, 2], [2]]]
+  or: [[[0], [0, 1, 2], [2]], [[0, 1, 2], [0, 1, 2], [2]], [[2], [2], [2]]]
+  imp: [[[2], [2], [2]], [[0, 1, 2], [0, 1, 2], [2]], [[0], [0, 1, 2], [2]]]
+source: { ref: TB25, where: "Fig. 4.1, p. 109" }

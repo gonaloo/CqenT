@@ -1,0 +1,203 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+#
+# Natural deduction on bunches (Res99 ch. 2, pp. 22-41), as data. Sequents `X ⇒ A`: `X` is a bunch
+# (`;` intensional, `,` extensional, `0` unit) and `A` a single formula (format `struct` with `holes`
+# and `right_formula`). Rules are read here with the canonical glyphs: the conditional is `⊃`
+# (it shows as `→` in the logics through `display`), the fusion `∘`, the residual `←`.
+#
+# One document per piece, so that a logic of Table 2.4 includes exactly the structural rules of its
+# name (the format has no per-rule selector beyond the fixed switches):
+#   bunch-ops   Identity, Cut (admissible; only with `cut: split`) and the connective rules of
+#               Defs. 2.20-2.34 (a rule disappears when its connective is not in the language);
+#   bunch-s-X   one structural rule `L ⇐ R` of Table 2.2 (from `Y⟦L⟧ ⇒ A` to `Y⟦R⟧ ⇒ A`, p. 25),
+#               of the Push/Pop of Def. 2.28 (pp. 30-31) or of the Table 2.3 (the extensional
+#               comma).
+# Table 2.3: eB, eCI and eWI are not rules. `,` is declared `ac: set` (associative, commutative,
+# idempotent) in the vocabulary of bunches.yaml, so the canonical form of a bunch already is them
+# (plan v1.1, R6.2, doubt D2). eK, the thinning, is an explicit rule (`bunch-s-eK`).
+# The Cut rule is not part of the calculus of Res99: Thm. 2.38 (p. 38) says it is admissible.
+cqent: 1
+kind: ruleset
+id: bunch-ops
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: id, role: axiom, switch: identity, structural: { kind: identity },
+      label: { unicode: "Id", latex: "\\mathrm{Id}" }, conclusion: "A ⇒ A",
+      source: { ref: Res99, where: "p. 22" } }
+  - { id: cut, role: structural, switch: "cut=split", structural: { kind: cut },
+      label: { unicode: "Cut", latex: "\\mathrm{Cut}" },
+      premises: ["X ⇒ A", "W⟦A⟧ ⇒ B"], conclusion: "W⟦X⟧ ⇒ B",
+      source: { ref: Res99, where: "p. 37 (admissible: Thm. 2.38, p. 38)" } }
+  - { id: imp_I, connective: imp, role: operational, label: { unicode: "→I", latex: "\\to I" },
+      premises: ["X ; A ⇒ B"], conclusion: "X ⇒ A ⊃ B", source: { ref: Res99, where: "Def. 2.20, p. 22" } }
+  - { id: imp_E, connective: imp, role: operational, label: { unicode: "→E", latex: "\\to E" },
+      premises: ["X ⇒ A ⊃ B", "Y ⇒ A"], conclusion: "X ; Y ⇒ B", source: { ref: Res99, where: "Def. 2.20, p. 22" } }
+  - { id: lpm_I, connective: bn_lpm, role: operational, label: { unicode: "←I", latex: "\\leftarrow I" },
+      premises: ["A ; X ⇒ B"], conclusion: "X ⇒ B ← A", source: { ref: Res99, where: "Def. 2.26, p. 29" } }
+  - { id: lpm_E, connective: bn_lpm, role: operational, label: { unicode: "←E", latex: "\\leftarrow E" },
+      premises: ["X ⇒ B ← A", "Y ⇒ A"], conclusion: "Y ; X ⇒ B", source: { ref: Res99, where: "Def. 2.26, p. 29" } }
+  - { id: fuse_I, connective: bn_fuse, role: operational, label: { unicode: "∘I", latex: "\\circ I" },
+      premises: ["X ⇒ A", "Y ⇒ B"], conclusion: "X ; Y ⇒ A ∘ B", source: { ref: Res99, where: "Def. 2.24, p. 28" } }
+  - { id: fuse_E, connective: bn_fuse, role: operational, label: { unicode: "∘E", latex: "\\circ E" },
+      premises: ["X ⇒ A ∘ B", "W⟦A ; B⟧ ⇒ C"], conclusion: "W⟦X⟧ ⇒ C", source: { ref: Res99, where: "Def. 2.24, p. 28" } }
+  - { id: t_I, connective: bn_t, role: axiom, label: { unicode: "tI", latex: "t I" },
+      conclusion: "0 ⇒ t", source: { ref: Res99, where: "Def. 2.30, p. 32" } }
+  - { id: t_E, connective: bn_t, role: operational, label: { unicode: "tE", latex: "t E" },
+      premises: ["X ⇒ t", "W⟦0⟧ ⇒ A"], conclusion: "W⟦X⟧ ⇒ A", source: { ref: Res99, where: "Def. 2.30, p. 32" } }
+  - { id: top_I, connective: top, role: axiom, label: { unicode: "⊤I", latex: "\\top I" },
+      conclusion: "X ⇒ ⊤", source: { ref: Res99, where: "Def. 2.31, p. 33" } }
+  - { id: bot_E, connective: bot, role: operational, label: { unicode: "⊥E", latex: "\\bot E" },
+      premises: ["X ⇒ ⊥"], conclusion: "W⟦X⟧ ⇒ A", source: { ref: Res99, where: "Def. 2.33, p. 33" } }
+  - { id: and_I, connective: and, role: operational, label: { unicode: "∧I", latex: "\\wedge I" },
+      premises: ["X ⇒ A", "X ⇒ B"], conclusion: "X ⇒ A ∧ B", source: { ref: Res99, where: "Def. 2.34, p. 34" } }
+  - { id: and_E1, connective: and, role: operational, label: { unicode: "∧E₁", latex: "\\wedge E_1" },
+      premises: ["X ⇒ A ∧ B"], conclusion: "X ⇒ A", source: { ref: Res99, where: "Def. 2.34, p. 34" } }
+  - { id: and_E2, connective: and, role: operational, label: { unicode: "∧E₂", latex: "\\wedge E_2" },
+      premises: ["X ⇒ A ∧ B"], conclusion: "X ⇒ B", source: { ref: Res99, where: "Def. 2.34, p. 34" } }
+  - { id: or_I1, connective: or, role: operational, label: { unicode: "∨I₁", latex: "\\vee I_1" },
+      premises: ["X ⇒ A"], conclusion: "X ⇒ A ∨ B", source: { ref: Res99, where: "Def. 2.34, p. 34" } }
+  - { id: or_I2, connective: or, role: operational, label: { unicode: "∨I₂", latex: "\\vee I_2" },
+      premises: ["X ⇒ B"], conclusion: "X ⇒ A ∨ B", source: { ref: Res99, where: "Def. 2.34, p. 34" } }
+  - { id: or_E, connective: or, role: operational, label: { unicode: "∨E", latex: "\\vee E" },
+      premises: ["W⟦A⟧ ⇒ C", "W⟦B⟧ ⇒ C", "X ⇒ A ∨ B"], conclusion: "W⟦X⟧ ⇒ C",
+      source: { ref: Res99, where: "Def. 2.34, p. 34" } }
+---
+# Table 2.2 (p. 26): `L ⇐ R`, from `Y⟦L⟧ ⇒ A` to `Y⟦R⟧ ⇒ A`
+cqent: 1
+kind: ruleset
+id: bunch-s-B
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: B, role: structural, structural: { kind: other }, label: { unicode: "B", latex: "\\mathrm{B}" },
+      premises: ["W⟦X ; (Y ; Z)⟧ ⇒ A"], conclusion: "W⟦(X ; Y) ; Z⟧ ⇒ A", source: { ref: Res99, where: "Table 2.2, p. 26" } }
+---
+cqent: 1
+kind: ruleset
+id: bunch-s-Bp
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: Bp, role: structural, structural: { kind: other }, label: { unicode: "B′", latex: "\\mathrm{B}'" },
+      premises: ["W⟦X ; (Y ; Z)⟧ ⇒ A"], conclusion: "W⟦(Y ; X) ; Z⟧ ⇒ A", source: { ref: Res99, where: "Table 2.2, p. 26" } }
+---
+cqent: 1
+kind: ruleset
+id: bunch-s-Bc
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: Bc, role: structural, structural: { kind: other }, label: { unicode: "Bᶜ", latex: "\\mathrm{B}^{c}" },
+      premises: ["W⟦(X ; Y) ; Z⟧ ⇒ A"], conclusion: "W⟦X ; (Y ; Z)⟧ ⇒ A", source: { ref: Res99, where: "Table 2.2, p. 26" } }
+---
+cqent: 1
+kind: ruleset
+id: bunch-s-C
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: C, role: structural, structural: { kind: other }, label: { unicode: "C", latex: "\\mathrm{C}" },
+      premises: ["W⟦(X ; Y) ; Z⟧ ⇒ A"], conclusion: "W⟦(X ; Z) ; Y⟧ ⇒ A", source: { ref: Res99, where: "Table 2.2, p. 26" } }
+---
+cqent: 1
+kind: ruleset
+id: bunch-s-CI
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: CI, role: structural, structural: { kind: other }, label: { unicode: "CI", latex: "\\mathrm{CI}" },
+      premises: ["W⟦X ; Y⟧ ⇒ A"], conclusion: "W⟦Y ; X⟧ ⇒ A", source: { ref: Res99, where: "Table 2.2, p. 26" } }
+---
+cqent: 1
+kind: ruleset
+id: bunch-s-W
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: W, role: structural, structural: { kind: other }, label: { unicode: "W", latex: "\\mathrm{W}" },
+      premises: ["W⟦(X ; Y) ; Y⟧ ⇒ A"], conclusion: "W⟦X ; Y⟧ ⇒ A", source: { ref: Res99, where: "Table 2.2, p. 26" } }
+---
+cqent: 1
+kind: ruleset
+id: bunch-s-WI
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: WI, role: structural, structural: { kind: other }, label: { unicode: "WI", latex: "\\mathrm{WI}" },
+      premises: ["W⟦X ; X⟧ ⇒ A"], conclusion: "W⟦X⟧ ⇒ A", source: { ref: Res99, where: "Table 2.2, p. 26" } }
+---
+cqent: 1
+kind: ruleset
+id: bunch-s-M
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: M, role: structural, structural: { kind: other }, label: { unicode: "M", latex: "\\mathrm{M}" },
+      premises: ["W⟦X⟧ ⇒ A"], conclusion: "W⟦X ; X⟧ ⇒ A", source: { ref: Res99, where: "Table 2.2, p. 26" } }
+---
+cqent: 1
+kind: ruleset
+id: bunch-s-K
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: K, role: structural, structural: { kind: other }, label: { unicode: "K", latex: "\\mathrm{K}" },
+      premises: ["W⟦X⟧ ⇒ A"], conclusion: "W⟦X ; Y⟧ ⇒ A", source: { ref: Res99, where: "Table 2.2, p. 26" } }
+---
+cqent: 1
+kind: ruleset
+id: bunch-s-Kp
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: Kp, role: structural, structural: { kind: other }, label: { unicode: "K′", latex: "\\mathrm{K}'" },
+      premises: ["W⟦X⟧ ⇒ A"], conclusion: "W⟦Y ; X⟧ ⇒ A", source: { ref: Res99, where: "Table 2.2, p. 26" } }
+---
+# Def. 2.28 (pp. 30-31): Push and Pop of the unit `0`
+cqent: 1
+kind: ruleset
+id: bunch-s-lPu
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: lPu, role: structural, structural: { kind: other }, label: { unicode: "lPu", latex: "\\mathrm{lPu}" },
+      premises: ["W⟦X⟧ ⇒ A"], conclusion: "W⟦0 ; X⟧ ⇒ A", source: { ref: Res99, where: "Def. 2.28, p. 31" } }
+---
+cqent: 1
+kind: ruleset
+id: bunch-s-lPo
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: lPo, role: structural, structural: { kind: other }, label: { unicode: "lPo", latex: "\\mathrm{lPo}" },
+      premises: ["W⟦0 ; X⟧ ⇒ A"], conclusion: "W⟦X⟧ ⇒ A", source: { ref: Res99, where: "Def. 2.28, p. 31" } }
+---
+cqent: 1
+kind: ruleset
+id: bunch-s-rPu
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: rPu, role: structural, structural: { kind: other }, label: { unicode: "rPu", latex: "\\mathrm{rPu}" },
+      premises: ["W⟦X⟧ ⇒ A"], conclusion: "W⟦X ; 0⟧ ⇒ A", source: { ref: Res99, where: "Def. 2.28, p. 31" } }
+---
+cqent: 1
+kind: ruleset
+id: bunch-s-rPo
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: rPo, role: structural, structural: { kind: other }, label: { unicode: "rPo", latex: "\\mathrm{rPo}" },
+      premises: ["W⟦X ; 0⟧ ⇒ A"], conclusion: "W⟦X⟧ ⇒ A", source: { ref: Res99, where: "Def. 2.28, p. 31" } }
+---
+# Table 2.3 (p. 36): the thinning of the extensional comma (eB, eCI and eWI are the canonical form)
+cqent: 1
+kind: ruleset
+id: bunch-s-eK
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: eK, role: structural, structural: { kind: other }, label: { unicode: "eK", latex: "\\mathrm{eK}" },
+      premises: ["W⟦X⟧ ⇒ A"], conclusion: "W⟦X , Y⟧ ⇒ A", source: { ref: Res99, where: "Table 2.3, p. 36" } }

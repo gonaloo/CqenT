@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# LRM_ND: LR_ND plus the left and right mingle rules (anticontraction) ML and MR [Pao02 Def. 2.16, p. 62].
+# They are not the structural rule Mix (decision D24 of v1). ML and MR are structural rules without a slot, so
+# they carry 'search: true' to let the backward search use them (it ignores such rules otherwise).
+cqent: 1
+kind: logic
+id: lrm-nd
+extends: lrnd
+name: { es: "LR_ND con mingle (LRM_ND)", en: "LR_ND with mingle (LRM_ND)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.16, p. 62; Prop. 2.21, p. 64" }
+rules:
+  - { id: ML, role: structural, search: true, structural: { kind: other }, label: { unicode: "ML", latex: "\\mathrm{ML}" },
+      premises: ["A, Γ ⇒ Δ"], conclusion: "A, A, Γ ⇒ Δ", source: { ref: Pao02, where: "Def. 2.16, p. 62" } }
+  - { id: MR, role: structural, search: true, structural: { kind: other }, label: { unicode: "MR", latex: "\\mathrm{MR}" },
+      premises: ["Γ ⇒ Δ, A"], conclusion: "Γ ⇒ Δ, A, A", source: { ref: Pao02, where: "Def. 2.16, p. 62" } }
+latex: { macros: { "\\LRMND": "\\mathsf{LRM}_{\\mathsf{ND}}" } }
+tags: [substructural, relevant, mingle, tanda1]

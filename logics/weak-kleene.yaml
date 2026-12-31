@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The weak-Kleene logics of meaning of Szmuc and Ferguson [SZMMD sec. 3-4], over the matrix wke (weak
+# Kleene f < n < t with the external connectives of Fig. 2). Kw3 is the internal logic of Bochvar,
+# PWK the internal logic of Hallden, bochvar-ext and halden-ext their external extensions, wst the
+# p-matrix of strict-tolerant over WK, wste its extension with the external connectives and s0 the
+# system of Goddard and Routley. Bochvar's calculus [Boc81] reads its connectives as: internal
+# negation, conjunction, disjunction and implication = neg, and, or, imp; assertion and external
+# negation = ext_t, ext_f; "a is meaningless" = meaningless; "a is not true" = excl_neg.
+cqent: 1
+kind: logic
+id: kw3
+name: { es: "Kw₃ (Bochvar interna)", en: "Kw₃ (internal Bochvar)" }
+sources:
+  - { ref: SZMMD, where: "sec. 3.1, Obs. 1, p. 8" }
+  - { ref: Boc81, where: "sec. 2, pp. 91-93 (internal connectives)" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: wke
+  standard: { prem: { values: ["t"] }, conc: { values: ["t"] } }
+scope:
+  es: "Kw₃ = ⟨WK, {t}⟩. No tiene tautologías (SZMMD Obs. 1). Boc81 define la validez de fórmulas, no la consecuencia: aquí la consecuencia preserva t (lectura de SZMMD)."
+  en: "Kw₃ = ⟨WK, {t}⟩. It has no tautologies (SZMMD Obs. 1). Boc81 defines the validity of formulas, not consequence: here consequence preserves t (the reading of SZMMD)."
+  fragment: false
+tags: [matrix, weak-kleene, meaning]
+---
+cqent: 1
+kind: logic
+id: pwk
+name: { es: "PWK (Halldén interna)", en: "PWK (internal Hallden)" }
+sources:
+  - { ref: SZMMD, where: "sec. 3.1, Obs. 2, p. 9" }
+language:
+  connectives: [neg, and, or]
+  constants: []
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: wke
+  standard: { prem: { values: ["t", "n"] }, conc: { values: ["t", "n"] } }
+scope:
+  es: "PWK = ⟨WK, {t, n}⟩. Mismas tautologías que CL (Obs. 2); fallan el modus ponens y la simplificación."
+  en: "PWK = ⟨WK, {t, n}⟩. The same tautologies as CL (Obs. 2); modus ponens and simplification fail."
+  fragment: false
+tags: [matrix, weak-kleene, meaning, paraconsistent]
+---
+cqent: 1
+kind: logic
+id: bochvar-ext
+name: { es: "Lógica externa de Bochvar (B3 con conectivos externos)", en: "External logic of Bochvar (B3 with external connectives)" }
+sources:
+  - { ref: SZMMD, where: "sec. 3.2, Fig. 2, pp. 12-14; Obs. 3, p. 15" }
+  - { ref: Boc81, where: "sec. 2, pp. 91-93 (tables 1-6, D1-D10)" }
+language:
+  connectives: [neg, and, or, imp, ext_t, ext_f, ext_and, ext_or, meaningful, meaningless, excl_neg]
+  constants: []
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: wke
+  standard: { prem: { values: ["t"] }, conc: { values: ["t"] } }
+scope:
+  es: "⟨WK^E, {t}⟩ con todos los externos de SZMMD Fig. 2. Los externos binarios de Boc81 (→, ↔, ≡; D4-D8) no son conectivos: se escriben con Ⓣ y los internos. «a es sin sentido» de Boc81 es ↑ aquí."
+  en: "⟨WK^E, {t}⟩ with all the externals of SZMMD Fig. 2. The binary externals of Boc81 (→, ↔, ≡; D4-D8) are not connectives: they are written with Ⓣ and the internal ones. Boc81's \"a is meaningless\" is ↑ here."
+  fragment: false
+tags: [matrix, weak-kleene, meaning]
+---
+cqent: 1
+kind: logic
+id: halden-ext
+name: { es: "Lógica externa de Halldén (C)", en: "External logic of Hallden (C)" }
+sources:
+  - { ref: SZMMD, where: "sec. 3.2, p. 14; Obs. 4, p. 15" }
+language:
+  connectives: [neg, and, or, meaningful]
+  constants: []
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: wke
+  standard: { prem: { values: ["t", "n"] }, conc: { values: ["t", "n"] } }
+scope:
+  es: "⟨WK^↓, {t, n}⟩: PWK con el operador de significatividad ↓."
+  en: "⟨WK^↓, {t, n}⟩: PWK with the meaningfulness operator ↓."
+  fragment: false
+tags: [matrix, weak-kleene, meaning, paraconsistent]
+---
+cqent: 1
+kind: logic
+id: wst
+name: { es: "wST (estricto-tolerante débil)", en: "wST (weak strict-tolerant)" }
+sources:
+  - { ref: SZMMD, where: "sec. 4, p. 21: Thm. 6; Obs. 7, p. 22" }
+language:
+  connectives: [neg, and, or]
+  constants: []
+sequent: { format: two-sided, context: set }
+semantics: { kind: p_matrix, matrix: wke, premises: ["t"], conclusions: ["t", "n"] }
+scope:
+  es: "p-matriz ⟨WK, {t}, {t, n}⟩. Mismas inferencias y tautologías que CL (Thm. 6, Obs. 7)."
+  en: "p-matrix ⟨WK, {t}, {t, n}⟩. The same inferences and tautologies as CL (Thm. 6, Obs. 7)."
+  fragment: false
+tags: [matrix, weak-kleene, meaning, p-matrix]
+---
+cqent: 1
+kind: logic
+id: wste
+name: { es: "wSTE (wST con conectivos externos)", en: "wSTE (wST with external connectives)" }
+sources:
+  - { ref: SZMMD, where: "sec. 4, p. 24: Thms. 8-9" }
+language:
+  connectives: [neg, and, or, ext_t, ext_f, ext_and, ext_or, meaningful, meaningless, excl_neg]
+  constants: []
+sequent: { format: two-sided, context: set }
+semantics: { kind: p_matrix, matrix: wke, premises: ["t"], conclusions: ["t", "n"] }
+scope:
+  es: "wST con los conectivos externos de la Fig. 2 (SZMMD p. 24)."
+  en: "wST with the external connectives of Fig. 2 (SZMMD p. 24)."
+  fragment: false
+tags: [matrix, weak-kleene, meaning, p-matrix]
+---
+cqent: 1
+kind: logic
+id: s0
+name: { es: "S0 (Goddard y Routley)", en: "S0 (Goddard and Routley)" }
+sources:
+  - { ref: SZMMD, where: "sec. 3.2, pp. 17-18: Obs. 5; Thm. 10, p. 25" }
+language:
+  connectives: [neg, and, or]
+  constants: []
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: wke-s0
+  standard: { prem: { values: ["t"] }, conc: { values: ["t"] } }
+scope:
+  es: "Los átomos terminados en _d son las variables distinguidas (solo t y f); los demás toman f, n y t. SZMMD define la consecuencia de S0 solo entre fórmulas con variables distinguidas (Obs. 5) y no declara conjunto de designados: aquí se preserva t (lectura de Thm. 10). Sobre fórmulas con variables ordinarias el resultado no es de la fuente; S0 no es invariante por sustitución."
+  en: "The atoms ending in _d are the distinguished variables (only t and f); the others take f, n and t. SZMMD defines the consequence of S0 only between formulas with distinguished variables (Obs. 5) and declares no set of designated values: here t is preserved (the reading of Thm. 10). On formulas with ordinary variables the result is not the source's; S0 is not invariant under substitution."
+  fragment: true
+  omitted: ["consecuencia sobre fórmulas con variables ordinarias"]
+tags: [matrix, weak-kleene, meaning]

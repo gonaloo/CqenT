@@ -1,0 +1,178 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Rulesets of the display calculi of Wansing [Wan98] (P5.3b): DKt, DK and DCPL (Def. 3.10, p. 40).
+# Structures use the prefix star *X and the bullet •X. The display scheme is the scheme A of p. 29
+# (rules (1)-(3), plus (4) for the bullet), whose consequent needs no commutativity of ∘.
+# `wan98-base`: identity for atoms, cut and the rules of Table II (p. 38) for f, t, ¬, ∧, ∨, ⊃, ≡.
+# `wan98-future` and `wan98-past`: the rules of Table II for [F], ⟨F⟩ and for [P], ⟨P⟩ (written □, ◇ and ■, ◆).
+# Reductions of Table III (p. 39), in groups: units, structure laws, monotonicity rules for [F] (MN, with f)
+# and for [P] (MN, with p). Each ⊣⊢ pair is two rules. The cap. 11 variants of (MN) are not here
+# (docs/fichas/display.md, doubt 6). Reductions run with `search: false`.
+---
+cqent: 1
+kind: ruleset
+id: wan98-base
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: id, role: axiom, structural: { kind: identity }, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "P ⇒ P", when: ["atom(P)"], source: { ref: Wan98, where: "Def. 3.10, p. 40 (identity for atoms)" } }
+  - { id: cut, role: structural, structural: { kind: cut }, search: false, label: { unicode: "Cut", latex: "\\mathrm{Cut}" },
+      premises: ["X ⇒ A", "A ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Wan98, where: "Def. 3.10, p. 40" } }
+  - { id: dp1, label: { unicode: "dp₁", latex: "\\mathrm{dp}_1" }, equivalent: ["X ∘ Y ⇒ Z", "X ⇒ Z ∘ *Y", "Y ⇒ *X ∘ Z"], source: { ref: Wan98, where: "p. 29, rule (1)" } }
+  - { id: dp2, label: { unicode: "dp₂", latex: "\\mathrm{dp}_2" }, equivalent: ["X ⇒ Y ∘ Z", "X ∘ *Z ⇒ Y", "*Y ∘ X ⇒ Z"], source: { ref: Wan98, where: "p. 29, rule (2)" } }
+  - { id: dp3, label: { unicode: "dp₃", latex: "\\mathrm{dp}_3" }, equivalent: ["X ⇒ Y", "*Y ⇒ *X", "X ⇒ **Y"], source: { ref: Wan98, where: "p. 29, rule (3)" } }
+  - { id: bot_R, role: operational, connective: bot, label: { unicode: "⇒f", latex: "{\\Rightarrow}\\bot" },
+      premises: ["X ⇒ I"], conclusion: "X ⇒ ⊥", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "f⇒", latex: "\\bot{\\Rightarrow}" },
+      conclusion: "⊥ ⇒ I", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: top_R, role: axiom, connective: top, label: { unicode: "⇒t", latex: "{\\Rightarrow}\\top" },
+      conclusion: "I ⇒ ⊤", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: top_L, role: operational, connective: top, label: { unicode: "t⇒", latex: "\\top{\\Rightarrow}" },
+      premises: ["I ⇒ X"], conclusion: "⊤ ⇒ X", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: neg_R, role: operational, connective: neg, label: { unicode: "⇒¬", latex: "{\\Rightarrow}\\neg" },
+      premises: ["X ⇒ *A"], conclusion: "X ⇒ ¬A", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: neg_L, role: operational, connective: neg, label: { unicode: "¬⇒", latex: "\\neg{\\Rightarrow}" },
+      premises: ["*A ⇒ X"], conclusion: "¬A ⇒ X", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: and_R, role: operational, connective: and, label: { unicode: "⇒∧", latex: "{\\Rightarrow}\\wedge" },
+      premises: ["X ⇒ A", "Y ⇒ B"], conclusion: "X ∘ Y ⇒ A ∧ B", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: and_L, role: operational, connective: and, label: { unicode: "∧⇒", latex: "\\wedge{\\Rightarrow}" },
+      premises: ["A ∘ B ⇒ X"], conclusion: "A ∧ B ⇒ X", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: or_R, role: operational, connective: or, label: { unicode: "⇒∨", latex: "{\\Rightarrow}\\vee" },
+      premises: ["X ⇒ A ∘ B"], conclusion: "X ⇒ A ∨ B", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: or_L, role: operational, connective: or, label: { unicode: "∨⇒", latex: "\\vee{\\Rightarrow}" },
+      premises: ["A ⇒ X", "B ⇒ Y"], conclusion: "A ∨ B ⇒ X ∘ Y", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: imp_R, role: operational, connective: imp, label: { unicode: "⇒⊃", latex: "{\\Rightarrow}\\supset" },
+      premises: ["X ∘ A ⇒ B"], conclusion: "X ⇒ A ⊃ B", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: imp_L, role: operational, connective: imp, label: { unicode: "⊃⇒", latex: "\\supset{\\Rightarrow}" },
+      premises: ["X ⇒ A", "B ⇒ Y"], conclusion: "A ⊃ B ⇒ *X ∘ Y", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: equiv_R, role: operational, connective: dsp_equiv, label: { unicode: "⇒≡", latex: "{\\Rightarrow}\\equiv" },
+      premises: ["X ∘ A ⇒ B", "X ∘ B ⇒ A"], conclusion: "X ⇒ A ≡ B", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: equiv_L, role: operational, connective: dsp_equiv, label: { unicode: "≡⇒", latex: "\\equiv{\\Rightarrow}" },
+      premises: ["X ⇒ A", "B ⇒ Y", "X ⇒ B", "A ⇒ Y"], conclusion: "A ≡ B ⇒ *X ∘ Y", source: { ref: Wan98, where: "Table II, p. 38" } }
+---
+cqent: 1
+kind: ruleset
+id: wan98-bullet
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: dp4, label: { unicode: "dp₄", latex: "\\mathrm{dp}_4" }, equivalent: ["X ⇒ •Y", "•X ⇒ Y"], source: { ref: Wan98, where: "p. 29, rule (4)" } }
+---
+cqent: 1
+kind: ruleset
+id: wan98-future
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: box_R, role: operational, connective: box, label: { unicode: "⇒[F]", latex: "{\\Rightarrow}[F]" },
+      premises: ["•X ⇒ A"], conclusion: "X ⇒ □A", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: box_L, role: operational, connective: box, label: { unicode: "[F]⇒", latex: "[F]{\\Rightarrow}" },
+      premises: ["A ⇒ X"], conclusion: "□A ⇒ •X", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: dia_R, role: operational, connective: dia, label: { unicode: "⇒⟨F⟩", latex: "{\\Rightarrow}\\langle F\\rangle" },
+      premises: ["X ⇒ A"], conclusion: "*•*X ⇒ ◇A", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: dia_L, role: operational, connective: dia, label: { unicode: "⟨F⟩⇒", latex: "\\langle F\\rangle{\\Rightarrow}" },
+      premises: ["*•*A ⇒ Y"], conclusion: "◇A ⇒ Y", source: { ref: Wan98, where: "Table II, p. 38" } }
+---
+cqent: 1
+kind: ruleset
+id: wan98-past
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: pbox_R, role: operational, connective: dsp_pbox, label: { unicode: "⇒[P]", latex: "{\\Rightarrow}[P]" },
+      premises: ["X ⇒ *•*A"], conclusion: "X ⇒ ■A", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: pbox_L, role: operational, connective: dsp_pbox, label: { unicode: "[P]⇒", latex: "[P]{\\Rightarrow}" },
+      premises: ["A ⇒ X"], conclusion: "■A ⇒ *•*X", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: pdia_R, role: operational, connective: dsp_pdia, label: { unicode: "⇒⟨P⟩", latex: "{\\Rightarrow}\\langle P\\rangle" },
+      premises: ["X ⇒ A"], conclusion: "•X ⇒ ◆A", source: { ref: Wan98, where: "Table II, p. 38" } }
+  - { id: pdia_L, role: operational, connective: dsp_pdia, label: { unicode: "⟨P⟩⇒", latex: "\\langle P\\rangle{\\Rightarrow}" },
+      premises: ["A ⇒ •X"], conclusion: "◆A ⇒ X", source: { ref: Wan98, where: "Table II, p. 38" } }
+---
+cqent: 1
+kind: ruleset
+id: wan98-units
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: Ip_ll, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I+)ll", latex: "(\\mathrm{I}{+})_{ll}" },
+      premises: ["X ⇒ Z"], conclusion: "I ∘ X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: Ip_lr, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I+)lr", latex: "(\\mathrm{I}{+})_{lr}" },
+      premises: ["X ⇒ Z"], conclusion: "X ∘ I ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: Ip_rr, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I+)rr", latex: "(\\mathrm{I}{+})_{rr}" },
+      premises: ["X ⇒ Z"], conclusion: "X ⇒ Z ∘ I", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: Ip_rl, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I+)rl", latex: "(\\mathrm{I}{+})_{rl}" },
+      premises: ["X ⇒ Z"], conclusion: "X ⇒ I ∘ Z", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: Im_ll, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I−)ll", latex: "(\\mathrm{I}{-})_{ll}" },
+      premises: ["I ∘ X ⇒ Z"], conclusion: "X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: Im_lr, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I−)lr", latex: "(\\mathrm{I}{-})_{lr}" },
+      premises: ["X ∘ I ⇒ Z"], conclusion: "X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: Im_rr, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I−)rr", latex: "(\\mathrm{I}{-})_{rr}" },
+      premises: ["X ⇒ Z ∘ I"], conclusion: "X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: Im_rl, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I−)rl", latex: "(\\mathrm{I}{-})_{rl}" },
+      premises: ["X ⇒ I ∘ Z"], conclusion: "X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: Iex, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(I ex)", latex: "(\\mathrm{I}\\,\\mathrm{ex})" },
+      premises: ["I ⇒ X"], conclusion: "Z ⇒ X", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: exI, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(ex I)", latex: "(\\mathrm{ex}\\,\\mathrm{I})" },
+      premises: ["X ⇒ I"], conclusion: "X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: Istar_l_p, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I*)ₗ→", latex: "(\\mathrm{I}^{*})_{l}" },
+      premises: ["I ⇒ X"], conclusion: "*I ⇒ X", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: Istar_l_m, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I*)ₗ←", latex: "(\\mathrm{I}^{*})_{l}" },
+      premises: ["*I ⇒ X"], conclusion: "I ⇒ X", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: Istar_r_p, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I*)ᵣ→", latex: "(\\mathrm{I}^{*})_{r}" },
+      premises: ["X ⇒ I"], conclusion: "X ⇒ *I", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: Istar_r_m, role: structural, structural: { kind: other }, search: false, label: { unicode: "(I*)ᵣ←", latex: "(\\mathrm{I}^{*})_{r}" },
+      premises: ["X ⇒ *I"], conclusion: "X ⇒ I", source: { ref: Wan98, where: "Table III, p. 39" } }
+---
+cqent: 1
+kind: ruleset
+id: wan98-structure
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: P_l, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "(P)ₗ", latex: "(\\mathrm{P})_{l}" },
+      premises: ["X ∘ Y ⇒ Z"], conclusion: "Y ∘ X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: P_r, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "(P)ᵣ", latex: "(\\mathrm{P})_{r}" },
+      premises: ["Z ⇒ X ∘ Y"], conclusion: "Z ⇒ Y ∘ X", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: C_l, role: structural, structural: { kind: contraction }, search: false, label: { unicode: "(C)ₗ", latex: "(\\mathrm{C})_{l}" },
+      premises: ["X ∘ X ⇒ Z"], conclusion: "X ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: C_r, role: structural, structural: { kind: contraction }, search: false, label: { unicode: "(C)ᵣ", latex: "(\\mathrm{C})_{r}" },
+      premises: ["Z ⇒ X ∘ X"], conclusion: "Z ⇒ X", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: M_ll, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(M)ₗₗ", latex: "(\\mathrm{M})_{ll}" },
+      premises: ["Y ⇒ Z"], conclusion: "X ∘ Y ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: M_lr, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(M)ₗᵣ", latex: "(\\mathrm{M})_{lr}" },
+      premises: ["X ⇒ Z"], conclusion: "X ∘ Y ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: M_rl, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(M)ᵣₗ", latex: "(\\mathrm{M})_{rl}" },
+      premises: ["Z ⇒ Y"], conclusion: "Z ⇒ X ∘ Y", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: M_rr, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "(M)ᵣᵣ", latex: "(\\mathrm{M})_{rr}" },
+      premises: ["Z ⇒ X"], conclusion: "Z ⇒ X ∘ Y", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: A_l_p, role: structural, structural: { kind: other }, search: false, label: { unicode: "(A)ₗ→", latex: "(\\mathrm{A})_{l}" },
+      premises: ["X ∘ (Y ∘ W) ⇒ Z"], conclusion: "(X ∘ Y) ∘ W ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: A_l_m, role: structural, structural: { kind: other }, search: false, label: { unicode: "(A)ₗ←", latex: "(\\mathrm{A})_{l}" },
+      premises: ["(X ∘ Y) ∘ W ⇒ Z"], conclusion: "X ∘ (Y ∘ W) ⇒ Z", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: A_r_p, role: structural, structural: { kind: other }, search: false, label: { unicode: "(A)ᵣ→", latex: "(\\mathrm{A})_{r}" },
+      premises: ["Z ⇒ X ∘ (Y ∘ W)"], conclusion: "Z ⇒ (X ∘ Y) ∘ W", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: A_r_m, role: structural, structural: { kind: other }, search: false, label: { unicode: "(A)ᵣ←", latex: "(\\mathrm{A})_{r}" },
+      premises: ["Z ⇒ (X ∘ Y) ∘ W"], conclusion: "Z ⇒ X ∘ (Y ∘ W)", source: { ref: Wan98, where: "Table III, p. 39" } }
+---
+cqent: 1
+kind: ruleset
+id: wan98-mn-future
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: MN_rf, role: structural, structural: { kind: other }, search: false, label: { unicode: "(MN)ᵣf", latex: "(\\mathrm{MN})_{rf}" },
+      premises: ["I ⇒ X"], conclusion: "I ⇒ •X", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: MN_lf, role: structural, structural: { kind: other }, search: false, label: { unicode: "(MN)ₗf", latex: "(\\mathrm{MN})_{lf}" },
+      premises: ["X ⇒ I"], conclusion: "X ⇒ •I", source: { ref: Wan98, where: "Table III, p. 39" } }
+---
+cqent: 1
+kind: ruleset
+id: wan98-mn-past
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: MN_rp, role: structural, structural: { kind: other }, search: false, label: { unicode: "(MN)ᵣₚ", latex: "(\\mathrm{MN})_{rp}" },
+      premises: ["I ⇒ X"], conclusion: "I ⇒ *•*X", source: { ref: Wan98, where: "Table III, p. 39" } }
+  - { id: MN_lp, role: structural, structural: { kind: other }, search: false, label: { unicode: "(MN)ₗₚ", latex: "(\\mathrm{MN})_{lp}" },
+      premises: ["X ⇒ I"], conclusion: "X ⇒ *•*I", source: { ref: Wan98, where: "Table III, p. 39" } }

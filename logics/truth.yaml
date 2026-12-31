@@ -1,0 +1,275 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Calculi with the transparent truth predicate (P2.2). T is the predicate `tr` (V7); a sentence that
+# speaks about itself is a NAME of a table of names (logics/names/, V5): the query declares the table
+# (`calculusWithNames`, `signatureWithNames`). The rules of T are `truth-2s` and `truth-3s` (V8), whose
+# premise holds the denotation den(n). The identity is declared apart, for atoms and predications of T
+# (V9: `is(P, atom|pred)`). The fragment is propositional: no `=`, no quantifiers (V4).
+cqent: 1
+kind: logic
+id: st-t
+name: { es: "ST con T (dos lados, Ripley 2013)", en: "ST with T (two-sided, Ripley 2013)" }
+sources:
+  - { ref: Rip13, where: "§2.1, pp. 3-5 and §2.3, p. 7 (the rules of T); Facts 4-5, p. 12" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  predicates: [tr]
+sequent: { format: two-sided, context: set }
+include: [g3c-2s, truth-2s]
+# Identity with context for atoms and predications of T, which also absorbs the weakening [Rip13 p. 4, n. 7].
+# ∨R is printed as «Γ ⇒ A (or B), Δ»: two rules (D8). ∧ is definable in the source; here it has the rules of G3c.
+rules:
+  - { id: id, role: axiom, structural: { kind: identity }, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "P, Γ ⇒ Δ, P", when: ["is(P, atom|pred)"], source: { ref: Rip13, where: "§2.1, p. 4 and n. 7" } }
+  - { id: or_R1, connective: or, role: operational, label: { unicode: "R∨₁", latex: "R\\vee_1" },
+      premises: ["Γ ⇒ Δ, A"], conclusion: "Γ ⇒ Δ, A ∨ B", source: { ref: Rip13, where: "§2.1, p. 4 (∨R)" } }
+  - { id: or_R2, connective: or, role: operational, label: { unicode: "R∨₂", latex: "R\\vee_2" },
+      premises: ["Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ∨ B", source: { ref: Rip13, where: "§2.1, p. 4 (∨R)" } }
+semantics:
+  kind: standard
+  matrix: sk
+  standard: { prem: { values: ["1"] }, conc: { values: ["1", "½"] } }
+  valuations: { base: atoms, fixpoint: tr }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "Rip13 Facts 4 and 5, p. 12 (ST is sound and complete for the KK models); sets, no Cut, no contraction: the search terminates"
+  depth: 80
+scope:
+  es: "Fragmento proposicional: sin = ni cuantificadores. ∧ es primitivo con las reglas de G3c (en la fuente es definible)."
+  en: "Propositional fragment: no = and no quantifiers. ∧ is primitive with the rules of G3c (definable in the source)."
+  fragment: true
+  omitted: ["∀, ∃ and =", "∧ as a defined connective"]
+latex: { macros: { "\\STT": "\\mathsf{ST}^{+}" } }
+tags: [truth, metainferential, kleene, tanda2]
+---
+cqent: 1
+kind: logic
+id: st-3sk-t
+extends: 3sk
+name: { es: "ST con T en 3SK (R12, sistema disyuntivo)", en: "ST with T in 3SK (R12, disjunctive system)" }
+sources:
+  - { ref: R12, where: "§4.2, pp. 364-367 (the rules of T, Def. 4.1) and Fact 4.5, p. 370" }
+  - { ref: TB25, where: "Def. 4.5.4, pp. 141-142 (the operational rules and the weakenings; they are NOT R12: contexts are shared and ∨ has rules)" }
+language:
+  predicates: [tr]
+include: [3sk, truth-3s]
+# The identity of TB25 for atoms and predications of T; the operational part is 3SK (V15).
+rules:
+  - { id: id, role: axiom, structural: { kind: identity }, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "P | P | P", when: ["is(P, atom|pred)"], source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+semantics:
+  kind: three-sided
+  matrix: sk
+  slots: { zero: ["0"], half: ["½"], one: ["1"] }
+  valuations: { base: atoms, fixpoint: tr }
+# ST: the inference Γ ⇒ Δ is valid iff Γ | Γ, Δ | Δ is derivable [R12 Fact 4.5, p. 370; TB25 Def. 4.5.5]
+encode: { from: two-sided, to: three-sided, zero: [L], half: [L, R], one: [R] }
+search:
+  strategy: backward
+  complete: false
+  depth: 100
+  incomplete_source: >-
+    R12 Thm. 5.3 (completeness of the disjunctive system) uses Cut, and the operational rules here are
+    TB25's (shared contexts), not R12's: no source proves the cut-free system complete.
+scope:
+  es: "Fragmento proposicional. Las reglas de ∨ son de TB25, no de R12 (R12 las omite). Sin = ni cuantificadores."
+  en: "Propositional fragment. The ∨ rules are TB25's, not R12's (R12 omits them). No = and no quantifiers."
+  fragment: true
+  omitted: ["∀, ∃ and =", "the rules of ∨ in R12 (it omits them)"]
+tags: [truth, kleene, metainferential, tanda2, three-sided]
+---
+cqent: 1
+kind: logic
+id: k3t
+extends: st-3sk-t
+name: { es: "K3 con T en 3SK", en: "K3 with T in 3SK" }
+sources:
+  - { ref: R12, where: "Fact 4.5, p. 370 (Γ ⊨ss Δ iff Γ | Γ | Δ is valid) and Def. 2.3, p. 356" }
+  - { ref: Rip13, where: "Def. 3, p. 13 (K3T)" }
+encode: { from: two-sided, to: three-sided, zero: [L], half: [L], one: [R] }
+---
+cqent: 1
+kind: logic
+id: lpt
+extends: st-3sk-t
+name: { es: "LP con T en 3SK", en: "LP with T in 3SK" }
+sources:
+  - { ref: R12, where: "Fact 4.5, p. 370 (Γ ⊨tt Δ iff Γ | Δ | Δ is valid) and Def. 2.3, p. 356" }
+  - { ref: Rip13, where: "Def. 3, p. 13 (LPT)" }
+encode: { from: two-sided, to: three-sided, zero: [L], half: [R], one: [R] }
+---
+cqent: 1
+kind: logic
+id: r12-nc
+name: { es: "ST con T, sistema conjuntivo negado (R12 §4.3)", en: "ST with T, negated conjunctive system (R12 §4.3)" }
+sources:
+  - { ref: R12, where: "§4.3, pp. 368-370 (Def. 4.3, the rules and Fact 4.4)" }
+language:
+  connectives: [neg, and]
+  constants: []
+  predicates: [tr]
+sequent: { format: three-sided, context: set }
+include: [truth-3s]
+# The three axioms and the single Cut of three premises [R12 p. 369]; the operational rules unite the
+# contexts of their premises. R12 omits ∨ and ⊃ (they are obtained by duality) and so does this system.
+rules:
+  - { id: ax_0h, role: axiom, structural: { kind: identity }, label: { unicode: "Ax(0,½)", latex: "\\mathrm{Ax}(0,\\tfrac{1}{2})" },
+      conclusion: "Ξ, P | Θ, P | Σ", when: ["is(P, atom|pred)"], source: { ref: R12, where: "§4.3, p. 369" } }
+  - { id: ax_01, role: axiom, structural: { kind: identity }, label: { unicode: "Ax(0,1)", latex: "\\mathrm{Ax}(0,1)" },
+      conclusion: "Ξ, P | Θ | Σ, P", when: ["is(P, atom|pred)"], source: { ref: R12, where: "§4.3, p. 369" } }
+  - { id: ax_h1, role: axiom, structural: { kind: identity }, label: { unicode: "Ax(½,1)", latex: "\\mathrm{Ax}(\\tfrac{1}{2},1)" },
+      conclusion: "Ξ | Θ, P | Σ, P", when: ["is(P, atom|pred)"], source: { ref: R12, where: "§4.3, p. 369" } }
+  - { id: cut, role: structural, search: false, structural: { kind: cut }, label: { unicode: "Cut", latex: "\\mathrm{Cut}" },
+      premises: ["Ξ, A | Θ | Σ", "Ξ | Θ, A | Σ", "Ξ | Θ | Σ, A"], conclusion: "Ξ | Θ | Σ",
+      source: { ref: R12, where: "§4.3, p. 369" } }
+  - { id: neg_0, connective: neg, role: operational, invertible: true, label: { unicode: "0¬", latex: "0\\neg" },
+      premises: ["Ξ | Θ | Σ, A"], conclusion: "Ξ, ¬A | Θ | Σ", source: { ref: R12, where: "§4.3, p. 369" } }
+  - { id: neg_h, connective: neg, role: operational, invertible: true, label: { unicode: "½¬", latex: "\\tfrac{1}{2}\\neg" },
+      premises: ["Ξ | Θ, A | Σ"], conclusion: "Ξ | Θ, ¬A | Σ", source: { ref: R12, where: "§4.3, p. 369" } }
+  - { id: neg_1, connective: neg, role: operational, invertible: true, label: { unicode: "1¬", latex: "1\\neg" },
+      premises: ["Ξ, A | Θ | Σ"], conclusion: "Ξ | Θ | Σ, ¬A", source: { ref: R12, where: "§4.3, p. 369" } }
+  - { id: and_0, connective: and, role: operational, label: { unicode: "0∧", latex: "0\\wedge" },
+      premises: ["Ξ, A | Θ | Σ", "Ξ', B | Θ' | Σ'"], conclusion: "Ξ, Ξ', A ∧ B | Θ, Θ' | Σ, Σ'",
+      source: { ref: R12, where: "§4.3, p. 369" } }
+  - { id: and_h, connective: and, role: operational, label: { unicode: "½∧", latex: "\\tfrac{1}{2}\\wedge" },
+      premises: ["Ξ | Θ, A | Σ, B", "Ξ' | Θ', B | Σ', A", "Ξ'' | Θ'', A, B | Σ''"],
+      conclusion: "Ξ, Ξ', Ξ'' | Θ, Θ', Θ'', A ∧ B | Σ, Σ', Σ''", source: { ref: R12, where: "§4.3, p. 369" } }
+  - { id: and_1, connective: and, role: operational, invertible: true, label: { unicode: "1∧", latex: "1\\wedge" },
+      premises: ["Ξ | Θ | Σ, A, B"], conclusion: "Ξ | Θ | Σ, A ∧ B", source: { ref: R12, where: "§4.3, p. 369" } }
+admissible:
+  - { rule: cut, source: { ref: R12, where: "Fact 4.4, p. 370 (Thm. 5.5 and Cor. 5.6, p. 376)" } }
+semantics:
+  kind: three-sided
+  reading: negated-conjunctive
+  matrix: sk
+  slots: { zero: ["0"], half: ["½"], one: ["1"] }
+  valuations: { base: atoms, fixpoint: tr }
+# ST: Γ ⊨st Δ iff Δ | ∅ | Γ is valid [R12 Fact 4.6, pp. 370-371]; ss, tt and ts need several sequents
+encode: { from: two-sided, to: three-sided, zero: [R], half: [], one: [L] }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "R12 Thm. 5.5 and Cor. 5.6, p. 376 (completeness and admissibility of Cut): the cut-free search is exhaustive; sets and no contraction, so it terminates"
+  depth: 100
+scope:
+  es: "Fragmento proposicional con ¬ y ∧ solamente: R12 omite las reglas de ∨, ⊃ y ∃ (se obtienen por dualidad, p. 367). Sin = ni cuantificadores."
+  en: "Propositional fragment with ¬ and ∧ only: R12 omits the rules of ∨, ⊃ and ∃ (they are obtained by duality, p. 367). No = and no quantifiers."
+  fragment: true
+  omitted: ["the rules of ∨, ⊃ and ∃ (R12 omits them)", "∀ and ="]
+tags: [truth, kleene, metainferential, tanda2, three-sided]
+---
+cqent: 1
+kind: logic
+id: nc
+name: { es: "NC (Rosenblatt) con T", en: "NC (Rosenblatt) with T" }
+sources:
+  - { ref: Ros21, where: "Def. 1, p. 2709 (NC), pp. 2710-2711 (the rules of T) and Defs. 2-3, pp. 2709-2710 (the dual semantics)" }
+language:
+  connectives: [neg, and, or]
+  constants: []
+  predicates: [tr]
+sequent: { format: two-sided, context: multiset }
+include: [g3c-2s, g3c-or-2s, truth-2s]
+# G3c without structural rules: the identity for atoms and predications of T with context.
+rules:
+  - { id: id, role: axiom, structural: { kind: identity }, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "Γ, P ⇒ P, Δ", when: ["is(P, atom|pred)"], source: { ref: Ros21, where: "Def. 1, p. 2709" } }
+semantics:
+  kind: fold
+  matrix: nc-dual
+  exact: true
+  semantic_source: { ref: Ros21, where: "Defs. 2-3, pp. 2709-2710" }
+  fold: and
+  right_fold: or
+  left_fold: and
+  unit: true
+  # v-(⋀Γ) = 1 only if v+(⋁Δ) = 1, and v+(⋁Δ) = 0 only if v-(⋀Γ) = 0 (Def. 3); the values are the pairs (v-, v+)
+  conditions:
+    - { if: ["(1,0)", "(1,½)", "(1,1)"], then: ["(0,1)", "(½,1)", "(1,1)"] }
+    - { if: ["(½,0)", "(½,½)", "(½,1)", "(1,0)", "(1,½)", "(1,1)"], then: ["(0,½)", "(0,1)", "(½,½)", "(½,1)", "(1,½)", "(1,1)"] }
+  valuations: { base: atoms, fixpoint: tr }
+search:
+  strategy: backward
+  complete: false
+  depth: 60
+  incomplete_source: "Ros21 states soundness and completeness of NC without proof (it refers to Rosenblatt 2017, which is not in the folder): the semantics refutes, the search is not declared exhaustive"
+scope:
+  es: "Fragmento proposicional. Sin la prueba de corrección y completitud de NC (Rosenblatt 2017, no consultado). La condición de átomos de Ros21 Def. 2 se aplica también a los átomos T n (lectura del proyecto). ⋀∅ y ⋁∅ valen la unidad del pliegue (convención del proyecto: las fuentes no la fijan)."
+  en: "Propositional fragment. The proof of soundness and completeness of NC (Rosenblatt 2017, not consulted) is missing. The atom condition of Ros21 Def. 2 also applies to the atoms T n (the project's reading). ⋀∅ and ⋁∅ take the unit of the fold (the project's convention: the sources do not fix them)."
+  fragment: true
+  omitted: ["quantifiers", "the proof of soundness and completeness of NC"]
+  missing_sources: [Rosenblatt2017]
+latex: { macros: { "\\NC": "\\mathsf{NC}" } }
+tags: [truth, substructural, dual, tanda2]
+---
+cqent: 1
+kind: logic
+id: g3c-vncp
+name: { es: "G3c con modelos VNC^p (TB25)", en: "G3c with VNC^p models (TB25)" }
+sources:
+  - { ref: TB25, where: "Defs. 5.3.2-5.3.3, pp. 186-187 (the dual models with atoms on the diagonal)" }
+  - { ref: NvP01, where: "ch. 3, p. 49 (G3c)" }
+language:
+  connectives: [neg, and, or]
+  constants: []
+sequent: { format: two-sided, context: multiset }
+include: [g3c-2s, g3c-or-2s]
+rules:
+  - { id: id, role: axiom, structural: { kind: identity }, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "Γ, P ⇒ P, Δ", when: ["atom(P)"], source: { ref: NvP01, where: "p. 49" } }
+admissible:
+  - { rule: cut_shared, source: { ref: NvP01, where: "Thm. 3.2.3" } }
+semantics:
+  kind: fold
+  matrix: vnc-p
+  exact: true
+  semantic_source: { ref: TB25, where: "Def. 5.3.3, p. 187" }
+  left_fold: and
+  right_fold: or
+  unit: true
+  conditions:
+    - { if: ["(1,0)", "(1,½)", "(1,1)"], then: ["(0,1)", "(½,1)", "(1,1)"] }
+    - { if: ["(½,0)", "(½,½)", "(½,1)", "(1,0)", "(1,½)", "(1,1)"], then: ["(0,½)", "(0,1)", "(½,½)", "(½,1)", "(1,½)", "(1,1)"] }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "NvP01 p. 60 (root-first search of G3c terminates)"
+  depth: 200
+  loop_modulo_contraction: true
+scope:
+  es: "Sin T: TB25 no define el predicado de verdad en estos modelos (la atribución a Rosenblatt es de §6.2.3.3, p. 210). Con T solo como prueba derivada de VER-DUAL-03. ⋀∅ y ⋁∅ valen la unidad del pliegue (convención del proyecto)."
+  en: "Without T: TB25 does not define the truth predicate in these models (the attribution to Rosenblatt is in §6.2.3.3, p. 210). With T only as the derived test of VER-DUAL-03. ⋀∅ and ⋁∅ take the unit of the fold (the project's convention)."
+  fragment: true
+  omitted: ["the truth predicate", "quantifiers"]
+latex: { macros: { "\\VNCp": "\\mathsf{VNC}^{p}" } }
+tags: [dual, classical, tanda2]
+---
+cqent: 1
+kind: logic
+id: clnwtt
+extends: clnw
+name: { es: "CLNWTT (Da Ré)", en: "CLNWTT (Da Ré)" }
+sources:
+  - { ref: DaRe21, where: "Def. 2.2, p. 372 (LTr and RTr, double line) and Def. 4.1, p. 383 (CLNWTT = CLNW + LTr + RTr)" }
+language:
+  predicates: [tr]
+include: [structural-2s, clnw, truth-2s]
+# DaRe21 Def. 2.2 prints LTr and RTr with a double line [D10]: `derive.inverses` generates the inverses (rules
+# T_L_up and T_R_up); the search never uses them. Tr⌜φ⌝ is an atom for Id.
+rules:
+  - { id: id, role: axiom, switch: identity, structural: { kind: identity }, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "P ⇒ P", when: ["is(P, atom|pred)"], source: { ref: DaRe21, where: "Def. 4.1, p. 383" } }
+# Cut^A is NOT admissible with T: the empty sequent is derived with it [DaRe21 Rem. 4.2, p. 383]
+admissible: []
+scope:
+  es: "Fragmento proposicional, sin semántica completa (DaRe21 Rem. 3.11; Prop. 4.5 solo caracteriza la forma de los secuentes sin Cut^A). Las inversas de LTr y RTr (doble raya) se generan con `derive.inverses`."
+  en: "Propositional fragment, no complete semantics (DaRe21 Rem. 3.11; Prop. 4.5 only characterizes the form of the cut-free sequents). The inverses of LTr and RTr (double line) are generated with `derive.inverses`."
+  fragment: true
+  omitted: ["quantifiers", "a complete semantics"]
+latex: { macros: { "\\CLNWTT": "\\mathsf{CLNWTT}" } }
+derive:
+  inverses: [T_L, T_R]
+  source: { ref: DaRe21, where: "Def. 2.2, p. 372 (double line)" }
+tags: [classical, non-weakening, truth, tanda2]

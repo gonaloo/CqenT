@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G3SK: labelled sequent calculus for strong Kleene [CTL22 Table 1, §3; PD23 Def. 8.1.1]. Every
+# formula carries a label x in {s, t} (strict, tolerant); the bar swaps them. A sequent
+# `s:Γ₁, t:Γ₂ ⇒ s:Δ₁, t:Δ₂` is satisfied by v when, if v makes every Γ₁ strictly and every Γ₂
+# tolerantly true, it makes some Δ₁ strictly or some Δ₂ tolerantly true. Contexts are multisets
+# (decision D15). The quasi-initial sequent `t:P ⇒ s:P` is NOT a rule: it is not valid, and
+# core/search/tactics/g3sk.ts uses it only to read a countermodel off a failed branch.
+# Weakening, contraction and Cut (same label) are admissible; Cut_st is admissible without a
+# constant for ½ [CTL22 §3.3, note 13].
+# The presentations st-g3sk, ts-g3sk, lp-g3sk and k3-g3sk fix the labels of an inference
+# (ST: `s:Γ ⇒ t:Δ`, TS: `t:Γ ⇒ s:Δ`, LP: `t:Γ ⇒ t:Δ`, K3: `s:Γ ⇒ s:Δ`) [CTL22 Obs. 6].
+cqent: 1
+kind: logic
+id: g3sk
+name: { es: "G3SK (etiquetado, Kleene fuerte)", en: "G3SK (labelled, strong Kleene)" }
+sources:
+  - { ref: CTL22, where: "Table 1, §3.1" }
+  - { ref: PD23, where: "Def. 8.1.1" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot]
+  display: { imp: "⊃" }
+sequent: { format: labelled, context: multiset }
+include: [g3sk-rules]
+semantics:
+  kind: labelled
+  matrix: sk
+  labels: { s: ["1"], t: ["1", "½"] }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "CTL22 §3.3 (all the rules are invertible; root-first search terminates) and Thm. 1"
+  depth: 200
+tags: [kleene, calculus, metainferential, labelled]

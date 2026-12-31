@@ -1,0 +1,113 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Hypersequent calculi of [Pao02 sec. 4.1.2, pp. 121-126]. Three logics over the language of Pao02
+# (neg, imp, tensor, par, and, or, the units one and bot; Paoli's ⊕ is the project's par).
+# LLuk3' (Def. 4.5): Lukasiewicz three-valued; LRMI (Def. 4.7) and LRM (Def. 4.8): cut-free
+# calculi of Avron for RMI and RM, quoted by the source without proof.
+cqent: 1
+kind: logic
+id: hyper-lluk3
+name: { es: "LŁuk3′ (hipersecuentes para Ł₃)", en: "LŁuk3′ (hypersequents for Ł₃)" }
+sources:
+  - { ref: Pao02, where: "Def. 4.4, p. 121; Def. 4.5, pp. 122-123; Props. 4.3-4.5, pp. 124-125 (Avron 1991a)" }
+language:
+  connectives: [neg, imp, tensor, par, and, or, one, bot]
+  constants: []
+  display: { imp: "→" }
+sequent: { format: hyper, context: multiset, component: { context: multiset } }
+include: [hyper-pao02-gentzen, hyper-pao02-linear, hyper-pao02-structural, hyper-pao02-external, hyper-pao02-mix]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "on"
+  weakening_right: "on"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+semantics:
+  kind: hyper
+  component:
+    kind: fold
+    matrix: l3
+    left_fold: tensor
+    right_fold: par
+    imp: imp
+    empty_left: one
+    empty_right: bot
+    designated: ["1"]
+    exact: true
+    semantic_source: { ref: Pao02, where: "Def. 4.6, p. 124 and Prop. 4.4, pp. 124-125" }
+search: { strategy: backward, complete: false, depth: 14,
+  incomplete_source: "Pao02 Prop. 4.5 gives cut elimination, not a decision procedure; the search is bounded" }
+scope:
+  es: "Lenguaje de Pao02 (¬, →, ⊗, ⊕ = ⅋ del proyecto, ∧, ∨, 1, 0 = ⊥ del proyecto). Contexto lateral multiplicativo; Id, 1R y 0L sin contexto lateral, como los imprime la fuente. Sin contracción interna. Semántica exacta: un hipersecuente vale si, en toda valuación de Ł₃, algún componente tiene traducción ⊗Γ → ⊕Δ de valor 1 (Def. 4.6, Prop. 4.4: la ⇒ de la Prop. 4.4 no se prueba en la fuente). GL3 de Wansing (lenguaje ⊃, ¬, ∧, ∨) queda fuera de v1.1. Mx (Mix) y las demás reglas externas se prueban con el kernel, pero la búsqueda hacia atrás de Mx es costosa y no completa."
+  en: "Language of Pao02 (¬, →, ⊗, ⊕ = the project's ⅋, ∧, ∨, 1, 0 = the project's ⊥). Multiplicative side context; Id, 1R and 0L have none, as printed in the source. No internal contraction. Exact semantics: a hypersequent holds when, under every Ł₃ valuation, some component has its translation ⊗Γ → ⊕Δ at value 1 (Def. 4.6, Prop. 4.4: the source does not prove the ⇒ direction of Prop. 4.4). Wansing's GL3 (language ⊃, ¬, ∧, ∨) is out of v1.1. Mx and the other external rules are checked by the kernel, but backward search over Mx is costly and incomplete."
+  fragment: false
+  omitted: ["GL3 (Wan98 p. 173)", "completeness proof (Pao02 Prop. 4.4, only cited)"]
+latex: { macros: { "\\LLuk": "\\mathsf{L\\L uk3}'" } }
+tags: [hypersequent, luk, substructural]
+---
+cqent: 1
+kind: logic
+id: hyper-lrmi
+name: { es: "LRMI (hipersecuentes para RMI)", en: "LRMI (hypersequents for RMI)" }
+sources:
+  - { ref: Pao02, where: "Def. 4.7, pp. 125-126 (Avron 1991b)" }
+language:
+  connectives: [neg, imp, tensor, par, and, or, one, bot]
+  constants: []
+  display: { imp: "→" }
+sequent: { format: hyper, context: multiset, component: { context: multiset } }
+include: [hyper-pao02-gentzen-rmi, hyper-pao02-linear, hyper-pao02-structural, hyper-pao02-external, hyper-pao02-mingle, hyper-pao02-split]
+switches:
+  identity: "on"
+  cut: "off"
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "on"
+  contraction_right: "on"
+  exchange_left: implicit
+  exchange_right: implicit
+search: { strategy: backward, complete: false, depth: 10,
+  incomplete_source: "Pao02 quotes the calculus (Avron 1991b) without a completeness theorem in the library" }
+scope:
+  es: "Como LLuk3′ salvo: contracción interna CL, CR en lugar de debilitamientos; ∨L y ∧R exigen Γ ∪ Δ ≠ ∅; Mx se reemplaza por RM1, RM2 y Split (Def. 4.7, p. 126). Sin corte (cálculo sin corte de Avron, citado sin prueba). Sin semántica: la fuente no enuncia completitud ni traducción para RMI en esa sección."
+  en: "As LLuk3′ except: internal contraction CL, CR instead of weakenings; ∨L and ∧R need Γ ∪ Δ ≠ ∅; Mx is replaced by RM1, RM2 and Split (Def. 4.7, p. 126). Cut-free (Avron's cut-free calculus, quoted without proof). No semantics: the source states no completeness or translation for RMI in that section."
+  fragment: false
+  omitted: ["completitud respecto de RMI (Avron 1991b, no está en la biblioteca)"]
+  missing_sources: ["Avron 1991b"]
+latex: { macros: { "\\LRMI": "\\mathsf{LRMI}" } }
+tags: [hypersequent, relevant]
+---
+cqent: 1
+kind: logic
+id: hyper-lrm
+name: { es: "LRM (hipersecuentes para RM)", en: "LRM (hypersequents for RM)" }
+sources:
+  - { ref: Pao02, where: "Def. 4.8, p. 126 (Avron 1987)" }
+language:
+  connectives: [neg, imp, tensor, par, and, or, one, bot]
+  constants: []
+  display: { imp: "→" }
+sequent: { format: hyper, context: multiset, component: { context: multiset } }
+include: [hyper-pao02-gentzen, hyper-pao02-linear, hyper-pao02-structural, hyper-pao02-external, hyper-pao02-com, hyper-pao02-split]
+switches:
+  identity: "on"
+  cut: "off"
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "on"
+  contraction_right: "on"
+  exchange_left: implicit
+  exchange_right: implicit
+search: { strategy: backward, complete: false, depth: 10,
+  incomplete_source: "Pao02 quotes the calculus (Avron 1987) without a completeness theorem in the library" }
+scope:
+  es: "LRMI con RM1 y RM2 cambiadas por Com y sin la restricción Γ ∪ Δ ≠ ∅ en ∨L y ∧R (Def. 4.8, p. 126). Conserva Split: es la lectura literal de la Def. 4.8, que no lo menciona (relectura L5.2a: certeza media; la derivación de MR de la p. 126 no lo usa). Fácil de revertir quitando hyper-pao02-split. Sin corte; sin semántica."
+  en: "LRMI with RM1 and RM2 replaced by Com and without the restriction Γ ∪ Δ ≠ ∅ on ∨L and ∧R (Def. 4.8, p. 126). It keeps Split: this is the literal reading of Def. 4.8, which does not mention it (re-reading L5.2a: medium certainty; the derivation of MR on p. 126 does not use it). Easy to revert by dropping hyper-pao02-split. Cut-free; no semantics."
+  fragment: false
+  omitted: ["completitud respecto de RM (Avron 1987, no está en la biblioteca)"]
+  missing_sources: ["Avron 1987"]
+latex: { macros: { "\\LRM": "\\mathsf{LRM}" } }
+tags: [hypersequent, relevant]

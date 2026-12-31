@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+#
+# LR+ (DR02 sec. 4.9, pp. 98-101): the Gentzen calculus of positive R. Antecedents are bunches of
+# alternating intensional `;` and extensional `,` sequences; contraction of both, permutation of both
+# (implicit: `ac: multiset`) and thinning only with `,`. Ids `lr-plus`. The backward search is bounded
+# and incomplete (`complete: false`): contraction is primitive and Cut is not in the search calculus.
+cqent: 1
+kind: vocabulary
+connectives: []
+structural_operators:
+  - { id: lrp_semi, arity: 2, unicode: ";", latex: ";", fixity: infixl, prec: 1, ac: multiset }
+  - { id: lrp_comma, arity: 2, unicode: ",", latex: ",", fixity: infixl, prec: 2, ac: multiset }
+---
+cqent: 1
+kind: logic
+id: lr-plus
+name: { es: "LR⁺ (Gentzen de R⁺, Dunn-Restall)", en: "LR+ (Gentzen calculus of R+, Dunn-Restall)" }
+sources:
+  - { ref: DR02, where: "sec. 4.9, pp. 98-101" }
+  - { ref: AB92, where: "sec. 61, pp. 279-283 (t ⇒ A in place of ⇒ A)" }
+language:
+  connectives: [imp, bn_fuse, and, or]
+  constants: [bn_t]
+  struct_ops: [lrp_semi, lrp_comma]
+  display: { imp: "→" }
+sequent: { format: struct, holes: true, right_formula: true }
+include: [lr-plus-ops]
+switches: { identity: "on", cut: "off" }
+search: { strategy: backward, complete: false, contraction_budget: 0, depth: 24,
+  incomplete_source: "contraction is primitive and unbounded backwards; the search cuts its depth and has no Cut (DR02 sec. 4.9 gives no decision procedure: R+ is undecidable, DR02 sec. 4.12)" }
+scope:
+  es: "Gentzen de LR⁺ (DR02 §4.9) con permutación implícita (`ac: multiset`), contracción de `;` y de `,` y adelgazamiento solo con `,`. Diferencias con la fuente: (1) el antecedente nunca es vacío: `t ⇒ A` hace de `⇒ A` (AB92 §61; el formato no tiene un vacío sin reglas de unidad) y el axioma `⇒ t` es la identidad `t ⇒ t`; (2) el Cut de DR02, que sustituye varias ocurrencias y usa `t` si el antecedente es vacío, no se declara (la búsqueda es sin corte). [D]: la regla `dist_comma` es derivada, no está en la fuente. BUN-LR-04 a 07 solo en documentación."
+  en: "Gentzen calculus LR+ (DR02 sec. 4.9) with implicit permutation (`ac: multiset`), contraction of `;` and `,` and thinning only with `,`. Differences with the source: (1) the antecedent is never empty: `t ⇒ A` stands for `⇒ A` (AB92 sec. 61; the format has no empty bunch without unit rules) and the axiom `⇒ t` is the identity `t ⇒ t`; (2) the Cut of DR02, which replaces several occurrences and uses `t` for an empty antecedent, is not declared (the search is cut-free). [D]: the rule `dist_comma` is derived, it is not in the source. BUN-LR-04 to 07 are documentation only."
+  fragment: true
+  omitted: ["Cut de DR02 (varias ocurrencias; con t si el antecedente es vacío)", "antecedente vacío (se usa t ⇒ A)", "negación de R"]
+tags: [relevant, bunch, tanda5]

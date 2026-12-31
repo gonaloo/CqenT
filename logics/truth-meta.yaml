@@ -1,0 +1,117 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Calculi with T and Val whose interest is the derivability from hypotheses and the validity predicate (P2.3):
+# LKR and LKR+ [Fre16], LKR with the rules VL and VR of Fre16, and STTV [TB25 §6.2]. A sentence that speaks
+# about itself is a NAME of a table (logics/names/); the query declares it (`calculusWithNames`).
+cqent: 1
+kind: logic
+id: lkr
+name: { es: "LKR (French)", en: "LKR (French)" }
+sources:
+  - { ref: Fre16, where: "pp. 115-118 (the calculus and the rules of T) and §4, p. 120 (metasequents)" }
+  - { ref: TS00, where: "p. 52 (G1c); not consulted: the operational rules are those of the project's LK" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [bot]
+  predicates: [tr]
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s, gentzen-2s, truth-2s]
+# No Id (reflexivity is what Fre16 removes), no axioms at all: the calculus derives nothing by itself and
+# a metasequent S ⇒ s is the derivability of s from the sequents of S (core/search/hyp.ts). WL and WR of Fre16
+# are the CONTRACTION (CL and CR here); the project's LK also has weakening, which Fre16 does not list (V14).
+switches:
+  identity: "off"
+  cut: split
+  weakening_left: "on"
+  weakening_right: "on"
+  contraction_left: "on"
+  contraction_right: "on"
+  exchange_left: implicit
+  exchange_right: implicit
+search: { strategy: backward, complete: false, depth: 30 }
+scope:
+  es: "Reconstrucción: Fre16 remite las reglas de ∧ y ∨ a G1c (TS00, no consultado), así que se usan las de LK del proyecto sin identidad; además de la contracción (WL y WR de Fre16) hay debilitamiento explícito, que Fre16 no lista. Sin semántica (conjetura abierta, Fre16 p. 121). Sin Bew (metasecuentes anidados, §7)."
+  en: "Reconstruction: Fre16 refers the rules of ∧ and ∨ to G1c (TS00, not consulted), so those of the project's LK without identity are used; besides contraction (Fre16's WL and WR) there is explicit weakening, which Fre16 does not list. No semantics (open conjecture, Fre16 p. 121). No Bew (nested metasequents, §7)."
+  fragment: true
+  omitted: ["Bew (nested metasequents)", "a semantics", "quantifiers"]
+  missing_sources: [TS00]
+latex: { macros: { "\\LKR": "\\mathsf{LKR}" } }
+tags: [truth, substructural, french, tanda2]
+---
+cqent: 1
+kind: logic
+id: lkr-plus
+extends: lkr
+name: { es: "LKR+ (French)", en: "LKR+ (French)" }
+sources:
+  - { ref: Fre16, where: "§4, p. 121 (LKR+: the inverses of the operational rules)" }
+  - { ref: TS00, where: "p. 52 (G1c); not consulted" }
+# The inverses of every rule that has a sound one: ¬L, ¬R, ∧R, ∨L, ⊃R and the two rules of T. The project's
+# LK has ∧L₁, ∧L₂, ∨R₁, ∨R₂ and ⊃L with split contexts, whose inverses are unsound (they forget a subformula or
+# lose a context): Fre16 prints G1c, where those rules are the invertible ones.
+derive:
+  inverses: all
+  source: { ref: Fre16, where: "§4, p. 121 (LKR+)" }
+scope:
+  es: "Como lkr, con las inversas de las reglas de ¬, ∧R, ∨L, ⊃R y de T. Faltan las inversas de ∧L, ∨R y ⊃L de G1c de Fre16: las reglas de LK del proyecto para esos conectivos no son invertibles (D21). Sin semántica (conjetura de Fre16 p. 121)."
+  en: "As lkr, with the inverses of the rules of ¬, ∧R, ∨L, ⊃R and T. The inverses of ∧L, ∨R and ⊃L of Fre16's G1c are missing: the project's LK rules for those connectives are not invertible (D21). No semantics (Fre16's conjecture, p. 121)."
+  fragment: true
+  omitted: ["the inverses of ∧L, ∨R and ⊃L of G1c", "Bew (nested metasequents)", "a semantics", "quantifiers"]
+  missing_sources: [TS00]
+tags: [truth, substructural, french, tanda2]
+---
+cqent: 1
+kind: logic
+id: lkr-val
+extends: lkr
+name: { es: "LKR con Val (French)", en: "LKR with Val (French)" }
+sources:
+  - { ref: Fre16, where: "p. 116 (VL and VR, from Zardini, a secondary source) and the v-Curry derivation" }
+language:
+  predicates: [tr, val]
+include: [structural-2s, gentzen-2s, truth-2s, val-rules-fre16]
+scope:
+  es: "Como lkr, con las reglas VL y VR de Fre16 p. 116, que el autor toma de Zardini (fuente secundaria: Zardini 2013/2014 no está en la carpeta). Sin Bew."
+  en: "As lkr, with the rules VL and VR of Fre16 p. 116, which the author takes from Zardini (a secondary source: Zardini 2013/2014 is not in the folder). No Bew."
+  fragment: true
+  omitted: ["Bew (nested metasequents)", "a semantics", "quantifiers"]
+  missing_sources: [TS00, Zar14]
+tags: [truth, validity, substructural, french, tanda2]
+---
+cqent: 1
+kind: logic
+id: sttv
+name: { es: "STTV (Bezerra y Erenfryd)", en: "STTV (Bezerra and Erenfryd)" }
+sources:
+  - { ref: TB25, where: "§6.2, p. 205 (STTV = LK without Cut + LTr, RTr, VP, VD + the self-reference of p. 198)" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot]
+  predicates: [tr, val]
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s, gentzen-2s, truth-2s, val-rules]
+# LK^{-c}: the project's LK without Cut. VD and not VD' (TB25 p. 205): VD' presupposes Cut.
+switches:
+  identity: "on"
+  cut: "off"
+  weakening_left: "on"
+  weakening_right: "on"
+  contraction_left: "on"
+  contraction_right: "on"
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "⊥L", latex: "\\bot L" },
+      conclusion: "⊥, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 29" } }
+  - { id: top_R, role: axiom, connective: top, label: { unicode: "⊤R", latex: "\\top R" },
+      conclusion: "Γ ⇒ Δ, ⊤", source: { ref: NvP01, where: "p. 29" } }
+# The Var* atoms of TB25 (p. 198) are modelled as names (logics/names/tb25-var-star.yaml).
+search: { strategy: backward, complete: false, depth: 40 }
+scope:
+  es: "Sin semántica (ninguna fuente de la carpeta la da). La autorreferencia de TB25 (átomos Var* intersustituibles) se modela con nombres. Sin Zardini 2014 (donde están LVal y RVal de IKT+Val)."
+  en: "No semantics (no source in the folder gives one). The self-reference of TB25 (interchangeable Var* atoms) is modelled with names. Zardini 2014 (where LVal and RVal of IKT+Val are) is missing."
+  fragment: true
+  omitted: ["a semantics", "IKT+Val", "VP+ (TB25 p. 218)", "quantifiers"]
+  missing_sources: [Zar14]
+latex: { macros: { "\\STTV": "\\mathsf{STTV}" } }
+tags: [truth, validity, metainferential, tanda2]

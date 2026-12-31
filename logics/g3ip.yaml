@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G3ip: intuitionistic propositional logic, single succedent formula, contexts shared,
+# L-implication repeats its principal formula [NvP01 p. 28]. With negation primitive the
+# rules for it are those of A > bot: R-negation puts bot in the succedent and L-negation
+# repeats the principal formula. Search terminates thanks to the loop check [NvP01 Thm. 2.5.7].
+cqent: 1
+kind: logic
+id: g3ip
+name: { es: "G3ip (Negri y von Plato)", en: "G3ip (Negri and von Plato)" }
+sources:
+  - { ref: NvP01, where: "ch. 2, pp. 28-29; p. 52 (negation). Here top is primitive (NvP01 defines it as bot > bot) and neg is read as A > bot" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot]
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: multiset, max_right: 1 }
+rules:
+  - { id: ax, role: axiom, label: { unicode: "Ax", latex: "\\mathrm{Ax}" },
+      conclusion: "P, Γ ⇒ P", when: ["atom(P)"], source: { ref: NvP01, where: "p. 28" } }
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "⊥L", latex: "\\bot L" },
+      conclusion: "⊥, Γ ⇒ C" }
+  - { id: top_R, role: axiom, connective: top, label: { unicode: "⊤R", latex: "\\top R" },
+      conclusion: "Γ ⇒ ⊤" }
+  - { id: neg_L, connective: neg, role: operational, label: { unicode: "¬L", latex: "\\neg L" },
+      premises: ["¬A, Γ ⇒ A"], conclusion: "¬A, Γ ⇒ C" }
+  - { id: neg_R, connective: neg, role: operational, invertible: true, label: { unicode: "¬R", latex: "\\neg R" },
+      premises: ["A, Γ ⇒ ⊥"], conclusion: "Γ ⇒ ¬A" }
+  - { id: and_L, connective: and, role: operational, invertible: true, label: { unicode: "∧L", latex: "\\wedge L" },
+      premises: ["A, B, Γ ⇒ C"], conclusion: "A ∧ B, Γ ⇒ C" }
+  - { id: and_R, connective: and, role: operational, invertible: true, label: { unicode: "∧R", latex: "\\wedge R" },
+      premises: ["Γ ⇒ A", "Γ ⇒ B"], conclusion: "Γ ⇒ A ∧ B" }
+  - { id: or_L, connective: or, role: operational, invertible: true, label: { unicode: "∨L", latex: "\\vee L" },
+      premises: ["A, Γ ⇒ C", "B, Γ ⇒ C"], conclusion: "A ∨ B, Γ ⇒ C" }
+  - { id: or_R1, connective: or, role: operational, label: { unicode: "∨R₁", latex: "\\vee R_1" },
+      premises: ["Γ ⇒ A"], conclusion: "Γ ⇒ A ∨ B" }
+  - { id: or_R2, connective: or, role: operational, label: { unicode: "∨R₂", latex: "\\vee R_2" },
+      premises: ["Γ ⇒ B"], conclusion: "Γ ⇒ A ∨ B" }
+  - { id: imp_L, connective: imp, role: operational, label: { unicode: "⊃L", latex: "\\supset L" },
+      premises: ["A ⊃ B, Γ ⇒ A", "B, Γ ⇒ C"], conclusion: "A ⊃ B, Γ ⇒ C" }
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "⊃R", latex: "\\supset R" },
+      premises: ["A, Γ ⇒ B"], conclusion: "Γ ⇒ A ⊃ B" }
+admissible:
+  - { rule: cut_shared, source: { ref: NvP01, where: "Thm. 2.4.3" } }
+search: { strategy: backward, complete: true, complete_source: "NvP01 Thm. 2.5.7 (with loop check)", depth: 200, loop_modulo_contraction: true }
+latex: { macros: { "\\Gip": "\\mathsf{G3ip}" } }
+tags: [intuitionistic, stage1]

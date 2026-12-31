@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The three-valued matrix of da Costa with which he refutes fifteen schemas in C1 [dC74 Thm. 2, p. 499].
+# The designated values are 1 and 2 (the value 3 is the false one; 2 is the "paradoxical" value,
+# whose negation is 1). It is a refuter only: no finite matrix characterises C1 [dC74 Thm. 10].
+cqent: 1
+kind: matrix
+id: dc74
+name: "da Costa three-valued refutation matrix"
+domain: ["1", "2", "3"]
+ops:
+  neg: [2, 0, 0]
+  and: [[0, 0, 2], [0, 0, 2], [2, 2, 2]]
+  or: [[0, 0, 0], [0, 0, 0], [0, 0, 2]]
+  imp: [[0, 0, 2], [0, 0, 2], [0, 0, 0]]
+source: { ref: dC74, where: "Thm. 2, p. 499" }

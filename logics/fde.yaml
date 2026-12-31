@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# FDE, the logic of first-degree entailment, as the matrix of the four values of Belnap with the
+# designated values {T, B} (decision V18). Bel77 defines the entailment by the order of the lattice L4
+# [Bel77 p. 15], not by designated values: the equivalence of the two readings is the project's
+# (checked on a pool in tests/derived/matrices.derived.test.ts). The negation is the corrected one:
+# the table of Bel77 p. 13 is an erratum [DR02 sec. 3.3; AB92 sec. 34.1].
+cqent: 1
+kind: logic
+id: fde
+name: { es: "FDE (implicación de primer grado)", en: "FDE (first-degree entailment)" }
+sources:
+  - { ref: Bel77, where: "Part I, pp. 13-16" }
+  - { ref: DR02, where: "sec. 3.3, pp. 53-57 (corrected negation)" }
+  - { ref: AB92, where: "sec. 34.1, p. 34; sec. 81.2.2, p. 513" }
+language:
+  connectives: [neg, and, or]
+  constants: []
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: fde
+  standard: { prem: { values: ["T", "B"] }, conc: { values: ["T", "B"] } }
+scope:
+  es: "Designados {T, B} por decisión del proyecto (V18); Bel77 define la consecuencia por el orden del retículo. Sin cálculo de secuentes: ninguna fuente de la carpeta lo da."
+  en: "Designated values {T, B} by a project decision (V18); Bel77 defines the entailment by the order of the lattice. No sequent calculus: no source in the library gives one."
+  fragment: true
+  omitted: ["cálculo de secuentes"]
+tags: [matrix, paraconsistent, relevant]

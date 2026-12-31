@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Operational rules of first-order G0c: independent contexts, no quantifier rule repeats its principal formula,
+# and R-forall and L-exists need a variable not free in the conclusion [NvP01 §5.1, pp. 95-96]. The structural
+# rules (identity on any formula, weakening, contraction) come from 'structural-2s'.
+cqent: 1
+kind: ruleset
+id: fo-g0c-rules
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: bot_L, connective: bot, role: axiom, label: { unicode: "L⊥", latex: "L\\bot" },
+      conclusion: "⊥ ⇒ C", source: { ref: NvP01, where: "§5.1, pp. 95-96" } }
+  - { id: and_L, connective: and, role: operational, invertible: true, label: { unicode: "L&", latex: "L\\&" },
+      premises: ["A, B, Γ ⇒ Δ"], conclusion: "A ∧ B, Γ ⇒ Δ", source: { ref: NvP01, where: "§5.1, pp. 95-96" } }
+  - { id: and_R, connective: and, role: operational, label: { unicode: "R&", latex: "R\\&" },
+      premises: ["Γ ⇒ Δ, A", "Γ' ⇒ Δ', B"], conclusion: "Γ, Γ' ⇒ Δ, Δ', A ∧ B", source: { ref: NvP01, where: "§5.1, pp. 95-96" } }
+  - { id: or_L, connective: or, role: operational, label: { unicode: "L∨", latex: "L\\vee" },
+      premises: ["A, Γ ⇒ Δ", "B, Γ' ⇒ Δ'"], conclusion: "A ∨ B, Γ, Γ' ⇒ Δ, Δ'", source: { ref: NvP01, where: "§5.1, pp. 95-96" } }
+  - { id: or_R, connective: or, role: operational, invertible: true, label: { unicode: "R∨", latex: "R\\vee" },
+      premises: ["Γ ⇒ Δ, A, B"], conclusion: "Γ ⇒ Δ, A ∨ B", source: { ref: NvP01, where: "§5.1, pp. 95-96" } }
+  - { id: imp_L, connective: imp, role: operational, label: { unicode: "L⊃", latex: "L\\supset" },
+      premises: ["Γ ⇒ Δ, A", "B, Γ' ⇒ Δ'"], conclusion: "A ⊃ B, Γ, Γ' ⇒ Δ, Δ'", source: { ref: NvP01, where: "§5.1, pp. 95-96" } }
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "R⊃", latex: "R\\supset" },
+      premises: ["A, Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ⊃ B", source: { ref: NvP01, where: "§5.1, pp. 95-96" } }
+  - { id: L_all, connective: forall, role: operational, label: { unicode: "L∀", latex: "L\\forall" },
+      premises: ["A[t/x], Γ ⇒ Δ"], conclusion: "∀x A, Γ ⇒ Δ", source: { ref: NvP01, where: "§5.1, pp. 95-96" } }
+  - { id: R_all, connective: forall, role: operational, label: { unicode: "R∀", latex: "R\\forall" },
+      premises: ["Γ ⇒ Δ, A[y/x]"], conclusion: "Γ ⇒ Δ, ∀x A", when: ["fresh(y)"], source: { ref: NvP01, where: "§5.1, pp. 95-96" } }
+  - { id: L_ex, connective: exists, role: operational, label: { unicode: "L∃", latex: "L\\exists" },
+      premises: ["A[y/x], Γ ⇒ Δ"], conclusion: "∃x A, Γ ⇒ Δ", when: ["fresh(y)"], source: { ref: NvP01, where: "§5.1, pp. 95-96" } }
+  - { id: R_ex, connective: exists, role: operational, label: { unicode: "R∃", latex: "R\\exists" },
+      premises: ["Γ ⇒ Δ, A[t/x]"], conclusion: "Γ ⇒ Δ, ∃x A", source: { ref: NvP01, where: "§5.1, pp. 95-96" } }
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Operational rules of first-order G0i: single succedent formula, independent contexts [NvP01 §5.1, p. 89].
+cqent: 1
+kind: ruleset
+id: fo-g0i-rules
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: bot_L, connective: bot, role: axiom, label: { unicode: "L⊥", latex: "L\\bot" },
+      conclusion: "⊥ ⇒ C", source: { ref: NvP01, where: "§5.1, p. 89" } }
+  - { id: and_L, connective: and, role: operational, invertible: true, label: { unicode: "L&", latex: "L\\&" },
+      premises: ["A, B, Γ ⇒ C"], conclusion: "A ∧ B, Γ ⇒ C", source: { ref: NvP01, where: "§5.1, p. 89" } }
+  - { id: and_R, connective: and, role: operational, label: { unicode: "R&", latex: "R\\&" },
+      premises: ["Γ ⇒ A", "Δ ⇒ B"], conclusion: "Γ, Δ ⇒ A ∧ B", source: { ref: NvP01, where: "§5.1, p. 89" } }
+  - { id: or_L, connective: or, role: operational, label: { unicode: "L∨", latex: "L\\vee" },
+      premises: ["A, Γ ⇒ C", "B, Δ ⇒ C"], conclusion: "A ∨ B, Γ, Δ ⇒ C", source: { ref: NvP01, where: "§5.1, p. 89" } }
+  - { id: or_R1, connective: or, role: operational, label: { unicode: "R∨₁", latex: "R\\vee_1" },
+      premises: ["Γ ⇒ A"], conclusion: "Γ ⇒ A ∨ B", source: { ref: NvP01, where: "§5.1, p. 89" } }
+  - { id: or_R2, connective: or, role: operational, label: { unicode: "R∨₂", latex: "R\\vee_2" },
+      premises: ["Γ ⇒ B"], conclusion: "Γ ⇒ A ∨ B", source: { ref: NvP01, where: "§5.1, p. 89" } }
+  - { id: imp_L, connective: imp, role: operational, label: { unicode: "L⊃", latex: "L\\supset" },
+      premises: ["Γ ⇒ A", "B, Δ ⇒ C"], conclusion: "A ⊃ B, Γ, Δ ⇒ C", source: { ref: NvP01, where: "§5.1, p. 89" } }
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "R⊃", latex: "R\\supset" },
+      premises: ["A, Γ ⇒ B"], conclusion: "Γ ⇒ A ⊃ B", source: { ref: NvP01, where: "§5.1, p. 89" } }
+  - { id: L_all, connective: forall, role: operational, label: { unicode: "L∀", latex: "L\\forall" },
+      premises: ["A[t/x], Γ ⇒ C"], conclusion: "∀x A, Γ ⇒ C", source: { ref: NvP01, where: "§5.1, p. 89" } }
+  - { id: R_all, connective: forall, role: operational, label: { unicode: "R∀", latex: "R\\forall" },
+      premises: ["Γ ⇒ A[y/x]"], conclusion: "Γ ⇒ ∀x A", when: ["fresh(y)"], source: { ref: NvP01, where: "§5.1, p. 89" } }
+  - { id: L_ex, connective: exists, role: operational, label: { unicode: "L∃", latex: "L\\exists" },
+      premises: ["A[y/x], Γ ⇒ C"], conclusion: "∃x A, Γ ⇒ C", when: ["fresh(y)"], source: { ref: NvP01, where: "§5.1, p. 89" } }
+  - { id: R_ex, connective: exists, role: operational, label: { unicode: "R∃", latex: "R\\exists" },
+      premises: ["Γ ⇒ A[t/x]"], conclusion: "Γ ⇒ ∃x A", source: { ref: NvP01, where: "§5.1, p. 89" } }

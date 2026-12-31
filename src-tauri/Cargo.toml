@@ -1,0 +1,19 @@
+[package]
+name = "cqent"
+version = "1.0.0"
+description = "CqenT — sequent calculus for substructural and metainferential logics"
+authors = ["Gonzalo Pablo Figueroa De la Fuente and contributors"]
+license = "GPL-3.0-or-later"
+repository = ""
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "cqent_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }

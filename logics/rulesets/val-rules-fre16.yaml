@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Rules of the validity predicate V of Fre16 (p. 116, taken by the author from Zardini's work, which is not in
+# the folder: reading of a secondary source). VL has separate contexts; VR needs the contexts to be
+# «V-logical», that is, built from predications of Val with connectives (the class `built:val`).
+#   VL: Γ ≻ Δ, A ; Γ', B ≻ Δ'  /  Γ, Γ', Val(⌜A⌝, ⌜B⌝) ≻ Δ, Δ'
+#   VR: Γ, A ≻ Δ, B  /  Γ ≻ Δ, Val(⌜A⌝, ⌜B⌝)       (Γ and Δ V-logical)
+# As in `val-rules`, the terms are variables and the formulas their denotations den(a), den(b).
+# TB25 STTV does not have them (it has VP and VD, ruleset `val-rules`).
+cqent: 1
+kind: ruleset
+id: val-rules-fre16
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: V_L, role: operational, label: { unicode: "VL", latex: "\\mathrm{VL}" },
+      premises: ["Γ ⇒ Δ, den(a)", "den(b), Π ⇒ Σ"], conclusion: "Val(a, b), Γ, Π ⇒ Δ, Σ",
+      source: { ref: Fre16, where: "p. 116 (VL)" } }
+  - { id: V_R, role: operational, label: { unicode: "VR", latex: "\\mathrm{VR}" },
+      premises: ["den(a), Γ ⇒ Δ, den(b)"], conclusion: "Γ ⇒ Δ, Val(a, b)",
+      when: ["each(Γ, built:val)", "each(Δ, built:val)"], source: { ref: Fre16, where: "p. 116 (VR)" } }

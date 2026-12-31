@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: mall
+name: { es: "MALL (CLL sin exponenciales, un lado)", en: "MALL (CLL without exponentials, one-sided)" }
+sources:
+  - { ref: Gir87, where: "Def. 1.15, p. 22" }
+  - { ref: Tro92, where: "sec. 3.13-3.16, pp. 33-40 (decidable fragment)" }
+language:
+  connectives: [tensor, par, with, plus, lolli, lneg]
+  constants: [one, bot, top, zero]
+  abbreviations: { lolli: { params: [A, B], body: "A^⊥ ⅋ B" } }
+  duals: { tensor: par, par: tensor, with: plus, plus: with, one: bot, bot: one, top: zero, zero: top, bang: whynot, whynot: bang }
+  atom_negation: lneg
+sequent: { format: one-sided, context: multiset }
+include: [structural-1s, cll-1s]
+switches:
+  identity: "on"
+  cut: split
+  weakening_right: "off"
+  contraction_right: "off"
+admissible:
+  - { rule: cut_split, source: { ref: Tro92, where: "sec. 3.14, pp. 33-34" } }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "Tro92 sec. 3.14-3.16, pp. 33-40 (Cut elimination; MALL is decidable, PSPACE-complete)"
+  depth: 200
+latex: { macros: { "\\MALL": "\\mathsf{MALL}" } }
+tags: [substructural, linear, one-sided, stage1]

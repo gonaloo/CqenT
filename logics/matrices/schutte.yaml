@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Schutte tables: every cell of Strong Kleene gets the value ½ added (output = {SK value} plus {½}).
+# A non-deterministic matrix: use it with valuations legal or uniform. Values 0 < ½ < 1.
+cqent: 1
+kind: matrix
+id: schutte
+name: "Schutte tables (three values)"
+nondeterministic: true
+domain: ["0", "½", "1"]
+ops:
+  neg: [[1, 2], [1], [0, 1]]
+  and: [[[0, 1], [0, 1], [0, 1]], [[0, 1], [1], [1]], [[0, 1], [1], [1, 2]]]
+  or: [[[0, 1], [1], [1, 2]], [[1], [1], [1, 2]], [[1, 2], [1, 2], [1, 2]]]
+  imp: [[[1, 2], [1, 2], [1, 2]], [[1], [1], [1, 2]], [[0, 1], [1], [1, 2]]]
+source: { ref: TB25, where: "Fig. 3.2, p. 67" }

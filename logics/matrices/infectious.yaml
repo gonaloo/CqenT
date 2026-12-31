@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Infectious extensions M[e] of matrices [TB25 Defs. 3.5.6-3.5.7, V30]: the value `e` is added to the domain (last)
+# and every operation gives it when it is an argument. The tables are computed from the base (`infect`).
+cqent: 1
+kind: matrix
+id: b-inf
+name: "Boolean matrix with the infectious value ½ (WK, TB25 Def. 3.5.9)"
+infect: { base: cl2, element: "½" }
+source: { ref: TB25, where: "Defs. 3.5.7 and 3.5.9, pp. 101-102" }
+---
+cqent: 1
+kind: matrix
+id: sk-inf
+name: "Strong Kleene with an infectious value e"
+infect: { base: sk, element: "e" }
+source: { ref: TB25, where: "Def. 3.5.7, p. 101" }
+---
+cqent: 1
+kind: matrix
+id: l3-inf
+name: "Lukasiewicz three-valued with an infectious value e"
+infect: { base: l3, element: "e" }
+source: { ref: TB25, where: "Def. 3.5.7, p. 101" }

@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Malinowski's q-matrices [Mal04]: the q-consequence has no reflexivity. A q-matrix (A, D-, D+) has
+# rejected values D- and accepted values D+; X |= a holds when every valuation that gives no premise a
+# rejected value gives a an accepted one (premises: the NOT-rejected values; conclusions: the accepted).
+# l3-star is M3* of Lukasiewicz [Mal04 sec. 3.2, p. 11]; l4 is the logic L, whose valid formulas are
+# those that always take the value 1 [Mal04 p. 12]; l4-delta and l4-nabla are M_Delta and M_Nabla
+# [Mal04 p. 12] (the two possibility operators are written with triangles: the Greek capital is a
+# context variable in rule patterns).
+cqent: 1
+kind: logic
+id: l3-star
+name: { es: "Ł₃ como q-matriz M₃* (Malinowski)", en: "Ł₃ as the q-matrix M₃* (Malinowski)" }
+sources:
+  - { ref: Mal04, where: "sec. 3.2, pp. 10-11" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  display: { imp: "→" }
+sequent: { format: two-sided, context: set }
+semantics: { kind: q_matrix, matrix: l3, rejected: ["0"], accepted: ["1"] }
+scope:
+  es: "q-consecuencia: sin reflexividad ni modus ponens como regla. El bicondicional de Mal04 no es un conectivo del proyecto."
+  en: "q-consequence: no reflexivity, and modus ponens is not a rule. The biconditional of Mal04 is not a connective of the project."
+  fragment: false
+tags: [matrix, q-matrix, paraconsistent]
+---
+cqent: 1
+kind: logic
+id: l4
+name: { es: "L de Malinowski (cuatro valores)", en: "L of Malinowski (four values)" }
+sources:
+  - { ref: Mal04, where: "sec. 4, p. 12" }
+language:
+  connectives: [neg, imp, delta, nabla]
+  constants: []
+  display: { imp: "→" }
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: l4
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+scope:
+  es: "La lógica L es el conjunto de fórmulas que valen 1 en toda valuación (matriz usual con designado 1); las q-matrices son l4-delta y l4-nabla."
+  en: "The logic L is the set of formulas that take the value 1 under every valuation (the ordinary matrix with designated value 1); the q-matrices are l4-delta and l4-nabla."
+  fragment: false
+tags: [matrix, modal]
+---
+cqent: 1
+kind: logic
+id: l4-delta
+name: { es: "q-matriz M_Δ de L (Malinowski)", en: "q-matrix M_Δ of L (Malinowski)" }
+sources:
+  - { ref: Mal04, where: "sec. 4, pp. 12-13" }
+language:
+  connectives: [neg, imp, delta, nabla]
+  constants: []
+  display: { imp: "→" }
+sequent: { format: two-sided, context: set }
+semantics: { kind: q_matrix, matrix: l4, rejected: ["3", "4"], accepted: ["1"] }
+scope:
+  es: "q-consecuencia con rechazados {3, 4} y aceptado {1}: los elementos que Δ envía a un valor distinto de 1 (Mal04 p. 13). Sin reflexividad."
+  en: "q-consequence with rejected {3, 4} and accepted {1}: the elements that Δ sends to a value other than 1 (Mal04 p. 13). No reflexivity."
+  fragment: false
+tags: [matrix, q-matrix, modal]
+---
+cqent: 1
+kind: logic
+id: l4-nabla
+name: { es: "q-matriz M_∇ de L (Malinowski)", en: "q-matrix M_∇ of L (Malinowski)" }
+sources:
+  - { ref: Mal04, where: "sec. 4, pp. 12-13" }
+language:
+  connectives: [neg, imp, delta, nabla]
+  constants: []
+  display: { imp: "→" }
+sequent: { format: two-sided, context: set }
+semantics: { kind: q_matrix, matrix: l4, rejected: ["2", "4"], accepted: ["1"] }
+scope:
+  es: "q-consecuencia con rechazados {2, 4} y aceptado {1}: los elementos que ∇ envía a un valor distinto de 1 (Mal04 p. 13). Sin reflexividad."
+  en: "q-consequence with rejected {2, 4} and accepted {1}: the elements that ∇ sends to a value other than 1 (Mal04 p. 13). No reflexivity."
+  fragment: false
+tags: [matrix, q-matrix, modal]

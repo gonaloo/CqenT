@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: cll
+extends: mall
+name: { es: "CLL (lógica lineal clásica, un lado)", en: "CLL (classical linear logic, one-sided)" }
+sources:
+  - { ref: Gir87, where: "Def. 1.15 and Def. 1.21, pp. 22-26" }
+  - { ref: Tro92, where: "Table 3, p. 34" }
+language:
+  connectives: [tensor, par, with, plus, bang, whynot, lolli, lneg]
+# With the exponentials the logic is undecidable [Tro92 sec. 3.16, p. 40]: bounded search only.
+search: { complete: false, contraction_budget: 2, depth: 40 }
+latex: { macros: { "\\CLL": "\\mathsf{CLL}" } }
+tags: [substructural, linear, one-sided, stage1]

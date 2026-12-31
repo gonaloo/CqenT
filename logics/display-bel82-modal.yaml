@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: dl-bm
+name: { es: "DL modal de Belnap, sistema B (Brouwer)", en: "Belnap's modal display logic, system B (Brouwer)" }
+sources:
+  - { ref: Bel82, where: "secs. 3.2-3.4 (postulates), sec. 5.6, pp. 400-402 (modal families; system B of Brouwer, p. 402)" }
+language:
+  connectives: [neg, and, or, imp, box, dia]
+  constants: [top, bot]
+  struct_ops: [dsp_unit, dsp_comp, dsp_star]
+sequent: { format: struct }
+include: [bel82-base, bel82-modal-ops, bel82-unit, bel82-Istar-plus, bel82-KI, bel82-KIWI, bel82-Cc, bel82-Wc, bel82-W, bel82-CII, bel82-Brw]
+search: { strategy: backward, complete: false, depth: 20 }
+scope:
+  es: "Familia modal de Belnap con los postulados del sistema B (común: KI, KI⊢WI, C∘, W∘, I*+, I*−; además I−, CI/I, W, Brw; p. 402). Sin semántica de estructuras relacionales (K, D, R): solidez afirmada y completitud no demostrada en la fuente (p. 401). Los demás sistemas modales de la familia (normal, M, S4, S5, S2, S3, intuicionista, deóntica) y (K⊢WI) quedan fuera."
+  en: "Belnap's modal family with the postulates of system B (common: KI, KI⊢WI, C∘, W∘, I*+, I*−; plus I−, CI/I, W, Brw; p. 402). No semantics of relational structures (K, D, R): soundness is claimed and completeness is not proved in the source (p. 401). The other modal systems of the family (normal, M, S4, S5, S2, S3, intuitionistic, deontic) and (K⊢WI) are left out."
+  fragment: true
+  omitted: [semantics, "otros sistemas modales de la familia", "(K⊢WI), p. 385"]
+tags: [display, modal]

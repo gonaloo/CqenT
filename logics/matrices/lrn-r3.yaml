@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# M_r^3: values 0..2, designated {0}; and, or, imp answer the whole class (true or false)
+# of the classical result; neg x = {x-1} for x > 0 and neg 0 = every value.
+cqent: 1
+kind: matrix
+id: lrn-r3
+name: "M_r^3 (Nmatrix of L_r^3)"
+nondeterministic: true
+domain: ["0", "1", "2"]
+ops:
+  neg: [[0, 1, 2], [0], [1]]
+  and: [[[0], [1, 2], [1, 2]], [[1, 2], [1, 2], [1, 2]], [[1, 2], [1, 2], [1, 2]]]
+  or: [[[0], [0], [0]], [[0], [1, 2], [1, 2]], [[0], [1, 2], [1, 2]]]
+  imp: [[[0], [1, 2], [1, 2]], [[0], [0], [0]], [[0], [0], [0]]]
+source: { ref: AL05, where: "Def. 3.12, p. 250" }

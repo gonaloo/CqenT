@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: lambek-p
+name: { es: "Lambek con intercambio (LLkP)", en: "Lambek calculus with exchange (LLkP)" }
+sources:
+  - { ref: Pao02, where: "App. B, p. 273 (commutative Lambek calculus)" }
+  - { ref: Tro92, where: "p. 24 (with exchange A\\B and B/A coincide)" }
+language:
+  connectives: [over, under, fuse]
+sequent: { format: two-sided, context: multiset, min_left: 1, max_right: 1 }
+include: [lambek-p]
+switches:
+  identity: "on"
+  cut: split
+  exchange_left: implicit
+  exchange_right: implicit
+admissible:
+  - { rule: cut_split, source: { ref: Lam58, where: "sec. 9, pp. 167-169 (adapted to multisets)" } }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "Lam58 p. 167 and sec. 9, adapted to multisets: every backward step removes a connective"
+  depth: 200
+latex: { macros: { "\\LambekP": "\\mathsf{LP}" } }
+tags: [substructural, lambek, stage1]

@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Natural deduction in sequent-calculus style for intuitionistic (NJ) and classical (NK)
+# propositional logic [NvP01 sec. 1.2, pp. 5-13; Def. 8.1.2, pp. 166-170; sec. 8.6, pp. 202-203]. A
+# sequent is `Γ ⊢ A` with a SET Γ (the convention of NvP01 p. 10: Γ ∪ Δ, Γ − {A}) and one formula on
+# the right; the discharge of an assumption is its removal from the context. The printed text gives
+# only &I and ∨E in this form (p. 10); the other rules are the project's reading of the tree rules
+# of pp. 6-9 with that convention (docs/fichas/hilbert-nd.md, doubt 14). A rule that discharges
+# has the condition `lacks(Γ, A)`, so that the conclusion is exactly Γ − {A}; the variants `_0...`
+# are the vacuous discharges (m = 0 in Def. 8.1.2). The negation ¬A is the abbreviation A ⊃ ⊥.
+cqent: 1
+kind: ruleset
+id: nd-nvp-nj
+format: two-sided
+context_compat: [set]
+rules:
+  - { id: ax, role: axiom, label: { unicode: "Ax", latex: "\\mathrm{Ax}" }, conclusion: "A ⊢ A",
+      source: { ref: NvP01, where: "Def. 8.1.2 clause 1, p. 167 (assumption)" } }
+  - { id: and_I, role: operational, connective: and, label: { unicode: "&I", latex: "\\&I" },
+      premises: ["Γ ⊢ A", "Δ ⊢ B"], conclusion: "Γ, Δ ⊢ A ∧ B", source: { ref: NvP01, where: "sec. 1.2, p. 10" } }
+  - { id: and_E1, role: operational, connective: and, label: { unicode: "&E₁", latex: "\\&E_1" },
+      premises: ["Γ ⊢ A ∧ B"], conclusion: "Γ ⊢ A", source: { ref: NvP01, where: "sec. 1.2, p. 9 (special elimination)" } }
+  - { id: and_E2, role: operational, connective: and, label: { unicode: "&E₂", latex: "\\&E_2" },
+      premises: ["Γ ⊢ A ∧ B"], conclusion: "Γ ⊢ B", source: { ref: NvP01, where: "sec. 1.2, p. 9" } }
+  - { id: or_I1, role: operational, connective: or, label: { unicode: "∨I₁", latex: "\\vee I_1" },
+      premises: ["Γ ⊢ A"], conclusion: "Γ ⊢ A ∨ B", source: { ref: NvP01, where: "sec. 1.2, p. 6" } }
+  - { id: or_I2, role: operational, connective: or, label: { unicode: "∨I₂", latex: "\\vee I_2" },
+      premises: ["Γ ⊢ B"], conclusion: "Γ ⊢ A ∨ B", source: { ref: NvP01, where: "sec. 1.2, p. 6" } }
+  - { id: or_E, role: operational, connective: or, label: { unicode: "∨E", latex: "\\vee E" },
+      premises: ["Γ ⊢ A ∨ B", "Δ, A ⊢ C", "Θ, B ⊢ C"], conclusion: "Γ, Δ, Θ ⊢ C",
+      when: ["lacks(Δ, A)", "lacks(Θ, B)"], source: { ref: NvP01, where: "sec. 1.2, p. 10" } }
+  - { id: or_E_0l, role: operational, connective: or, label: { unicode: "∨E₀ˡ", latex: "\\vee E_{0l}" },
+      premises: ["Γ ⊢ A ∨ B", "Δ ⊢ C", "Θ, B ⊢ C"], conclusion: "Γ, Δ, Θ ⊢ C",
+      when: ["lacks(Δ, A)", "lacks(Θ, B)"], source: { ref: NvP01, where: "Def. 8.1.2 clause 8, p. 167 (m = 0)" } }
+  - { id: or_E_0r, role: operational, connective: or, label: { unicode: "∨E₀ʳ", latex: "\\vee E_{0r}" },
+      premises: ["Γ ⊢ A ∨ B", "Δ, A ⊢ C", "Θ ⊢ C"], conclusion: "Γ, Δ, Θ ⊢ C",
+      when: ["lacks(Δ, A)", "lacks(Θ, B)"], source: { ref: NvP01, where: "Def. 8.1.2 clause 8, p. 167 (n = 0)" } }
+  - { id: or_E_0lr, role: operational, connective: or, label: { unicode: "∨E₀", latex: "\\vee E_{0}" },
+      premises: ["Γ ⊢ A ∨ B", "Δ ⊢ C", "Θ ⊢ C"], conclusion: "Γ, Δ, Θ ⊢ C",
+      when: ["lacks(Δ, A)", "lacks(Θ, B)"], source: { ref: NvP01, where: "Def. 8.1.2 clause 8, p. 167 (m = n = 0)" } }
+  - { id: imp_I, role: operational, connective: imp, label: { unicode: "⊃I", latex: "\\supset I" },
+      premises: ["Γ, A ⊢ B"], conclusion: "Γ ⊢ A ⊃ B", when: ["lacks(Γ, A)"],
+      source: { ref: NvP01, where: "sec. 1.2, p. 10 (discharge: Γ − {A})" } }
+  - { id: imp_I0, role: operational, connective: imp, label: { unicode: "⊃I₀", latex: "\\supset I_0" },
+      premises: ["Γ ⊢ B"], conclusion: "Γ ⊢ A ⊃ B", when: ["lacks(Γ, A)"],
+      source: { ref: NvP01, where: "Def. 8.1.2 clause 4, p. 167 (vacuous discharge, m = 0)" } }
+  - { id: imp_E, role: operational, connective: imp, label: { unicode: "⊃E", latex: "\\supset E" },
+      premises: ["Γ ⊢ A ⊃ B", "Δ ⊢ A"], conclusion: "Γ, Δ ⊢ B", source: { ref: NvP01, where: "sec. 1.2, p. 9 (modus ponens)" } }
+  - { id: bot_E, role: operational, connective: bot, label: { unicode: "⊥E", latex: "\\bot E" },
+      premises: ["Γ ⊢ ⊥"], conclusion: "Γ ⊢ C", source: { ref: NvP01, where: "sec. 1.2, p. 8 and Def. 8.1.2 clause 10, p. 167" } }
+---
+cqent: 1
+kind: ruleset
+id: nd-nvp-nk
+format: two-sided
+context_compat: [set]
+rules:
+  - { id: em, role: operational, connective: bot, label: { unicode: "Em", latex: "\\mathrm{Em}" },
+      premises: ["Γ, A ⊢ C", "Δ, ¬A ⊢ C"], conclusion: "Γ, Δ ⊢ C", when: ["lacks(Γ, A)", "lacks(Δ, ¬A)"],
+      source: { ref: NvP01, where: "sec. 1.2, p. 12 (excluded middle as a rule; generalises Raa)" } }
+  - { id: em_0l, role: operational, connective: bot, label: { unicode: "Em₀ˡ", latex: "\\mathrm{Em}_{0l}" },
+      premises: ["Γ ⊢ C", "Δ, ¬A ⊢ C"], conclusion: "Γ, Δ ⊢ C", when: ["lacks(Γ, A)", "lacks(Δ, ¬A)"],
+      source: { ref: NvP01, where: "p. 12 (vacuous discharge on the left)" } }
+  - { id: em_0r, role: operational, connective: bot, label: { unicode: "Em₀ʳ", latex: "\\mathrm{Em}_{0r}" },
+      premises: ["Γ, A ⊢ C", "Δ ⊢ C"], conclusion: "Γ, Δ ⊢ C", when: ["lacks(Γ, A)", "lacks(Δ, ¬A)"],
+      source: { ref: NvP01, where: "p. 12 (vacuous discharge on the right)" } }
+  - { id: em_0lr, role: operational, connective: bot, label: { unicode: "Em₀", latex: "\\mathrm{Em}_{0}" },
+      premises: ["Γ ⊢ C", "Δ ⊢ C"], conclusion: "Γ, Δ ⊢ C", when: ["lacks(Γ, A)", "lacks(Δ, ¬A)"],
+      source: { ref: NvP01, where: "p. 12 (vacuous discharge on both sides)" } }

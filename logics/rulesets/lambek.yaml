@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Lambek calculus [Lam58 sec. 8, p. 165; Pao02 App. B, pp. 272-273]. Convention of Lam58
+# pp. 155-156 (decision D5): A/B takes its argument B on the right (A/B, B => A) and B\A takes
+# B on the left (B, B\A => A). The restriction "non-empty antecedent" is the sequent format
+# (sequent.min_left: 1), checked by the kernel at every step.
+# Two rulesets: 'lambek' (sequences, no structural rule) and 'lambek-p' (multisets, with the
+# exchange implicit: Pao02 p. 273, LLkP).
+cqent: 1
+kind: ruleset
+id: lambek
+format: two-sided
+context_compat: [sequence]
+rules:
+  - { id: id, role: axiom, switch: identity, structural: { kind: identity },
+      label: { unicode: "Id", latex: "\\mathrm{Id}" }, conclusion: "A ⇒ A",
+      source: { ref: Lam58, where: "rule (1), p. 165" } }
+  - { id: cut_split, role: structural, switch: "cut=split", structural: { kind: cut },
+      label: { unicode: "Cut", latex: "\\mathrm{Cut}" },
+      premises: ["Γ ⇒ A", "Δ, A, Δ' ⇒ C"], conclusion: "Δ, Γ, Δ' ⇒ C",
+      source: { ref: Lam58, where: "rule (6), p. 165 (admissible, sec. 9)" } }
+  - { id: over_R, connective: over, role: operational, invertible: true,
+      label: { unicode: "/R", latex: "/R" },
+      premises: ["Γ, B ⇒ A"], conclusion: "Γ ⇒ A / B", source: { ref: Lam58, where: "rule (2), p. 165" } }
+  - { id: under_R, connective: under, role: operational, invertible: true,
+      label: { unicode: "\\R", latex: "\\backslash R" },
+      premises: ["B, Γ ⇒ A"], conclusion: "Γ ⇒ B \\ A", source: { ref: Lam58, where: "rule (2), p. 165" } }
+  - { id: over_L, connective: over, role: operational,
+      label: { unicode: "/L", latex: "/L" },
+      premises: ["Γ ⇒ B", "Δ, A, Δ' ⇒ C"], conclusion: "Δ, A / B, Γ, Δ' ⇒ C",
+      source: { ref: Lam58, where: "rule (3), p. 165" } }
+  - { id: under_L, connective: under, role: operational,
+      label: { unicode: "\\L", latex: "\\backslash L" },
+      premises: ["Γ ⇒ B", "Δ, A, Δ' ⇒ C"], conclusion: "Δ, Γ, B \\ A, Δ' ⇒ C",
+      source: { ref: Lam58, where: "rule (3), p. 165" } }
+  - { id: fuse_L, connective: fuse, role: operational, invertible: true,
+      label: { unicode: "•L", latex: "\\bullet L" },
+      premises: ["Δ, A, B, Δ' ⇒ C"], conclusion: "Δ, A • B, Δ' ⇒ C",
+      source: { ref: Lam58, where: "rule (4), p. 165" } }
+  - { id: fuse_R, connective: fuse, role: operational,
+      label: { unicode: "•R", latex: "\\bullet R" },
+      premises: ["Γ ⇒ A", "Π ⇒ B"], conclusion: "Γ, Π ⇒ A • B",
+      source: { ref: Lam58, where: "rule (5), p. 165" } }
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: ruleset
+id: lambek-p
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: id, role: axiom, switch: identity, structural: { kind: identity },
+      label: { unicode: "Id", latex: "\\mathrm{Id}" }, conclusion: "A ⇒ A" }
+  - { id: cut_split, role: structural, switch: "cut=split", structural: { kind: cut },
+      label: { unicode: "Cut", latex: "\\mathrm{Cut}" },
+      premises: ["Γ ⇒ A", "A, Δ ⇒ C"], conclusion: "Γ, Δ ⇒ C" }
+  - { id: over_R, connective: over, role: operational, invertible: true,
+      label: { unicode: "/R", latex: "/R" }, premises: ["Γ, B ⇒ A"], conclusion: "Γ ⇒ A / B" }
+  - { id: under_R, connective: under, role: operational, invertible: true,
+      label: { unicode: "\\R", latex: "\\backslash R" }, premises: ["Γ, B ⇒ A"], conclusion: "Γ ⇒ B \\ A" }
+  - { id: over_L, connective: over, role: operational,
+      label: { unicode: "/L", latex: "/L" },
+      premises: ["Γ ⇒ B", "A, Δ ⇒ C"], conclusion: "A / B, Γ, Δ ⇒ C" }
+  - { id: under_L, connective: under, role: operational,
+      label: { unicode: "\\L", latex: "\\backslash L" },
+      premises: ["Γ ⇒ B", "A, Δ ⇒ C"], conclusion: "B \\ A, Γ, Δ ⇒ C" }
+  - { id: fuse_L, connective: fuse, role: operational, invertible: true,
+      label: { unicode: "•L", latex: "\\bullet L" }, premises: ["A, B, Δ ⇒ C"], conclusion: "A • B, Δ ⇒ C" }
+  - { id: fuse_R, connective: fuse, role: operational,
+      label: { unicode: "•R", latex: "\\bullet R" },
+      premises: ["Γ ⇒ A", "Π ⇒ B"], conclusion: "Γ, Π ⇒ A • B" }

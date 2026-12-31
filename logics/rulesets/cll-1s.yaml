@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Rules of one-sided classical linear logic [Gir87 Def. 1.15, 1.21; Tro92 Table 3, p. 34].
+# Multiplicatives (separate contexts), additives (shared context), units and exponentials.
+# Promotion requires every context formula to be of the form ?C (condition each).
+cqent: 1
+kind: ruleset
+id: cll-1s
+format: one-sided
+context_compat: [multiset, set]
+rules:
+  - { id: one_R, connective: one, role: axiom, label: { unicode: "1", latex: "1" },
+      conclusion: "⊢ 1", source: { ref: Gir87, where: "Def. 1.15, p. 22" } }
+  - { id: bot_R, connective: bot, role: operational, invertible: true, label: { unicode: "⊥", latex: "\\bot" },
+      premises: ["⊢ Γ"], conclusion: "⊢ Γ, ⊥", source: { ref: Gir87, where: "Def. 1.15, p. 22" } }
+  - { id: tensor_R, connective: tensor, role: operational, label: { unicode: "⊗", latex: "\\otimes" },
+      premises: ["⊢ Γ, A", "⊢ Δ, B"], conclusion: "⊢ Γ, Δ, A ⊗ B", source: { ref: Gir87, where: "Def. 1.15, p. 22" } }
+  - { id: par_R, connective: par, role: operational, invertible: true, label: { unicode: "⅋", latex: "\\parr" },
+      premises: ["⊢ Γ, A, B"], conclusion: "⊢ Γ, A ⅋ B", source: { ref: Gir87, where: "Def. 1.15, p. 22" } }
+  - { id: top_R, connective: top, role: axiom, label: { unicode: "⊤", latex: "\\top" },
+      conclusion: "⊢ Γ, ⊤", source: { ref: Gir87, where: "Def. 1.15, p. 22" } }
+  - { id: with_R, connective: with, role: operational, invertible: true, label: { unicode: "&", latex: "\\&" },
+      premises: ["⊢ Γ, A", "⊢ Γ, B"], conclusion: "⊢ Γ, A & B", source: { ref: Gir87, where: "Def. 1.15, p. 22" } }
+  - { id: plus_R1, connective: plus, role: operational, label: { unicode: "⊕₁", latex: "\\oplus_1" },
+      premises: ["⊢ Γ, A"], conclusion: "⊢ Γ, A ⊕ B", source: { ref: Gir87, where: "Def. 1.15, p. 22" } }
+  - { id: plus_R2, connective: plus, role: operational, label: { unicode: "⊕₂", latex: "\\oplus_2" },
+      premises: ["⊢ Γ, B"], conclusion: "⊢ Γ, A ⊕ B", source: { ref: Gir87, where: "Def. 1.15, p. 22" } }
+  - { id: whynot_D, connective: whynot, role: operational, label: { unicode: "?D", latex: "?\\mathrm{D}" },
+      premises: ["⊢ Γ, A"], conclusion: "⊢ Γ, ?A", source: { ref: Gir87, where: "Def. 1.21, pp. 25-26" } }
+  - { id: whynot_W, connective: whynot, role: structural, structural: { kind: weakening, slot: items },
+      label: { unicode: "?W", latex: "?\\mathrm{W}" },
+      premises: ["⊢ Γ"], conclusion: "⊢ Γ, ?A", source: { ref: Gir87, where: "Def. 1.21, pp. 25-26" } }
+  - { id: whynot_C, connective: whynot, role: structural, structural: { kind: contraction, slot: items },
+      label: { unicode: "?C", latex: "?\\mathrm{C}" },
+      premises: ["⊢ Γ, ?A, ?A"], conclusion: "⊢ Γ, ?A", source: { ref: Gir87, where: "Def. 1.21, pp. 25-26" } }
+  - { id: bang_P, connective: bang, role: operational, label: { unicode: "!", latex: "!" },
+      premises: ["⊢ Γ, A"], conclusion: "⊢ Γ, !A", when: ["each(Γ, head:whynot)"],
+      source: { ref: Gir87, where: "Def. 1.21, pp. 25-26" } }

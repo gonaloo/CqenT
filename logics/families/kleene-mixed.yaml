@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The 16 mixed logics of level 1 and their weak and hybrid versions (64 in all).
+# Names are automatic: X[w]/Y[w] (Fig. 3.1; Defs. 3.2.1-3.2.18; ch. 5; Def. 6.1).
+cqent: 1
+kind: family
+id: kleene-mixed
+generator: product
+base: kleene
+params: { X: [ST, TS, LP, K3], Y: [ST, TS, LP, K3], schemeX: [strong, weak], schemeY: [strong, weak] }
+standard:
+  prem: { std: "{X}", scheme: "{schemeX}" }
+  conc: { std: "{Y}", scheme: "{schemeY}" }
+variants: { constants: [[], [top, bot], [half]] }
+default_notion: local
+tags: [kleene, level-1]
+sources: [{ ref: PD23, where: "Fig. 3.1; Defs. 3.2.1-3.2.18; ch. 5; Def. 6.1" }]

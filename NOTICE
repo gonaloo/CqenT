@@ -1,0 +1,18 @@
+CqenT — sequent calculus for substructural and metainferential logics
+Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+
+CqenT was originally created by Gonzalo Pablo Figueroa De la Fuente.
+
+This program is free software: you can redistribute it and/or modify it under the terms
+of the GNU General Public License as published by the Free Software Foundation, either
+version 3 of the License, or (at your option) any later version, with the additional term
+of ADDITIONAL-TERMS.md (GPLv3, section 7(b)): the Cqen⊢ logo and the notice "CqenT — creado
+originalmente por Gonzalo Pablo Figueroa De la Fuente" must be kept in the "About" window of every copy or
+modified version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License for more details.
+
+The books and papers that define the logics implemented here are cited in
+docs/bibliography.md. Their text is not reproduced.

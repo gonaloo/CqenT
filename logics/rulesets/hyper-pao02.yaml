@@ -1,0 +1,113 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Hypersequent calculi of [Pao02 sec. 4.1.2, Defs. 4.4-4.8, pp. 121-126]: LLuk3', LRMI and LRM.
+# The side context is MULTIPLICATIVE (D2 of plan v1.1 R6.2): the premises of a binary rule carry
+# distinct hypersequents G and H, both in the conclusion. The rules of the components are those of
+# the two-sided rulesets, lifted multiplicatively; Id and the units have no side context (D4).
+cqent: 1
+kind: ruleset
+id: hyper-pao02-gentzen
+format: hyper
+context_compat: [multiset]
+lift: { ruleset: gentzen-2s, context: multiplicative, axioms: bare }
+rules: []
+---
+cqent: 1
+kind: ruleset
+id: hyper-pao02-linear
+format: hyper
+context_compat: [multiset]
+lift: { ruleset: linear-2s, context: multiplicative, axioms: bare }
+rules: []
+---
+cqent: 1
+kind: ruleset
+id: hyper-pao02-structural
+format: hyper
+context_compat: [multiset]
+lift: { ruleset: structural-2s, context: multiplicative, axioms: bare }
+rules: []
+---
+# LRMI: the same operational rules, but or_L and and_R need a non-empty side Γ ∪ Δ [Pao02 Def. 4.7, p. 125].
+cqent: 1
+kind: ruleset
+id: hyper-pao02-gentzen-rmi
+format: hyper
+context_compat: [multiset]
+lift: { ruleset: gentzen-2s, context: multiplicative, axioms: bare }
+rules:
+  - { id: or_L, connective: or, role: operational, invertible: true, label: { unicode: "∨L", latex: "\\vee L" },
+      when: ["any(nonempty(Γ), nonempty(Δ))"],
+      premises: ["Ξ1 ‖ A, Γ ⇒ Δ", "Ξ2 ‖ B, Γ ⇒ Δ"], conclusion: "Ξ1 ‖ Ξ2 ‖ A ∨ B, Γ ⇒ Δ",
+      source: { ref: Pao02, where: "Def. 4.7, p. 125" } }
+  - { id: and_R, connective: and, role: operational, invertible: true, label: { unicode: "∧R", latex: "\\wedge R" },
+      when: ["any(nonempty(Γ), nonempty(Δ))"],
+      premises: ["Ξ1 ‖ Γ ⇒ Δ, A", "Ξ2 ‖ Γ ⇒ Δ, B"], conclusion: "Ξ1 ‖ Ξ2 ‖ Γ ⇒ Δ, A ∧ B",
+      source: { ref: Pao02, where: "Def. 4.7, p. 125" } }
+---
+# External rules: weakening and contraction of components [Pao02 p. 122].
+cqent: 1
+kind: ruleset
+id: hyper-pao02-external
+format: hyper
+context_compat: [multiset]
+rules:
+  - { id: EW, role: structural, structural: { kind: weakening, slot: components },
+      label: { unicode: "EW", latex: "\\mathrm{EW}" }, premises: ["Ξ"], conclusion: "Ξ ‖ Γ ⇒ Δ",
+      source: { ref: Pao02, where: "p. 122" } }
+  - { id: EC, role: structural, structural: { kind: contraction, slot: components },
+      label: { unicode: "EC", latex: "\\mathrm{EC}" }, premises: ["Ξ ‖ Γ ⇒ Δ ‖ Γ ⇒ Δ"], conclusion: "Ξ ‖ Γ ⇒ Δ",
+      source: { ref: Pao02, where: "p. 122" } }
+---
+# Mix of LLuk3' (three-way split) [Pao02 p. 122].
+cqent: 1
+kind: ruleset
+id: hyper-pao02-mix
+format: hyper
+context_compat: [multiset]
+rules:
+  - { id: Mx, role: structural, structural: { kind: other },
+      label: { unicode: "Mx", latex: "\\mathrm{Mx}" },
+      premises: ["Ξ1 ‖ Γ1, Γ2, Γ3 ⇒ Δ1, Δ2, Δ3", "Ξ2 ‖ Π1, Π2, Π3 ⇒ Σ1, Σ2, Σ3"],
+      conclusion: "Ξ1 ‖ Ξ2 ‖ Γ1, Π1 ⇒ Δ1, Σ1 ‖ Γ2, Π2 ⇒ Δ2, Σ2 ‖ Γ3, Π3 ⇒ Δ3, Σ3",
+      source: { ref: Pao02, where: "p. 122" } }
+---
+# Relevant Mingle of LRMI [Pao02 Def. 4.7, p. 126].
+cqent: 1
+kind: ruleset
+id: hyper-pao02-mingle
+format: hyper
+context_compat: [multiset]
+rules:
+  - { id: RM1, role: structural, structural: { kind: other },
+      label: { unicode: "RM₁", latex: "\\mathrm{RM}_1" },
+      premises: ["Ξ1 ‖ Γ ⇒ Δ, A", "Ξ2 ‖ Π ⇒ Σ, A"], conclusion: "Ξ1 ‖ Ξ2 ‖ Γ, Π ⇒ Δ, Σ, A",
+      source: { ref: Pao02, where: "Def. 4.7, p. 126" } }
+  - { id: RM2, role: structural, structural: { kind: other },
+      label: { unicode: "RM₂", latex: "\\mathrm{RM}_2" },
+      premises: ["Ξ1 ‖ A, Γ ⇒ Δ", "Ξ2 ‖ A, Π ⇒ Σ"], conclusion: "Ξ1 ‖ Ξ2 ‖ A, Γ, Π ⇒ Δ, Σ",
+      source: { ref: Pao02, where: "Def. 4.7, p. 126" } }
+---
+# Split of LRMI (kept in LRM: literal reading of Def. 4.8; see the scope of hyper-lrm).
+cqent: 1
+kind: ruleset
+id: hyper-pao02-split
+format: hyper
+context_compat: [multiset]
+rules:
+  - { id: Split, role: structural, structural: { kind: other },
+      label: { unicode: "Split", latex: "\\mathrm{Split}" },
+      premises: ["Ξ ‖ Γ, Π ⇒ Δ, Σ"], conclusion: "Ξ ‖ Γ ⇒ Δ ‖ Π ⇒ Σ",
+      source: { ref: Pao02, where: "Def. 4.7, p. 126" } }
+---
+# Combination of LRM [Pao02 Def. 4.8, p. 126].
+cqent: 1
+kind: ruleset
+id: hyper-pao02-com
+format: hyper
+context_compat: [multiset]
+rules:
+  - { id: Com, role: structural, structural: { kind: other },
+      label: { unicode: "Com", latex: "\\mathrm{Com}" },
+      premises: ["Ξ1 ‖ Γ ⇒ Δ", "Ξ2 ‖ Π ⇒ Σ"], conclusion: "Ξ1 ‖ Ξ2 ‖ Γ, Π ⇒ Δ, Σ",
+      source: { ref: Pao02, where: "Def. 4.8, p. 126" } }

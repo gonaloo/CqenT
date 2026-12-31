@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: ts-lk
+extends: lk
+name: { es: "TS (LK sin Identidad)", en: "TS (LK without Identity)" }
+sources:
+  - { ref: PD23, where: "ch. 3 (TS at level 0)" }
+switches: { identity: "off" }
+equivalent_to: []
+admissible: []
+semantics:
+  kind: standard
+  matrix: sk
+  standard: { prem: { values: ["1", "½"] }, conc: { values: ["1"] } }
+latex: { macros: { "\\TS": "\\mathsf{TS}" } }
+tags: [metainferential, stage1]

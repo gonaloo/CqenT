@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The four-element algebra L of Malinowski [Mal04 sec. 4, p. 12]: a product of two Boolean algebras
+# of two elements, 1 = (1,1), 2 = (1,0), 3 = (0,1), 4 = (0,0). The arrow and the negation act
+# coordinate by coordinate; the two possibility operators cross the coordinates: delta (a, b) = (a, 1)
+# and nabla (a, b) = (1, b). The distinguished element is 1.
+cqent: 1
+kind: matrix
+id: l4
+name: "L (Malinowski four-element algebra)"
+domain: ["1", "2", "3", "4"]
+ops:
+  neg: [3, 2, 1, 0]
+  imp: [[0, 1, 2, 3], [0, 0, 2, 2], [0, 1, 0, 1], [0, 0, 0, 0]]
+  delta: [0, 0, 2, 2]
+  nabla: [0, 1, 0, 1]
+source: { ref: Mal04, where: "sec. 4, p. 12" }

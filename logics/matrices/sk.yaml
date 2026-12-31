@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Strong Kleene: min / max / 1-x; the conditional is the material one, max(1-a, b).
+cqent: 1
+kind: matrix
+id: sk
+name: "Strong Kleene"
+domain: ["0", "½", "1"]
+constants: { top: 2, bot: 0, half: 1 }
+ops:
+  neg: [2, 1, 0]
+  and: [[0, 0, 0], [0, 1, 1], [0, 1, 2]]
+  or: [[0, 1, 2], [1, 1, 2], [2, 2, 2]]
+  imp: [[2, 2, 2], [1, 1, 2], [0, 1, 2]]
+source: { ref: PD23, where: "p. 29" }

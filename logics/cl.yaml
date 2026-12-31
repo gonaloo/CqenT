@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Classical logic as a semantic logic. It is pure at every level [PD23 p. 17]: a level-n object
+# is evaluated by raising the standard with pair(CL, CL), so no extra flag is needed.
+cqent: 1
+kind: logic
+id: cl
+name: { es: "CL (lógica clásica)", en: "CL (classical logic)" }
+sources:
+  - { ref: PD23, where: "p. 17 and pp. 32-33 (CL as the {0,1} reduct of SK, pure at every level)" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot]
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: cl2
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+tags: [classical, metainferential]

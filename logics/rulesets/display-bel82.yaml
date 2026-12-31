@@ -1,0 +1,251 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Rulesets of the display calculi of Belnap [Bel82] (P5.3b). Structures are not associative or
+# commutative: every law is an explicit reduction rule (sec. 3.4, pp. 384-385), applied only with
+# `search: false` (the verifier and the Constructor use them; the backward search does not).
+# `bel82-base`: identity for atoms, the cut rule (ER, admissible by Thm. 4.4), the display postulates
+# of the scheme P (sec. 3.2, p. 381) and the connective rules (sec. 3.3, pp. 382-383). The reduction
+# rules come in small rulesets so that each family picks the ones its source postulates.
+# Fact 3.1 (p. 381) adds equivalences by composing the three rows. The rule (K⊢WI) of p. 385 is not
+# included (docs/fichas/display.md, doubt 3). The index of the family is omitted: one family per logic.
+---
+cqent: 1
+kind: ruleset
+id: bel82-base
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: id, role: axiom, structural: { kind: identity }, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "P ⇒ P", when: ["atom(P)"], source: { ref: Bel82, where: "sec. 3.3, p. 380 (identity for atoms)" } }
+  - { id: cut, role: structural, structural: { kind: cut }, search: false, label: { unicode: "ER", latex: "\\mathrm{ER}" },
+      premises: ["X ⇒ A", "A ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Bel82, where: "sec. 4.3, p. 387" } }
+  - { id: dp1, label: { unicode: "dp₁", latex: "\\mathrm{dp}_1" }, equivalent: ["X ∘ Y ⇒ Z", "X ⇒ Y* ∘ Z"], source: { ref: Bel82, where: "sec. 3.2, p. 381, row 1" } }
+  - { id: dp2, label: { unicode: "dp₂", latex: "\\mathrm{dp}_2" }, equivalent: ["X ⇒ Y ∘ Z", "X ∘ Y* ⇒ Z", "X ⇒ Z ∘ Y"], source: { ref: Bel82, where: "sec. 3.2, p. 381, row 2" } }
+  - { id: dp3, label: { unicode: "dp₃", latex: "\\mathrm{dp}_3" }, equivalent: ["X ⇒ Y", "Y* ⇒ X*", "X** ⇒ Y"], source: { ref: Bel82, where: "sec. 3.2, p. 381, row 3" } }
+  - { id: top_R, role: axiom, connective: top, label: { unicode: "⊤R", latex: "\\top R" },
+      conclusion: "I ⇒ ⊤", source: { ref: Bel82, where: "sec. 3.3, pp. 382-383" } }
+  - { id: top_L, role: operational, connective: top, label: { unicode: "⊤L", latex: "\\top L" },
+      premises: ["I ⇒ X"], conclusion: "⊤ ⇒ X", source: { ref: Bel82, where: "sec. 3.3, pp. 382-383" } }
+  - { id: bot_R, role: operational, connective: bot, label: { unicode: "⊥R", latex: "\\bot R" },
+      premises: ["X ⇒ I"], conclusion: "X ⇒ ⊥", source: { ref: Bel82, where: "sec. 3.3, pp. 382-383" } }
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "⊥L", latex: "\\bot L" },
+      conclusion: "⊥ ⇒ I", source: { ref: Bel82, where: "sec. 3.3, pp. 382-383" } }
+  - { id: and_R, role: operational, connective: and, label: { unicode: "∧R", latex: "\\wedge R" },
+      premises: ["X ⇒ A", "Y ⇒ B"], conclusion: "X ∘ Y ⇒ A ∧ B", source: { ref: Bel82, where: "sec. 3.3, pp. 382-383" } }
+  - { id: and_L, role: operational, connective: and, label: { unicode: "∧L", latex: "\\wedge L" },
+      premises: ["A ∘ B ⇒ X"], conclusion: "A ∧ B ⇒ X", source: { ref: Bel82, where: "sec. 3.3, pp. 382-383" } }
+  - { id: or_R, role: operational, connective: or, label: { unicode: "∨R", latex: "\\vee R" },
+      premises: ["X ⇒ A ∘ B"], conclusion: "X ⇒ A ∨ B", source: { ref: Bel82, where: "sec. 3.3, pp. 382-383" } }
+  - { id: or_L, role: operational, connective: or, label: { unicode: "∨L", latex: "\\vee L" },
+      premises: ["A ⇒ X", "B ⇒ Y"], conclusion: "A ∨ B ⇒ X ∘ Y", source: { ref: Bel82, where: "sec. 3.3, pp. 382-383" } }
+  - { id: imp_R, role: operational, connective: imp, label: { unicode: "→R", latex: "\\to R" },
+      premises: ["X ∘ A ⇒ B"], conclusion: "X ⇒ A → B", source: { ref: Bel82, where: "sec. 3.3, pp. 382-383" } }
+  - { id: imp_L, role: operational, connective: imp, label: { unicode: "→L", latex: "\\to L" },
+      premises: ["X ⇒ A", "B ⇒ Y"], conclusion: "A → B ⇒ X* ∘ Y", source: { ref: Bel82, where: "sec. 3.3, pp. 382-383" } }
+  - { id: neg_R, role: operational, connective: neg, label: { unicode: "¬R", latex: "\\neg R" },
+      premises: ["X ⇒ A*"], conclusion: "X ⇒ ¬A", source: { ref: Bel82, where: "sec. 3.3, pp. 382-383" } }
+  - { id: neg_L, role: operational, connective: neg, label: { unicode: "¬L", latex: "\\neg L" },
+      premises: ["A* ⇒ X"], conclusion: "¬A ⇒ X", source: { ref: Bel82, where: "sec. 3.3, pp. 382-383" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-unit
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: Ip, role: structural, structural: { kind: other }, search: false, label: { unicode: "I+", latex: "I{+}" },
+      premises: ["X ⇒ Y"], conclusion: "I ∘ X ⇒ Y", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+  - { id: Im, role: structural, structural: { kind: other }, search: false, label: { unicode: "I−", latex: "I{-}" },
+      premises: ["I ∘ X ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+  - { id: IstarM, role: structural, structural: { kind: other }, search: false, label: { unicode: "I*−", latex: "I^{*}{-}" },
+      premises: ["I* ⇒ X"], conclusion: "I ⇒ X", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-Istar-plus
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: IstarP, role: structural, structural: { kind: other }, search: false, label: { unicode: "I*+", latex: "I^{*}{+}" },
+      premises: ["I ⇒ X"], conclusion: "I* ⇒ X", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-Im-K
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: ImK, role: structural, structural: { kind: other }, search: false, label: { unicode: "I−K", latex: "I{-}\\mathrm{K}" },
+      premises: ["I ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-B
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: B, role: structural, structural: { kind: other }, search: false, label: { unicode: "B", latex: "\\mathrm{B}" },
+      premises: ["W ∘ (X ∘ Y) ⇒ Z"], conclusion: "(W ∘ X) ∘ Y ⇒ Z", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-Bp
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: Bp, role: structural, structural: { kind: other }, search: false, label: { unicode: "B′", latex: "\\mathrm{B}'" },
+      premises: ["W ∘ (X ∘ Y) ⇒ Z"], conclusion: "(X ∘ W) ∘ Y ⇒ Z", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-C
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: C, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "C", latex: "\\mathrm{C}" },
+      premises: ["(W ∘ X) ∘ Y ⇒ Z"], conclusion: "(W ∘ Y) ∘ X ⇒ Z", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-CI
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: CI, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "CI", latex: "\\mathrm{CI}" },
+      premises: ["X ∘ Y ⇒ Z"], conclusion: "Y ∘ X ⇒ Z", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-Cc
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: Ccirc, role: structural, structural: { kind: exchange }, search: false, label: { unicode: "C∘", latex: "\\mathrm{C}_{\\circ}" },
+      premises: ["W ∘ (X ∘ Y) ⇒ Z"], conclusion: "X ∘ (W ∘ Y) ⇒ Z", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-W
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: W, role: structural, structural: { kind: contraction }, search: false, label: { unicode: "W", latex: "\\mathrm{W}" },
+      premises: ["(X ∘ Y) ∘ Y ⇒ Z"], conclusion: "X ∘ Y ⇒ Z", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-WI
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: WI, role: structural, structural: { kind: contraction }, search: false, label: { unicode: "WI", latex: "\\mathrm{WI}" },
+      premises: ["X ∘ X ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-WIr
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: WIr, role: structural, structural: { kind: contraction }, search: false, label: { unicode: "⊢WI", latex: "{\\vdash}\\mathrm{WI}" },
+      premises: ["X ⇒ Y ∘ Y"], conclusion: "X ⇒ Y", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-Wc
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: Wcirc, role: structural, structural: { kind: contraction }, search: false, label: { unicode: "W∘", latex: "\\mathrm{W}_{\\circ}" },
+      premises: ["X ∘ (X ∘ Y) ⇒ Z"], conclusion: "X ∘ Y ⇒ Z", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-KI
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: KI, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "KI", latex: "\\mathrm{KI}" },
+      premises: ["Y ⇒ Z"], conclusion: "X ∘ Y ⇒ Z", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-K
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: K, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "K", latex: "\\mathrm{K}" },
+      premises: ["X ⇒ Z"], conclusion: "X ∘ Y ⇒ Z", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-Kr
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: Kr, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "⊢K", latex: "{\\vdash}\\mathrm{K}" },
+      premises: ["X ⇒ Y"], conclusion: "X ⇒ Y ∘ Z", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-KIWI
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: KIWI, role: structural, structural: { kind: other }, search: false, label: { unicode: "KI⊢WI", latex: "\\mathrm{KI}{\\vdash}\\mathrm{WI}" },
+      premises: ["Y* ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-base-b
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: dp1b, label: { unicode: "dp₁ᵦ", latex: "\\mathrm{dp₁}_{b}" }, equivalent: ["X ∘ᵦ Y ⇒ Z", "X ⇒ Y− ∘ᵦ Z"], source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+  - { id: dp2b, label: { unicode: "dp₂ᵦ", latex: "\\mathrm{dp₂}_{b}" }, equivalent: ["X ⇒ Y ∘ᵦ Z", "X ∘ᵦ Y− ⇒ Z", "X ⇒ Z ∘ᵦ Y"], source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+  - { id: dp3b, label: { unicode: "dp₃ᵦ", latex: "\\mathrm{dp₃}_{b}" }, equivalent: ["X ⇒ Y", "Y− ⇒ X−", "X−− ⇒ Y"], source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+  - { id: top_R_b, role: axiom, connective: dsp_top_b, label: { unicode: "tᵦ", latex: "t_{b}" },
+      conclusion: "I_b ⇒ t_b", source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+  - { id: top_L_b, role: operational, connective: dsp_top_b, label: { unicode: "tᵦ", latex: "t_{b}" },
+      premises: ["I_b ⇒ X"], conclusion: "t_b ⇒ X", source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+  - { id: bot_R_b, role: operational, connective: dsp_bot_b, label: { unicode: "fᵦ", latex: "f_{b}" },
+      premises: ["X ⇒ I_b"], conclusion: "X ⇒ f_b", source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+  - { id: bot_L_b, role: axiom, connective: dsp_bot_b, label: { unicode: "fᵦ", latex: "f_{b}" },
+      conclusion: "f_b ⇒ I_b", source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+  - { id: and_R_b, role: operational, connective: dsp_and_b, label: { unicode: "∧Rᵦ", latex: "\\wedge R_{b}" },
+      premises: ["X ⇒ A", "Y ⇒ B"], conclusion: "X ∘ᵦ Y ⇒ A ∧ᵦ B", source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+  - { id: and_L_b, role: operational, connective: dsp_and_b, label: { unicode: "∧Lᵦ", latex: "\\wedge L_{b}" },
+      premises: ["A ∘ᵦ B ⇒ X"], conclusion: "A ∧ᵦ B ⇒ X", source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+  - { id: or_R_b, role: operational, connective: dsp_or_b, label: { unicode: "∨Rᵦ", latex: "\\vee R_{b}" },
+      premises: ["X ⇒ A ∘ᵦ B"], conclusion: "X ⇒ A ∨ᵦ B", source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+  - { id: or_L_b, role: operational, connective: dsp_or_b, label: { unicode: "∨Lᵦ", latex: "\\vee L_{b}" },
+      premises: ["A ⇒ X", "B ⇒ Y"], conclusion: "A ∨ᵦ B ⇒ X ∘ᵦ Y", source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+  - { id: imp_R_b, role: operational, connective: dsp_imp_b, label: { unicode: "→Rᵦ", latex: "\\to R_{b}" },
+      premises: ["X ∘ᵦ A ⇒ B"], conclusion: "X ⇒ A →ᵦ B", source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+  - { id: imp_L_b, role: operational, connective: dsp_imp_b, label: { unicode: "→Lᵦ", latex: "\\to L_{b}" },
+      premises: ["X ⇒ A", "B ⇒ Y"], conclusion: "A →ᵦ B ⇒ X− ∘ᵦ Y", source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+  - { id: neg_R_b, role: operational, connective: dsp_neg_b, label: { unicode: "¬Rᵦ", latex: "\\neg R_{b}" },
+      premises: ["X ⇒ A−"], conclusion: "X ⇒ ¬ᵦA", source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+  - { id: neg_L_b, role: operational, connective: dsp_neg_b, label: { unicode: "¬Lᵦ", latex: "\\neg L_{b}" },
+      premises: ["A− ⇒ X"], conclusion: "¬ᵦA ⇒ X", source: { ref: Bel82, where: "sec. 5.2, p. 397 (family b of DL{r,b}; rules of sec. 3.3)" } }
+---
+cqent: 1
+kind: ruleset
+id: bel82-red-b
+format: struct
+context_compat: [multiset]
+rules:
+  - { id: Ip_b, role: structural, structural: { kind: other }, search: false, label: { unicode: "I+ᵦ", latex: "I{+}_{b}" },
+      premises: ["X ⇒ Y"], conclusion: "I_b ∘ᵦ X ⇒ Y", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385; sec. 5.1, p. 396" } }
+  - { id: Im_b, role: structural, structural: { kind: other }, search: false, label: { unicode: "I−ᵦ", latex: "I{-}_{b}" },
+      premises: ["I_b ∘ᵦ X ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385; sec. 5.1, p. 396" } }
+  - { id: IstarM_b, role: structural, structural: { kind: other }, search: false, label: { unicode: "I*−ᵦ", latex: "I^{*}{-}_{b}" },
+      premises: ["I_b− ⇒ X"], conclusion: "I_b ⇒ X", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385; sec. 5.1, p. 396" } }
+  - { id: K_b, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "Kᵦ", latex: "\\mathrm{K}_{b}" },
+      premises: ["X ⇒ Z"], conclusion: "X ∘ᵦ Y ⇒ Z", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385; sec. 5.1, p. 396" } }
+  - { id: W_b, role: structural, structural: { kind: contraction }, search: false, label: { unicode: "Wᵦ", latex: "\\mathrm{W}_{b}" },
+      premises: ["(X ∘ᵦ Y) ∘ᵦ Y ⇒ Z"], conclusion: "X ∘ᵦ Y ⇒ Z", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385; sec. 5.1, p. 396" } }
+  - { id: KI_b, role: structural, structural: { kind: weakening }, search: false, label: { unicode: "KIᵦ", latex: "\\mathrm{KI}_{b}" },
+      premises: ["Y ⇒ Z"], conclusion: "X ∘ᵦ Y ⇒ Z", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385; sec. 5.1, p. 396" } }
+  - { id: WI_b, role: structural, structural: { kind: contraction }, search: false, label: { unicode: "WIᵦ", latex: "\\mathrm{WI}_{b}" },
+      premises: ["X ∘ᵦ X ⇒ Y"], conclusion: "X ⇒ Y", source: { ref: Bel82, where: "sec. 3.4, pp. 384-385; sec. 5.1, p. 396" } }

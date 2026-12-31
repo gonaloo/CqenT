@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Operational rules of S_CL / CLNW [DaRe21 Def. 2.1, p. 371]: every rule with two premises shares its
+# context; the identity axiom is only for atoms.
+cqent: 1
+kind: ruleset
+id: clnw
+format: two-sided
+context_compat: [multiset, set]
+rules:
+  - { id: id, role: axiom, switch: identity, structural: { kind: identity },
+      label: { unicode: "Id", latex: "\\mathrm{Id}" }, conclusion: "P ⇒ P", when: ["atom(P)"],
+      source: { ref: DaRe21, where: "Def. 2.1, p. 371" } }
+  - { id: neg_L, connective: neg, role: operational, invertible: true, label: { unicode: "L¬", latex: "L\\neg" },
+      premises: ["Γ ⇒ Δ, A"], conclusion: "¬A, Γ ⇒ Δ", source: { ref: DaRe21, where: "Def. 2.1, p. 371" } }
+  - { id: neg_R, connective: neg, role: operational, invertible: true, label: { unicode: "R¬", latex: "R\\neg" },
+      premises: ["A, Γ ⇒ Δ"], conclusion: "Γ ⇒ Δ, ¬A", source: { ref: DaRe21, where: "Def. 2.1, p. 371" } }
+  - { id: and_L1, connective: and, role: operational, label: { unicode: "L∧₁", latex: "L\\wedge_1" },
+      premises: ["A, Γ ⇒ Δ"], conclusion: "A ∧ B, Γ ⇒ Δ", source: { ref: DaRe21, where: "Def. 2.1, p. 371" } }
+  - { id: and_L2, connective: and, role: operational, label: { unicode: "L∧₂", latex: "L\\wedge_2" },
+      premises: ["B, Γ ⇒ Δ"], conclusion: "A ∧ B, Γ ⇒ Δ", source: { ref: DaRe21, where: "Def. 2.1, p. 371" } }
+  - { id: and_R, connective: and, role: operational, invertible: true, label: { unicode: "R∧", latex: "R\\wedge" },
+      premises: ["Γ ⇒ Δ, A", "Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ∧ B", source: { ref: DaRe21, where: "Def. 2.1, p. 371" } }
+  - { id: or_L, connective: or, role: operational, invertible: true, label: { unicode: "L∨", latex: "L\\vee" },
+      premises: ["A, Γ ⇒ Δ", "B, Γ ⇒ Δ"], conclusion: "A ∨ B, Γ ⇒ Δ", source: { ref: DaRe21, where: "Def. 2.1, p. 371" } }
+  - { id: or_R1, connective: or, role: operational, label: { unicode: "R∨₁", latex: "R\\vee_1" },
+      premises: ["Γ ⇒ Δ, A"], conclusion: "Γ ⇒ Δ, A ∨ B", source: { ref: DaRe21, where: "Def. 2.1, p. 371" } }
+  - { id: or_R2, connective: or, role: operational, label: { unicode: "R∨₂", latex: "R\\vee_2" },
+      premises: ["Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ∨ B", source: { ref: DaRe21, where: "Def. 2.1, p. 371" } }

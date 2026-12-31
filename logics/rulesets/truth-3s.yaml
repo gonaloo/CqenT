@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Rules of the transparent truth predicate for three-sided sequents (V8): one rule per position
+# [R12 §4.2, p. 367 (disjunctive system) and §4.3, p. 370 (negated conjunctive system): the same
+# three rules in both]. The premise holds den(n), the denotation of the term n of `T n`. R12 says
+# that these rules are not purely syntactic (the relation between n and den(n) is the function τ).
+cqent: 1
+kind: ruleset
+id: truth-3s
+format: three-sided
+context_compat: [set]
+rules:
+  - { id: T_0, role: operational, label: { unicode: "0T", latex: "0\\mathrm{T}" },
+      premises: ["Ξ, den(n) | Θ | Σ"], conclusion: "Ξ, T n | Θ | Σ", source: { ref: R12, where: "p. 367" } }
+  - { id: T_h, role: operational, label: { unicode: "½T", latex: "\\tfrac{1}{2}\\mathrm{T}" },
+      premises: ["Ξ | Θ, den(n) | Σ"], conclusion: "Ξ | Θ, T n | Σ", source: { ref: R12, where: "p. 367" } }
+  - { id: T_1, role: operational, label: { unicode: "1T", latex: "1\\mathrm{T}" },
+      premises: ["Ξ | Θ | Σ, den(n)"], conclusion: "Ξ | Θ | Σ, T n", source: { ref: R12, where: "p. 367" } }

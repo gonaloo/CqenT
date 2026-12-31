@@ -1,0 +1,383 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+#
+# The logics of Table 2.4 of Res99 (p. 40), with bunches: natural deduction of consecutions `X ⇒ A`
+# (Res99 ch. 2). Rules in logics/rulesets/bunch-res99.yaml. Ids `bn-*`. No proof search
+# (`strategy: none`): the natural deduction of the book has no subformula property for a backward
+# search (docs/fichas/bunches.md, doubt 3 and plan v1.1 R6.2 D3); the calculus verifies given
+# derivations, and non-derivability is certified by ternary frames (core/search/frame-search.ts,
+# soundness, Res99 Thm. 11.20). Table 2.4 labels of TW+, T+ and E+ are reconstructed (R6.2 D1).
+cqent: 1
+kind: vocabulary
+connectives:
+  - { id: bn_fuse, arity: 2, fixity: infixl, prec: 50, unicode: "∘", aliases: ["%"], latex: "\\circ" }
+  - { id: bn_lpm, arity: 2, fixity: infixl, prec: 20, unicode: "←", aliases: ["<-"], latex: "\\leftarrow" }
+  - { id: bn_t, arity: 0, fixity: prefix, prec: 0, unicode: "t", aliases: [], latex: "t" }
+structural_operators:
+  - { id: bn_zero, arity: 0, unicode: "0", latex: "0", fixity: nullary, prec: 0 }
+  - { id: bn_semi, arity: 2, unicode: ";", latex: ";", fixity: infixl, prec: 1 }
+  - { id: bn_comma, arity: 2, unicode: ",", latex: ",", fixity: infixl, prec: 2, ac: set }
+---
+cqent: 1
+kind: logic
+id: bn-bsub
+name: { es: "BSub (lógica básica de bunches, sin reglas estructurales)", en: "BSub (basic logic of bunches, no structural rules)" }
+sources:
+  - { ref: Res99, where: "p. 39 (Teor. 14.11, p. 320); Defs. 2.20-2.37, Tablas 2.2 y 2.3, pp. 22-38" }
+language:
+  connectives: [imp, bn_lpm, bn_fuse, and, or]
+  constants: [bn_t, top, bot]
+  struct_ops: [bn_zero, bn_semi]
+  display: { imp: "→" }
+sequent: { format: struct, holes: true, right_formula: true }
+include: [bunch-ops]
+switches: { identity: "on", cut: "off" }
+search: { strategy: none }
+semantics:
+  kind: ternary
+  structural: { seq: bn_semi, unit: bn_zero }
+  connectives: { imp: imp, lpm: bn_lpm, fuse: bn_fuse, and: and, or: or, t: bn_t, top: top, bot: bot }
+  sound_only: true
+  semantic_source: { ref: Res99, where: "Teor. 11.20 (solidez); Defs. 11.5, 11.9 y 11.17" }
+scope:
+  es: "Deducción natural de consecuciones con bunches (Res99 cap. 2, Tabla 2.4). Sin búsqueda de pruebas: verifica derivaciones dadas; la no derivabilidad se certifica por marcos ternarios (solidez, Teor. 11.20), nunca la validez."
+  en: "Natural deduction of consecutions on bunches (Res99 ch. 2, Table 2.4). No proof search: it checks given derivations; non-derivability is certified by ternary frames (soundness, Thm. 11.20), never validity."
+  fragment: true
+  omitted: ["negación y modalidades (cap. 3 de Res99)", "Cut como regla: es admisible (Teor. 2.38), no se declara", "búsqueda de pruebas: ninguna (deducción natural sin propiedad de subfórmula); solo se verifican derivaciones dadas"]
+tags: [substructural, bunch, tanda5]
+---
+cqent: 1
+kind: logic
+id: bn-dbsub
+name: { es: "DBSub (BSub con coma extensional)", en: "DBSub (BSub with the extensional comma)" }
+sources:
+  - { ref: Res99, where: "p. 39 (Teor. 14.11, p. 320); Defs. 2.20-2.37, Tablas 2.2 y 2.3, pp. 22-38" }
+language:
+  connectives: [imp, bn_lpm, bn_fuse, and, or]
+  constants: [bn_t, top, bot]
+  struct_ops: [bn_zero, bn_semi, bn_comma]
+  display: { imp: "→" }
+sequent: { format: struct, holes: true, right_formula: true }
+include: [bunch-ops, bunch-s-eK]
+switches: { identity: "on", cut: "off" }
+search: { strategy: none }
+semantics:
+  kind: ternary
+  structural: { seq: bn_semi, comma: bn_comma, unit: bn_zero }
+  connectives: { imp: imp, lpm: bn_lpm, fuse: bn_fuse, and: and, or: or, t: bn_t, top: top, bot: bot }
+  sound_only: true
+  semantic_source: { ref: Res99, where: "Teor. 11.20 (solidez); Defs. 11.5, 11.9 y 11.17" }
+scope:
+  es: "Deducción natural de consecuciones con bunches (Res99 cap. 2, Tabla 2.4). Sin búsqueda de pruebas: verifica derivaciones dadas; la no derivabilidad se certifica por marcos ternarios (solidez, Teor. 11.20), nunca la validez."
+  en: "Natural deduction of consecutions on bunches (Res99 ch. 2, Table 2.4). No proof search: it checks given derivations; non-derivability is certified by ternary frames (soundness, Thm. 11.20), never validity."
+  fragment: true
+  omitted: ["negación y modalidades (cap. 3 de Res99)", "Cut como regla: es admisible (Teor. 2.38), no se declara", "búsqueda de pruebas: ninguna (deducción natural sin propiedad de subfórmula); solo se verifican derivaciones dadas"]
+tags: [substructural, bunch, tanda5]
+---
+cqent: 1
+kind: logic
+id: bn-l
+name: { es: "L (cálculo de Lambek asociativo)", en: "L (associative Lambek calculus)" }
+sources:
+  - { ref: Res99, where: "Tabla 2.4, p. 40; Defs. 2.20-2.37, Tablas 2.2 y 2.3, pp. 22-38" }
+language:
+  connectives: [imp, bn_lpm, bn_fuse]
+  constants: []
+  struct_ops: [bn_zero, bn_semi]
+  display: { imp: "→" }
+sequent: { format: struct, holes: true, right_formula: true }
+include: [bunch-ops, bunch-s-B, bunch-s-Bc]
+switches: { identity: "on", cut: "off" }
+search: { strategy: none }
+semantics:
+  kind: ternary
+  structural: { seq: bn_semi, unit: bn_zero }
+  connectives: { imp: imp, lpm: bn_lpm, fuse: bn_fuse }
+  sound_only: true
+  semantic_source: { ref: Res99, where: "Teor. 11.20 (solidez); Defs. 11.5, 11.9 y 11.17" }
+scope:
+  es: "Deducción natural de consecuciones con bunches (Res99 cap. 2, Tabla 2.4). Sin búsqueda de pruebas: verifica derivaciones dadas; la no derivabilidad se certifica por marcos ternarios (solidez, Teor. 11.20), nunca la validez."
+  en: "Natural deduction of consecutions on bunches (Res99 ch. 2, Table 2.4). No proof search: it checks given derivations; non-derivability is certified by ternary frames (soundness, Thm. 11.20), never validity."
+  fragment: true
+  omitted: ["negación y modalidades (cap. 3 de Res99)", "Cut como regla: es admisible (Teor. 2.38), no se declara", "búsqueda de pruebas: ninguna (deducción natural sin propiedad de subfórmula); solo se verifican derivaciones dadas"]
+tags: [substructural, bunch, tanda5]
+---
+cqent: 1
+kind: logic
+id: bn-li
+name: { es: "LI (Lambek con identidad)", en: "LI (Lambek with identity)" }
+sources:
+  - { ref: Res99, where: "Tabla 2.4, p. 40; Defs. 2.20-2.37, Tablas 2.2 y 2.3, pp. 22-38" }
+language:
+  connectives: [imp, bn_lpm, bn_fuse]
+  constants: [bn_t]
+  struct_ops: [bn_zero, bn_semi]
+  display: { imp: "→" }
+sequent: { format: struct, holes: true, right_formula: true }
+include: [bunch-ops, bunch-s-B, bunch-s-Bc, bunch-s-lPu, bunch-s-lPo, bunch-s-rPu, bunch-s-rPo]
+switches: { identity: "on", cut: "off" }
+search: { strategy: none }
+semantics:
+  kind: ternary
+  structural: { seq: bn_semi, unit: bn_zero }
+  connectives: { imp: imp, lpm: bn_lpm, fuse: bn_fuse, t: bn_t }
+  sound_only: true
+  semantic_source: { ref: Res99, where: "Teor. 11.20 (solidez); Defs. 11.5, 11.9 y 11.17" }
+scope:
+  es: "Deducción natural de consecuciones con bunches (Res99 cap. 2, Tabla 2.4). Sin búsqueda de pruebas: verifica derivaciones dadas; la no derivabilidad se certifica por marcos ternarios (solidez, Teor. 11.20), nunca la validez."
+  en: "Natural deduction of consecutions on bunches (Res99 ch. 2, Table 2.4). No proof search: it checks given derivations; non-derivability is certified by ternary frames (soundness, Thm. 11.20), never validity."
+  fragment: true
+  omitted: ["negación y modalidades (cap. 3 de Res99)", "Cut como regla: es admisible (Teor. 2.38), no se declara", "búsqueda de pruebas: ninguna (deducción natural sin propiedad de subfórmula); solo se verifican derivaciones dadas"]
+tags: [substructural, bunch, tanda5]
+---
+cqent: 1
+kind: logic
+id: bn-tw
+name: { es: "TW⁺ (ticket entailment positivo sin contracción)", en: "TW+ (positive ticket entailment without contraction)" }
+sources:
+  - { ref: Res99, where: "Tabla 2.4, p. 40; Defs. 2.20-2.37, Tablas 2.2 y 2.3, pp. 22-38" }
+language:
+  connectives: [imp, bn_fuse, and, or]
+  constants: [bn_t]
+  struct_ops: [bn_zero, bn_semi, bn_comma]
+  display: { imp: "→" }
+sequent: { format: struct, holes: true, right_formula: true }
+include: [bunch-ops, bunch-s-B, bunch-s-Bp, bunch-s-lPu, bunch-s-lPo, bunch-s-eK]
+switches: { identity: "on", cut: "off" }
+search: { strategy: none }
+semantics:
+  kind: ternary
+  structural: { seq: bn_semi, comma: bn_comma, unit: bn_zero }
+  connectives: { imp: imp, fuse: bn_fuse, and: and, or: or, t: bn_t }
+  sound_only: true
+  semantic_source: { ref: Res99, where: "Teor. 11.20 (solidez); Defs. 11.5, 11.9 y 11.17" }
+scope:
+  es: "Deducción natural de consecuciones con bunches (Res99 cap. 2, Tabla 2.4). Sin búsqueda de pruebas: verifica derivaciones dadas; la no derivabilidad se certifica por marcos ternarios (solidez, Teor. 11.20), nunca la validez. Rótulo reconstruido: la Tabla 2.4 imprime «DBBlP′» y P′ no está definido en el libro; se toman las reglas B, Bp, lPu, lPo (R6.2 D1 del plan v1.1)."
+  en: "Natural deduction of consecutions on bunches (Res99 ch. 2, Table 2.4). No proof search: it checks given derivations; non-derivability is certified by ternary frames (soundness, Thm. 11.20), never validity. Reconstructed label: Table 2.4 prints «DBBlP′» and P′ is not defined in the book; the rules taken are B, Bp, lPu, lPo (plan v1.1 R6.2 D1)."
+  fragment: true
+  omitted: ["negación y modalidades (cap. 3 de Res99)", "Cut como regla: es admisible (Teor. 2.38), no se declara", "búsqueda de pruebas: ninguna (deducción natural sin propiedad de subfórmula); solo se verifican derivaciones dadas"]
+tags: [substructural, bunch, tanda5]
+---
+cqent: 1
+kind: logic
+id: bn-t
+name: { es: "T⁺ (ticket entailment positivo)", en: "T+ (positive ticket entailment)" }
+sources:
+  - { ref: Res99, where: "Tabla 2.4, p. 40; Defs. 2.20-2.37, Tablas 2.2 y 2.3, pp. 22-38" }
+language:
+  connectives: [imp, bn_fuse, and, or]
+  constants: [bn_t]
+  struct_ops: [bn_zero, bn_semi, bn_comma]
+  display: { imp: "→" }
+sequent: { format: struct, holes: true, right_formula: true }
+include: [bunch-ops, bunch-s-B, bunch-s-Bp, bunch-s-lPu, bunch-s-lPo, bunch-s-W, bunch-s-eK]
+switches: { identity: "on", cut: "off" }
+search: { strategy: none }
+semantics:
+  kind: ternary
+  structural: { seq: bn_semi, comma: bn_comma, unit: bn_zero }
+  connectives: { imp: imp, fuse: bn_fuse, and: and, or: or, t: bn_t }
+  sound_only: true
+  semantic_source: { ref: Res99, where: "Teor. 11.20 (solidez); Defs. 11.5, 11.9 y 11.17" }
+scope:
+  es: "Deducción natural de consecuciones con bunches (Res99 cap. 2, Tabla 2.4). Sin búsqueda de pruebas: verifica derivaciones dadas; la no derivabilidad se certifica por marcos ternarios (solidez, Teor. 11.20), nunca la validez. Rótulo reconstruido: la Tabla 2.4 imprime «DBBlP′W» y P′ no está definido en el libro; se toman las reglas B, Bp, lPu, lPo, W (R6.2 D1 del plan v1.1)."
+  en: "Natural deduction of consecutions on bunches (Res99 ch. 2, Table 2.4). No proof search: it checks given derivations; non-derivability is certified by ternary frames (soundness, Thm. 11.20), never validity. Reconstructed label: Table 2.4 prints «DBBlP′W» and P′ is not defined in the book; the rules taken are B, Bp, lPu, lPo, W (plan v1.1 R6.2 D1)."
+  fragment: true
+  omitted: ["negación y modalidades (cap. 3 de Res99)", "Cut como regla: es admisible (Teor. 2.38), no se declara", "búsqueda de pruebas: ninguna (deducción natural sin propiedad de subfórmula); solo se verifican derivaciones dadas"]
+tags: [substructural, bunch, tanda5]
+---
+cqent: 1
+kind: logic
+id: bn-e
+name: { es: "E⁺ (entailment positivo)", en: "E+ (positive entailment)" }
+sources:
+  - { ref: Res99, where: "Tabla 2.4, p. 40; Defs. 2.20-2.37, Tablas 2.2 y 2.3, pp. 22-38" }
+language:
+  connectives: [imp, bn_fuse, and, or]
+  constants: [bn_t]
+  struct_ops: [bn_zero, bn_semi, bn_comma]
+  display: { imp: "→" }
+sequent: { format: struct, holes: true, right_formula: true }
+include: [bunch-ops, bunch-s-B, bunch-s-Bp, bunch-s-lPu, bunch-s-lPo, bunch-s-rPu, bunch-s-W, bunch-s-eK]
+switches: { identity: "on", cut: "off" }
+search: { strategy: none }
+semantics:
+  kind: ternary
+  structural: { seq: bn_semi, comma: bn_comma, unit: bn_zero }
+  connectives: { imp: imp, fuse: bn_fuse, and: and, or: or, t: bn_t }
+  sound_only: true
+  semantic_source: { ref: Res99, where: "Teor. 11.20 (solidez); Defs. 11.5, 11.9 y 11.17" }
+scope:
+  es: "Deducción natural de consecuciones con bunches (Res99 cap. 2, Tabla 2.4). Sin búsqueda de pruebas: verifica derivaciones dadas; la no derivabilidad se certifica por marcos ternarios (solidez, Teor. 11.20), nunca la validez. Discrepancia de Res99: el rótulo y la p. 41 atribuyen a rPu que valga t→A ⇒ A, pero por las definiciones de las pp. 31-32 rPu da A ⇒ t→A y t→A ⇒ A pide rPo. Se implementa lo impreso (rPu) y se anota; ver BUN-E-01."
+  en: "Natural deduction of consecutions on bunches (Res99 ch. 2, Table 2.4). No proof search: it checks given derivations; non-derivability is certified by ternary frames (soundness, Thm. 11.20), never validity. Res99 discrepancy: the label and p. 41 say that rPu gives t→A ⇒ A, but by the definitions of pp. 31-32 rPu gives A ⇒ t→A and t→A ⇒ A needs rPo. What is printed (rPu) is implemented and noted; see BUN-E-01."
+  fragment: true
+  omitted: ["negación y modalidades (cap. 3 de Res99)", "Cut como regla: es admisible (Teor. 2.38), no se declara", "búsqueda de pruebas: ninguna (deducción natural sin propiedad de subfórmula); solo se verifican derivaciones dadas"]
+tags: [substructural, bunch, tanda5]
+---
+cqent: 1
+kind: logic
+id: bn-r
+name: { es: "R⁺ (lógica relevante positiva)", en: "R+ (positive relevant logic)" }
+sources:
+  - { ref: Res99, where: "Tabla 2.4, p. 40; Defs. 2.20-2.37, Tablas 2.2 y 2.3, pp. 22-38" }
+language:
+  connectives: [imp, bn_lpm, bn_fuse, and, or]
+  constants: [bn_t, top, bot]
+  struct_ops: [bn_zero, bn_semi, bn_comma]
+  display: { imp: "→" }
+sequent: { format: struct, holes: true, right_formula: true }
+include: [bunch-ops, bunch-s-B, bunch-s-C, bunch-s-W, bunch-s-eK]
+switches: { identity: "on", cut: "off" }
+search: { strategy: none }
+semantics:
+  kind: ternary
+  structural: { seq: bn_semi, comma: bn_comma, unit: bn_zero }
+  connectives: { imp: imp, lpm: bn_lpm, fuse: bn_fuse, and: and, or: or, t: bn_t, top: top, bot: bot }
+  sound_only: true
+  semantic_source: { ref: Res99, where: "Teor. 11.20 (solidez); Defs. 11.5, 11.9 y 11.17" }
+scope:
+  es: "Deducción natural de consecuciones con bunches (Res99 cap. 2, Tabla 2.4). Sin búsqueda de pruebas: verifica derivaciones dadas; la no derivabilidad se certifica por marcos ternarios (solidez, Teor. 11.20), nunca la validez. La regla CI no está en la Tabla 2.4 para esta lógica: A ⇒ (A→B)→B no se deriva (marco ternario LZ, Teor. 11.20; ficha marcos-ternarios §7.3); con CI sí (variante definida en el test, no registrada)."
+  en: "Natural deduction of consecutions on bunches (Res99 ch. 2, Table 2.4). No proof search: it checks given derivations; non-derivability is certified by ternary frames (soundness, Thm. 11.20), never validity. The rule CI is not in Table 2.4 for this logic: A ⇒ (A→B)→B is not derivable (ternary frame LZ, Thm. 11.20; ficha marcos-ternarios §7.3); with CI it is (variant defined in the test, not registered)."
+  fragment: true
+  omitted: ["negación y modalidades (cap. 3 de Res99)", "Cut como regla: es admisible (Teor. 2.38), no se declara", "búsqueda de pruebas: ninguna (deducción natural sin propiedad de subfórmula); solo se verifican derivaciones dadas"]
+tags: [substructural, bunch, tanda5]
+---
+cqent: 1
+kind: logic
+id: bn-rm
+name: { es: "RM⁺ (R⁺ con mingle)", en: "RM+ (R+ with mingle)" }
+sources:
+  - { ref: Res99, where: "Tabla 2.4, p. 40; Defs. 2.20-2.37, Tablas 2.2 y 2.3, pp. 22-38" }
+language:
+  connectives: [imp, bn_lpm, bn_fuse, and, or]
+  constants: [bn_t, top, bot]
+  struct_ops: [bn_zero, bn_semi, bn_comma]
+  display: { imp: "→" }
+sequent: { format: struct, holes: true, right_formula: true }
+include: [bunch-ops, bunch-s-B, bunch-s-C, bunch-s-W, bunch-s-M, bunch-s-eK]
+switches: { identity: "on", cut: "off" }
+search: { strategy: none }
+semantics:
+  kind: ternary
+  structural: { seq: bn_semi, comma: bn_comma, unit: bn_zero }
+  connectives: { imp: imp, lpm: bn_lpm, fuse: bn_fuse, and: and, or: or, t: bn_t, top: top, bot: bot }
+  sound_only: true
+  semantic_source: { ref: Res99, where: "Teor. 11.20 (solidez); Defs. 11.5, 11.9 y 11.17" }
+scope:
+  es: "Deducción natural de consecuciones con bunches (Res99 cap. 2, Tabla 2.4). Sin búsqueda de pruebas: verifica derivaciones dadas; la no derivabilidad se certifica por marcos ternarios (solidez, Teor. 11.20), nunca la validez."
+  en: "Natural deduction of consecutions on bunches (Res99 ch. 2, Table 2.4). No proof search: it checks given derivations; non-derivability is certified by ternary frames (soundness, Thm. 11.20), never validity."
+  fragment: true
+  omitted: ["negación y modalidades (cap. 3 de Res99)", "Cut como regla: es admisible (Teor. 2.38), no se declara", "búsqueda de pruebas: ninguna (deducción natural sin propiedad de subfórmula); solo se verifican derivaciones dadas"]
+tags: [substructural, bunch, tanda5]
+---
+cqent: 1
+kind: logic
+id: bn-mall
+name: { es: "MALL⁺ (lineal positiva multiplicativa-aditiva)", en: "MALL+ (positive multiplicative-additive linear)" }
+sources:
+  - { ref: Res99, where: "Tabla 2.4, p. 40; Defs. 2.20-2.37, Tablas 2.2 y 2.3, pp. 22-38" }
+language:
+  connectives: [imp, bn_lpm, bn_fuse, and, or]
+  constants: [bn_t, top, bot]
+  struct_ops: [bn_zero, bn_semi]
+  display: { imp: "→" }
+sequent: { format: struct, holes: true, right_formula: true }
+include: [bunch-ops, bunch-s-B, bunch-s-C]
+switches: { identity: "on", cut: "off" }
+search: { strategy: none }
+semantics:
+  kind: ternary
+  structural: { seq: bn_semi, unit: bn_zero }
+  connectives: { imp: imp, lpm: bn_lpm, fuse: bn_fuse, and: and, or: or, t: bn_t, top: top, bot: bot }
+  sound_only: true
+  semantic_source: { ref: Res99, where: "Teor. 11.20 (solidez); Defs. 11.5, 11.9 y 11.17" }
+scope:
+  es: "Deducción natural de consecuciones con bunches (Res99 cap. 2, Tabla 2.4). Sin búsqueda de pruebas: verifica derivaciones dadas; la no derivabilidad se certifica por marcos ternarios (solidez, Teor. 11.20), nunca la validez."
+  en: "Natural deduction of consecutions on bunches (Res99 ch. 2, Table 2.4). No proof search: it checks given derivations; non-derivability is certified by ternary frames (soundness, Thm. 11.20), never validity."
+  fragment: true
+  omitted: ["negación y modalidades (cap. 3 de Res99)", "Cut como regla: es admisible (Teor. 2.38), no se declara", "búsqueda de pruebas: ninguna (deducción natural sin propiedad de subfórmula); solo se verifican derivaciones dadas"]
+tags: [substructural, bunch, tanda5]
+---
+cqent: 1
+kind: logic
+id: bn-bck
+name: { es: "BCK (lógica afín positiva)", en: "BCK (positive affine logic)" }
+sources:
+  - { ref: Res99, where: "Tabla 2.4, p. 40; Defs. 2.20-2.37, Tablas 2.2 y 2.3, pp. 22-38" }
+language:
+  connectives: [imp, bn_lpm, bn_fuse, and, or]
+  constants: [bn_t, top, bot]
+  struct_ops: [bn_zero, bn_semi]
+  display: { imp: "→" }
+sequent: { format: struct, holes: true, right_formula: true }
+include: [bunch-ops, bunch-s-B, bunch-s-C, bunch-s-K]
+switches: { identity: "on", cut: "off" }
+search: { strategy: none }
+semantics:
+  kind: ternary
+  structural: { seq: bn_semi, unit: bn_zero }
+  connectives: { imp: imp, lpm: bn_lpm, fuse: bn_fuse, and: and, or: or, t: bn_t, top: top, bot: bot }
+  sound_only: true
+  semantic_source: { ref: Res99, where: "Teor. 11.20 (solidez); Defs. 11.5, 11.9 y 11.17" }
+scope:
+  es: "Deducción natural de consecuciones con bunches (Res99 cap. 2, Tabla 2.4). Sin búsqueda de pruebas: verifica derivaciones dadas; la no derivabilidad se certifica por marcos ternarios (solidez, Teor. 11.20), nunca la validez."
+  en: "Natural deduction of consecutions on bunches (Res99 ch. 2, Table 2.4). No proof search: it checks given derivations; non-derivability is certified by ternary frames (soundness, Thm. 11.20), never validity."
+  fragment: true
+  omitted: ["negación y modalidades (cap. 3 de Res99)", "Cut como regla: es admisible (Teor. 2.38), no se declara", "búsqueda de pruebas: ninguna (deducción natural sin propiedad de subfórmula); solo se verifican derivaciones dadas"]
+tags: [substructural, bunch, tanda5]
+---
+cqent: 1
+kind: logic
+id: bn-j
+name: { es: "J (lógica intuicionista, BCWK)", en: "J (intuitionistic logic, BCWK)" }
+sources:
+  - { ref: Res99, where: "Tabla 2.4, p. 40 (p. 41); Defs. 2.20-2.37, Tablas 2.2 y 2.3, pp. 22-38" }
+language:
+  connectives: [imp, bn_lpm, bn_fuse, and, or]
+  constants: [bn_t, top, bot]
+  struct_ops: [bn_zero, bn_semi]
+  display: { imp: "→" }
+sequent: { format: struct, holes: true, right_formula: true }
+include: [bunch-ops, bunch-s-B, bunch-s-C, bunch-s-W, bunch-s-K]
+switches: { identity: "on", cut: "off" }
+search: { strategy: none }
+semantics:
+  kind: ternary
+  structural: { seq: bn_semi, unit: bn_zero }
+  connectives: { imp: imp, lpm: bn_lpm, fuse: bn_fuse, and: and, or: or, t: bn_t, top: top, bot: bot }
+  sound_only: true
+  semantic_source: { ref: Res99, where: "Teor. 11.20 (solidez); Defs. 11.5, 11.9 y 11.17" }
+scope:
+  es: "Deducción natural de consecuciones con bunches (Res99 cap. 2, Tabla 2.4). Sin búsqueda de pruebas: verifica derivaciones dadas; la no derivabilidad se certifica por marcos ternarios (solidez, Teor. 11.20), nunca la validez. La regla CI no está en la Tabla 2.4 para esta lógica: A ⇒ (A→B)→B no se deriva (marco ternario LZ, Teor. 11.20; ficha marcos-ternarios §7.3); con CI sí (variante definida en el test, no registrada). La negación ∼A := A→⊥ no se declara como abreviatura."
+  en: "Natural deduction of consecutions on bunches (Res99 ch. 2, Table 2.4). No proof search: it checks given derivations; non-derivability is certified by ternary frames (soundness, Thm. 11.20), never validity. The rule CI is not in Table 2.4 for this logic: A ⇒ (A→B)→B is not derivable (ternary frame LZ, Thm. 11.20; ficha marcos-ternarios §7.3); with CI it is (variant defined in the test, not registered). The negation ∼A := A→⊥ is not declared as an abbreviation."
+  fragment: true
+  omitted: ["negación y modalidades (cap. 3 de Res99)", "Cut como regla: es admisible (Teor. 2.38), no se declara", "búsqueda de pruebas: ninguna (deducción natural sin propiedad de subfórmula); solo se verifican derivaciones dadas"]
+tags: [substructural, bunch, tanda5]
+---
+cqent: 1
+kind: logic
+id: bn-min
+name: { es: "Lógica mínima de Johansson (BCWK[∧,∨,→])", en: "Johansson's minimal logic (BCWK[∧,∨,→])" }
+sources:
+  - { ref: Res99, where: "Tabla 2.4, p. 40 (p. 41); Defs. 2.20-2.37, Tablas 2.2 y 2.3, pp. 22-38" }
+language:
+  connectives: [and, or, imp]
+  constants: []
+  struct_ops: [bn_zero, bn_semi]
+  display: { imp: "→" }
+sequent: { format: struct, holes: true, right_formula: true }
+include: [bunch-ops, bunch-s-B, bunch-s-C, bunch-s-W, bunch-s-K]
+switches: { identity: "on", cut: "off" }
+search: { strategy: none }
+semantics:
+  kind: ternary
+  structural: { seq: bn_semi, unit: bn_zero }
+  connectives: { imp: imp, and: and, or: or }
+  sound_only: true
+  semantic_source: { ref: Res99, where: "Teor. 11.20 (solidez); Defs. 11.5, 11.9 y 11.17" }
+scope:
+  es: "Deducción natural de consecuciones con bunches (Res99 cap. 2, Tabla 2.4). Sin búsqueda de pruebas: verifica derivaciones dadas; la no derivabilidad se certifica por marcos ternarios (solidez, Teor. 11.20), nunca la validez."
+  en: "Natural deduction of consecutions on bunches (Res99 ch. 2, Table 2.4). No proof search: it checks given derivations; non-derivability is certified by ternary frames (soundness, Thm. 11.20), never validity."
+  fragment: true
+  omitted: ["negación y modalidades (cap. 3 de Res99)", "Cut como regla: es admisible (Teor. 2.38), no se declara", "búsqueda de pruebas: ninguna (deducción natural sin propiedad de subfórmula); solo se verifican derivaciones dadas"]
+tags: [substructural, bunch, tanda5]

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Three-valued Lukasiewicz: and = min, or = max, neg = 1-x, a -> b = min(1, 1-a+b),
+# tensor = max(0, a+b-1) (strong conjunction), par = min(1, a+b) (strong disjunction).
+# aimp = max(1-a, b): the additive conditional of [TB25 Def. 5.3.1] (imp is the arrow of Lukasiewicz).
+# Units: one = 1 (unit of tensor), bot = 0 (unit of par), top = 1, zero = 0.
+cqent: 1
+kind: matrix
+id: l3
+name: "Lukasiewicz three-valued"
+domain: ["0", "½", "1"]
+constants: { top: 2, bot: 0, half: 1, one: 2, zero: 0 }
+ops:
+  neg: [2, 1, 0]
+  and: [[0, 0, 0], [0, 1, 1], [0, 1, 2]]
+  or: [[0, 1, 2], [1, 1, 2], [2, 2, 2]]
+  imp: [[2, 2, 2], [1, 2, 2], [0, 1, 2]]
+  aimp: [[2, 2, 2], [1, 1, 2], [0, 1, 2]]
+  tensor: [[0, 0, 0], [0, 0, 1], [0, 1, 2]]
+  par: [[0, 1, 2], [1, 2, 2], [2, 2, 2]]
+source: { ref: Pao02, where: "p. 57" }

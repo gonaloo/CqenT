@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The four values of FDE (as logics/matrices/fde.yaml) with the atoms restricted: the reflexive tetravaluations of
+# Fre22 Def. 4 (p. 1464) take no `B` (the atoms are N, F, T and the compounds never reach B) and the transitive ones
+# take no `N`. The value of a formula is determined by its atoms, so restricting the atoms restricts every formula.
+cqent: 1
+kind: matrix
+id: fde-r
+name: "FDE, reflexive tetravaluations (no B)"
+domain: ["N", "F", "T", "B"]
+ops:
+  neg: [0, 2, 1, 3]
+  and: [[0, 1, 0, 1], [1, 1, 1, 1], [0, 1, 2, 3], [1, 1, 3, 3]]
+  or: [[0, 0, 2, 2], [0, 1, 2, 3], [2, 2, 2, 2], [2, 3, 2, 3]]
+atom_values: ["N", "F", "T"]
+source: { ref: Fre22, where: "Defs. 3-4, p. 1464" }
+---
+cqent: 1
+kind: matrix
+id: fde-t
+name: "FDE, transitive tetravaluations (no N)"
+domain: ["N", "F", "T", "B"]
+ops:
+  neg: [0, 2, 1, 3]
+  and: [[0, 1, 0, 1], [1, 1, 1, 1], [0, 1, 2, 3], [1, 1, 3, 3]]
+  or: [[0, 0, 2, 2], [0, 1, 2, 3], [2, 2, 2, 2], [2, 3, 2, 3]]
+atom_values: ["F", "T", "B"]
+source: { ref: Fre22, where: "Defs. 3-4, p. 1464" }

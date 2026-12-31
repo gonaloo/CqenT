@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# First-order G3c and G3i [NvP01 ch. 4, p. 67; propositional part pp. 28 and 49]. No structural
+# rules (weakening, contraction and Cut are admissible). Formula metavariables are C, D, E and A, B
+# (P, Q, R are predicates). Negation is not primitive: not A is A > bot [NvP01 cap. 4].
+# L-forall and R-exists (G3c) and L-forall, L-implication (G3i) repeat their principal formula.
+cqent: 1
+kind: ruleset
+id: fo-g3c
+format: two-sided
+context_compat: [multiset, set]
+rules:
+  - { id: ax, role: axiom, label: { unicode: "Ax", latex: "\\mathrm{Ax}" },
+      conclusion: "C, Γ ⇒ Δ, C", when: ["is(C, atomic)"], source: { ref: NvP01, where: "p. 67" } }
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "L⊥", latex: "L\\bot" },
+      conclusion: "⊥, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 67" } }
+  - { id: and_L, connective: and, role: operational, invertible: true, label: { unicode: "L∧", latex: "L\\wedge" },
+      premises: ["A, B, Γ ⇒ Δ"], conclusion: "A ∧ B, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 49" } }
+  - { id: and_R, connective: and, role: operational, invertible: true, label: { unicode: "R∧", latex: "R\\wedge" },
+      premises: ["Γ ⇒ Δ, A", "Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ∧ B", source: { ref: NvP01, where: "p. 49" } }
+  - { id: or_L, connective: or, role: operational, invertible: true, label: { unicode: "L∨", latex: "L\\vee" },
+      premises: ["A, Γ ⇒ Δ", "B, Γ ⇒ Δ"], conclusion: "A ∨ B, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 49" } }
+  - { id: or_R, connective: or, role: operational, invertible: true, label: { unicode: "R∨", latex: "R\\vee" },
+      premises: ["Γ ⇒ Δ, A, B"], conclusion: "Γ ⇒ Δ, A ∨ B", source: { ref: NvP01, where: "p. 49" } }
+  - { id: imp_L, connective: imp, role: operational, invertible: true, label: { unicode: "L⊃", latex: "L\\supset" },
+      premises: ["Γ ⇒ Δ, A", "B, Γ ⇒ Δ"], conclusion: "A ⊃ B, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 49" } }
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "R⊃", latex: "R\\supset" },
+      premises: ["A, Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ⊃ B", source: { ref: NvP01, where: "p. 49" } }
+  - { id: forall_L, connective: forall, role: operational, label: { unicode: "L∀", latex: "L\\forall" },
+      premises: ["A[t/x], ∀x A, Γ ⇒ Δ"], conclusion: "∀x A, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 67" } }
+  - { id: forall_R, connective: forall, role: operational, invertible: true, label: { unicode: "R∀", latex: "R\\forall" },
+      premises: ["Γ ⇒ Δ, A[y/x]"], conclusion: "Γ ⇒ Δ, ∀x A", when: ["fresh(y)"], source: { ref: NvP01, where: "p. 67; Lemma 4.2.8" } }
+  - { id: exists_L, connective: exists, role: operational, invertible: true, label: { unicode: "L∃", latex: "L\\exists" },
+      premises: ["A[y/x], Γ ⇒ Δ"], conclusion: "∃x A, Γ ⇒ Δ", when: ["fresh(y)"], source: { ref: NvP01, where: "p. 67; Lemma 4.2.8" } }
+  - { id: exists_R, connective: exists, role: operational, label: { unicode: "R∃", latex: "R\\exists" },
+      premises: ["Γ ⇒ Δ, ∃x A, A[t/x]"], conclusion: "Γ ⇒ Δ, ∃x A", source: { ref: NvP01, where: "p. 67" } }
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G3i: single succedent (the succedent C of the sources), R-exists does not repeat.
+cqent: 1
+kind: ruleset
+id: fo-g3i
+format: two-sided
+context_compat: [multiset, set]
+rules:
+  - { id: ax, role: axiom, label: { unicode: "Ax", latex: "\\mathrm{Ax}" },
+      conclusion: "C, Γ ⇒ C", when: ["is(C, atomic)"], source: { ref: NvP01, where: "p. 67" } }
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "L⊥", latex: "L\\bot" },
+      conclusion: "⊥, Γ ⇒ C", source: { ref: NvP01, where: "p. 67" } }
+  - { id: and_L, connective: and, role: operational, invertible: true, label: { unicode: "L∧", latex: "L\\wedge" },
+      premises: ["A, B, Γ ⇒ C"], conclusion: "A ∧ B, Γ ⇒ C", source: { ref: NvP01, where: "p. 28" } }
+  - { id: and_R, connective: and, role: operational, invertible: true, label: { unicode: "R∧", latex: "R\\wedge" },
+      premises: ["Γ ⇒ A", "Γ ⇒ B"], conclusion: "Γ ⇒ A ∧ B", source: { ref: NvP01, where: "p. 28" } }
+  - { id: or_L, connective: or, role: operational, invertible: true, label: { unicode: "L∨", latex: "L\\vee" },
+      premises: ["A, Γ ⇒ C", "B, Γ ⇒ C"], conclusion: "A ∨ B, Γ ⇒ C", source: { ref: NvP01, where: "p. 28" } }
+  - { id: or_R1, connective: or, role: operational, label: { unicode: "R∨₁", latex: "R\\vee_1" },
+      premises: ["Γ ⇒ A"], conclusion: "Γ ⇒ A ∨ B", source: { ref: NvP01, where: "p. 28" } }
+  - { id: or_R2, connective: or, role: operational, label: { unicode: "R∨₂", latex: "R\\vee_2" },
+      premises: ["Γ ⇒ B"], conclusion: "Γ ⇒ A ∨ B", source: { ref: NvP01, where: "p. 28" } }
+  - { id: imp_L, connective: imp, role: operational, label: { unicode: "L⊃", latex: "L\\supset" },
+      premises: ["A ⊃ B, Γ ⇒ A", "B, Γ ⇒ C"], conclusion: "A ⊃ B, Γ ⇒ C", source: { ref: NvP01, where: "p. 28" } }
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "R⊃", latex: "R\\supset" },
+      premises: ["A, Γ ⇒ B"], conclusion: "Γ ⇒ A ⊃ B", source: { ref: NvP01, where: "p. 28" } }
+  - { id: forall_L, connective: forall, role: operational, label: { unicode: "L∀", latex: "L\\forall" },
+      premises: ["A[t/x], ∀x A, Γ ⇒ C"], conclusion: "∀x A, Γ ⇒ C", source: { ref: NvP01, where: "p. 67" } }
+  - { id: forall_R, connective: forall, role: operational, invertible: true, label: { unicode: "R∀", latex: "R\\forall" },
+      premises: ["Γ ⇒ A[y/x]"], conclusion: "Γ ⇒ ∀x A", when: ["fresh(y)"], source: { ref: NvP01, where: "p. 67" } }
+  - { id: exists_L, connective: exists, role: operational, invertible: true, label: { unicode: "L∃", latex: "L\\exists" },
+      premises: ["A[y/x], Γ ⇒ C"], conclusion: "∃x A, Γ ⇒ C", when: ["fresh(y)"], source: { ref: NvP01, where: "p. 67; Lemma 4.2.3" } }
+  - { id: exists_R, connective: exists, role: operational, label: { unicode: "R∃", latex: "R\\exists" },
+      premises: ["Γ ⇒ A[t/x]"], conclusion: "Γ ⇒ ∃x A", source: { ref: NvP01, where: "p. 67" } }

@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: lk
+name: { es: "LK (Gentzen)", en: "LK (Gentzen)" }
+sources:
+  - { ref: Pao02, where: "Def. 1.3, pp. 6-7" }
+  - { ref: NvP01, where: "p. 29 (bot and top with context)" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot]
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s, gentzen-2s]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "on"
+  weakening_right: "on"
+  contraction_left: "on"
+  contraction_right: "on"
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "⊥L", latex: "\\bot L" },
+      conclusion: "⊥, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 29" } }
+  - { id: top_R, role: axiom, connective: top, label: { unicode: "⊤R", latex: "\\top R" },
+      conclusion: "Γ ⇒ Δ, ⊤", source: { ref: NvP01, where: "p. 29" } }
+admissible:
+  - { rule: cut_split, source: { ref: Pao02, where: "ch. 3 sec. 1.1 (Hauptsatz)" } }
+equivalent_to:
+  - { logic: g3cp, source: { ref: NvP01, where: "ch. 3; Thms. 3.3.5-3.3.6" } }
+bridges:
+  - { translation: girard-lk-cll, target: cll, source: { ref: TB25, where: "Defs. 5.2.6-5.2.8, p. 155" } }
+semantics:
+  kind: standard
+  matrix: cl2
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+search: { strategy: backward, complete: false, contraction_budget: 2, depth: 40 }
+latex: { macros: { "\\LK": "\\mathsf{LK}" } }
+tags: [classical, stage1]

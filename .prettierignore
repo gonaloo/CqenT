@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+Fuentes
+docs
+LICENSE
+logics/dist
+src-tauri/target
+pnpm-lock.yaml

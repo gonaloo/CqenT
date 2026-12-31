@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The classical two-valued matrix with the biconditional of the display calculi of Wansing (P5.3b).
+# Tables are indexed by domain position, first argument outermost.
+cqent: 1
+kind: matrix
+id: cl2-equiv
+name: "Classical two-valued, with the biconditional"
+domain: ["0", "1"]
+constants: { top: 1, bot: 0 }
+ops:
+  neg: [1, 0]
+  and: [[0, 0], [0, 1]]
+  or: [[0, 1], [1, 1]]
+  imp: [[1, 1], [0, 1]]
+  dsp_equiv: [[1, 0], [0, 1]]
+source: { ref: Wan98, where: "ch. 3, Table II, p. 38 (the connectives of CPL); NvP01 Def. 3.3.1, p. 58 for the others" }

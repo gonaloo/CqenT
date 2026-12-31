@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The eleven elimination rules of LK^{-c}_{+E} [TB25 Def. 3.2.3, p. 62]: the inverses of the introduction rules of LK
+# (the ones of ¬, ∧, ∨ and, for ⊃, of the additive form of ⊃L). They add formulas going backwards, so they carry
+# `search: false`: the backward search is the one of the calculus without them, and what they derive is decided
+# by `rule_derivability` (V31, V32). Ids and labels are the project's; TB25 names them L¬E, R¬E, ... Context
+# variables Γ, Δ are multisets (TB25 Def. 2.1.1); the rules have one premise, so there is no context to split.
+cqent: 1
+kind: ruleset
+id: elimination-2s
+format: two-sided
+context_compat: [multiset, set]
+rules:
+  - { id: neg_L_e, connective: neg, role: operational, search: false, label: { unicode: "¬L-E", latex: "\\neg L\\text{-}E" },
+      premises: ["Γ, ¬A ⇒ Δ"], conclusion: "Γ ⇒ A, Δ", source: { ref: TB25, where: "Def. 3.2.3, p. 62" } }
+  - { id: neg_R_e, connective: neg, role: operational, search: false, label: { unicode: "¬R-E", latex: "\\neg R\\text{-}E" },
+      premises: ["Γ ⇒ ¬A, Δ"], conclusion: "Γ, A ⇒ Δ", source: { ref: TB25, where: "Def. 3.2.3, p. 62" } }
+  - { id: and_L_e, connective: and, role: operational, search: false, label: { unicode: "∧L-E", latex: "\\wedge L\\text{-}E" },
+      premises: ["Γ, A ∧ B ⇒ Δ"], conclusion: "Γ, A, B ⇒ Δ", source: { ref: TB25, where: "Def. 3.2.3, p. 62" } }
+  - { id: and_R_e1, connective: and, role: operational, search: false, label: { unicode: "∧R-E₁", latex: "\\wedge R\\text{-}E_1" },
+      premises: ["Γ ⇒ A ∧ B, Δ"], conclusion: "Γ ⇒ A, Δ", source: { ref: TB25, where: "Def. 3.2.3, p. 62" } }
+  - { id: and_R_e2, connective: and, role: operational, search: false, label: { unicode: "∧R-E₂", latex: "\\wedge R\\text{-}E_2" },
+      premises: ["Γ ⇒ A ∧ B, Δ"], conclusion: "Γ ⇒ B, Δ", source: { ref: TB25, where: "Def. 3.2.3, p. 62" } }
+  - { id: or_L_e1, connective: or, role: operational, search: false, label: { unicode: "∨L-E₁", latex: "\\vee L\\text{-}E_1" },
+      premises: ["Γ, A ∨ B ⇒ Δ"], conclusion: "Γ, A ⇒ Δ", source: { ref: TB25, where: "Def. 3.2.3, p. 62" } }
+  - { id: or_L_e2, connective: or, role: operational, search: false, label: { unicode: "∨L-E₂", latex: "\\vee L\\text{-}E_2" },
+      premises: ["Γ, A ∨ B ⇒ Δ"], conclusion: "Γ, B ⇒ Δ", source: { ref: TB25, where: "Def. 3.2.3, p. 62" } }
+  - { id: or_R_e, connective: or, role: operational, search: false, label: { unicode: "∨R-E", latex: "\\vee R\\text{-}E" },
+      premises: ["Γ ⇒ A ∨ B, Δ"], conclusion: "Γ ⇒ A, B, Δ", source: { ref: TB25, where: "Def. 3.2.3, p. 62" } }
+  - { id: imp_L_e1, connective: imp, role: operational, search: false, label: { unicode: "⊃L-E₁", latex: "\\supset L\\text{-}E_1" },
+      premises: ["Γ, A ⊃ B ⇒ Δ"], conclusion: "Γ ⇒ A, Δ", source: { ref: TB25, where: "Def. 3.2.3, p. 62" } }
+  - { id: imp_L_e2, connective: imp, role: operational, search: false, label: { unicode: "⊃L-E₂", latex: "\\supset L\\text{-}E_2" },
+      premises: ["Γ, A ⊃ B ⇒ Δ"], conclusion: "Γ, B ⇒ Δ", source: { ref: TB25, where: "Def. 3.2.3, p. 62" } }
+  - { id: imp_R_e, connective: imp, role: operational, search: false, label: { unicode: "⊃R-E", latex: "\\supset R\\text{-}E" },
+      premises: ["Γ ⇒ A ⊃ B, Δ"], conclusion: "Γ, A ⇒ B, Δ", source: { ref: TB25, where: "Def. 3.2.3, p. 62" } }

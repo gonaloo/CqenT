@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Modus ponens of the Hilbert systems that define only the set of theorems (V22): the sequent
+# format is `⊢ A` (empty left side, one formula on the right; max_left: 0, min_right: 1,
+# max_right: 1, arrow ⊢). The variable A is not in the
+# conclusion, as in Cut: the kernel checks the substitution; the search never uses the rule.
+cqent: 1
+kind: ruleset
+id: hilbert-mp
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: MP, role: operational, connective: imp, label: { unicode: "MP", latex: "\\mathrm{MP}" },
+      premises: ["⊢ A", "⊢ A → B"], conclusion: "⊢ B",
+      source: { ref: DR02, where: "sec. 1.3, p. 7 (modus ponens)" } }

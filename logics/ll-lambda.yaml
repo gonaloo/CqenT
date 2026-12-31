@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# LLΛ: LL plus the empty sequent as an axiom [Pao02 Def. 2.8, p. 49]. Paoli's 0 (neutral element of the par)
+# is the project's ⊥ (D6, Girard's notation), so Prop. 2.6 reads ⇒ ⊥, 1 ⇒ ⊥, ⇒ ⊥ ∧ ¬⊥ and ⇒ ⊥ ⊗ ¬⊥.
+cqent: 1
+kind: logic
+id: ll-lambda
+extends: ll
+name: { es: "LLΛ (LL con el secuente vacío como axioma)", en: "LLΛ (LL with the empty sequent as an axiom)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.8, p. 49; Prop. 2.6" }
+rules:
+  - { id: empty_ax, role: axiom, label: { unicode: "Λ", latex: "\\Lambda" }, conclusion: "⇒",
+      source: { ref: Pao02, where: "Def. 2.8, p. 49" } }
+# The fold reading of LL is not sound here: LLΛ derives the empty sequent.
+semantics: { kind: none }
+search:
+  complete: false
+  incomplete_source: "Cut admissibility for LLΛ is not stated in the sources read (Pao02 p. 49); the search is bounded to Cut-free derivations"
+latex: { macros: { "\\LLL": "\\mathsf{LL}\\Lambda" } }
+tags: [substructural, linear, tanda1]

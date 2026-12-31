@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The rules of G3SK [CTL22 Table 1; PD23 Def. 8.1.1], shared by G3SK, G3SK with the constant ½ and
+# G3SKω (see logics/g3sk.yaml). `x` is a label variable (s or t) and `~x` its bar.
+cqent: 1
+kind: ruleset
+id: g3sk-rules
+format: labelled
+context_compat: [multiset]
+rules:
+  - { id: init_same, role: axiom, label: { unicode: "Init", latex: "\\mathrm{Init}" },
+      conclusion: "x:P, Γ ⇒ Δ, x:P", when: ["atom(P)"], source: { ref: CTL22, where: "Table 1" } }
+  - { id: init_st, role: axiom, label: { unicode: "Init(st)", latex: "\\mathrm{Init}_{st}" },
+      conclusion: "s:P, Γ ⇒ Δ, t:P", when: ["atom(P)"], source: { ref: CTL22, where: "Table 1" } }
+  - { id: bot_L, connective: bot, role: axiom, label: { unicode: "⊥L", latex: "\\bot L" },
+      conclusion: "x:⊥, Γ ⇒ Δ", source: { ref: CTL22, where: "Table 1" } }
+  - { id: top_R, connective: top, role: axiom, label: { unicode: "⊤R", latex: "\\top R" },
+      conclusion: "Γ ⇒ Δ, x:⊤", source: { ref: CTL22, where: "Table 1" } }
+  - { id: neg_L, connective: neg, role: operational, invertible: true, label: { unicode: "¬L", latex: "\\neg L" },
+      premises: ["Γ ⇒ Δ, ~x:A"], conclusion: "x:¬A, Γ ⇒ Δ", source: { ref: CTL22, where: "Table 1" } }
+  - { id: neg_R, connective: neg, role: operational, invertible: true, label: { unicode: "¬R", latex: "\\neg R" },
+      premises: ["~x:A, Γ ⇒ Δ"], conclusion: "Γ ⇒ Δ, x:¬A", source: { ref: CTL22, where: "Table 1" } }
+  - { id: and_L, connective: and, role: operational, invertible: true, label: { unicode: "∧L", latex: "\\wedge L" },
+      premises: ["x:A, x:B, Γ ⇒ Δ"], conclusion: "x:(A ∧ B), Γ ⇒ Δ", source: { ref: CTL22, where: "Table 1" } }
+  - { id: and_R, connective: and, role: operational, invertible: true, label: { unicode: "∧R", latex: "\\wedge R" },
+      premises: ["Γ ⇒ x:A, Δ", "Γ ⇒ x:B, Δ"], conclusion: "Γ ⇒ x:(A ∧ B), Δ", source: { ref: CTL22, where: "Table 1" } }
+  - { id: or_L, connective: or, role: operational, invertible: true, label: { unicode: "∨L", latex: "\\vee L" },
+      premises: ["x:A, Γ ⇒ Δ", "x:B, Γ ⇒ Δ"], conclusion: "x:(A ∨ B), Γ ⇒ Δ", source: { ref: CTL22, where: "Table 1" } }
+  - { id: or_R, connective: or, role: operational, invertible: true, label: { unicode: "∨R", latex: "\\vee R" },
+      premises: ["Γ ⇒ x:A, x:B, Δ"], conclusion: "Γ ⇒ x:(A ∨ B), Δ", source: { ref: CTL22, where: "Table 1" } }
+  - { id: imp_L, connective: imp, role: operational, invertible: true, label: { unicode: "⊃L", latex: "\\supset L" },
+      premises: ["Γ ⇒ Δ, ~x:A", "x:B, Γ ⇒ Δ"], conclusion: "x:(A ⊃ B), Γ ⇒ Δ", source: { ref: CTL22, where: "Table 1" } }
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "⊃R", latex: "\\supset R" },
+      premises: ["~x:A, Γ ⇒ Δ, x:B"], conclusion: "Γ ⇒ Δ, x:(A ⊃ B)", source: { ref: CTL22, where: "Table 1" } }

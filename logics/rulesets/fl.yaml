@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The full Lambek calculus FL and its structural extensions FL_σ, σ ⊆ {e, w, c} [Pao02 App. B.2, pp. 277-279].
+# 'fl' is for sequences, 'fl-m' for multisets (FL with exchange: one context variable per side, no
+# splitting). θ is a context variable Θ on the right: at most one formula (the format has max_right 1).
+# Correspondence of constants (by function, Anexo R1): Pao02's 0 (axiom 0 ⇒, rule Γ ⇒ / Γ ⇒ 0) is the id 'bot';
+# Pao02's ⊥ (axiom Γ, ⊥, Δ ⇒ θ) is the id 'zero'. Pao02's • is 'fuse'; A → B is 'under' (A\B of Lambek,
+# displayed →) and B ← A is 'over' (B/A, displayed ←) [reader's doubt D17]. As in every ruleset, the patterns use the
+# glyphs of connectives.yaml (\ and /), not the logic's display.
+cqent: 1
+kind: ruleset
+id: fl
+format: two-sided
+context_compat: [sequence]
+rules:
+  - { id: id, role: axiom, switch: identity, structural: { kind: identity },
+      label: { unicode: "Id", latex: "\\mathrm{Id}" }, conclusion: "A ⇒ A", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: cut_split, role: structural, switch: "cut=split", structural: { kind: cut },
+      label: { unicode: "Cut", latex: "\\mathrm{Cut}" },
+      premises: ["Γ ⇒ A", "Δ, A, Π ⇒ Θ"], conclusion: "Δ, Γ, Π ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: fuse_L, connective: fuse, role: operational, invertible: true, label: { unicode: "•L", latex: "\\bullet L" },
+      premises: ["Γ, A, B, Δ ⇒ Θ"], conclusion: "Γ, A • B, Δ ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: fuse_R, connective: fuse, role: operational, label: { unicode: "•R", latex: "\\bullet R" },
+      premises: ["Γ ⇒ A", "Δ ⇒ B"], conclusion: "Γ, Δ ⇒ A • B", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: under_L, connective: under, role: operational, label: { unicode: "→L", latex: "\\to L" },
+      premises: ["Γ ⇒ A", "Δ, B, Π ⇒ Θ"], conclusion: "Δ, Γ, A \\ B, Π ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: under_R, connective: under, role: operational, invertible: true, label: { unicode: "→R", latex: "\\to R" },
+      premises: ["A, Γ ⇒ B"], conclusion: "Γ ⇒ A \\ B", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: over_L, connective: over, role: operational, label: { unicode: "←L", latex: "\\leftarrow L" },
+      premises: ["Γ ⇒ A", "Δ, B, Π ⇒ Θ"], conclusion: "Δ, B / A, Γ, Π ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: over_R, connective: over, role: operational, invertible: true, label: { unicode: "←R", latex: "\\leftarrow R" },
+      premises: ["Γ, A ⇒ B"], conclusion: "Γ ⇒ B / A", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: and_L1, connective: and, role: operational, label: { unicode: "∧L₁", latex: "\\wedge L_1" },
+      premises: ["Γ, A, Δ ⇒ Θ"], conclusion: "Γ, A ∧ B, Δ ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: and_L2, connective: and, role: operational, label: { unicode: "∧L₂", latex: "\\wedge L_2" },
+      premises: ["Γ, B, Δ ⇒ Θ"], conclusion: "Γ, A ∧ B, Δ ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: and_R, connective: and, role: operational, invertible: true, label: { unicode: "∧R", latex: "\\wedge R" },
+      premises: ["Γ ⇒ A", "Γ ⇒ B"], conclusion: "Γ ⇒ A ∧ B", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: or_L, connective: or, role: operational, invertible: true, label: { unicode: "∨L", latex: "\\vee L" },
+      premises: ["Γ, A, Δ ⇒ Θ", "Γ, B, Δ ⇒ Θ"], conclusion: "Γ, A ∨ B, Δ ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: or_R1, connective: or, role: operational, label: { unicode: "∨R₁", latex: "\\vee R_1" },
+      premises: ["Γ ⇒ A"], conclusion: "Γ ⇒ A ∨ B", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: or_R2, connective: or, role: operational, label: { unicode: "∨R₂", latex: "\\vee R_2" },
+      premises: ["Γ ⇒ B"], conclusion: "Γ ⇒ A ∨ B", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: one_L, connective: one, role: operational, invertible: true, label: { unicode: "1L", latex: "1L" },
+      premises: ["Γ, Δ ⇒ Θ"], conclusion: "Γ, 1, Δ ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: one_R, connective: one, role: axiom, label: { unicode: "1R", latex: "1R" },
+      conclusion: "⇒ 1", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: bot_L, connective: bot, role: axiom, label: { unicode: "0L", latex: "0L" },
+      conclusion: "⊥ ⇒", source: { ref: Pao02, where: "App. B.2, p. 277 (Pao02's 0)" } }
+  - { id: bot_R, connective: bot, role: operational, invertible: true, label: { unicode: "0R", latex: "0R" },
+      premises: ["Γ ⇒"], conclusion: "Γ ⇒ ⊥", source: { ref: Pao02, where: "App. B.2, p. 277 (Pao02's 0)" } }
+  - { id: zero_L, connective: zero, role: axiom, label: { unicode: "⊥L", latex: "\\bot L" },
+      conclusion: "Γ, 0, Δ ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277 (Pao02's ⊥)" } }
+  - { id: top_R, connective: top, role: axiom, label: { unicode: "⊤R", latex: "\\top R" },
+      conclusion: "Γ ⇒ ⊤", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: w1, role: structural, switch: weakening_left, structural: { kind: weakening, slot: left },
+      label: { unicode: "w1", latex: "w_1" }, premises: ["Γ, Δ ⇒ Θ"], conclusion: "Γ, A, Δ ⇒ Θ",
+      source: { ref: Pao02, where: "App. B.2, p. 278" } }
+  - { id: w2, role: structural, switch: weakening_right, structural: { kind: weakening, slot: right },
+      label: { unicode: "w2", latex: "w_2" }, premises: ["Γ ⇒"], conclusion: "Γ ⇒ A",
+      source: { ref: Pao02, where: "App. B.2, p. 278" } }
+  - { id: e, role: structural, switch: "exchange_left=on", structural: { kind: exchange, slot: left },
+      label: { unicode: "e", latex: "e" }, premises: ["Γ, A, B, Δ ⇒ Θ"], conclusion: "Γ, B, A, Δ ⇒ Θ",
+      source: { ref: Pao02, where: "App. B.2, p. 278" } }
+  - { id: c, role: structural, switch: "contraction_left=on", structural: { kind: contraction, slot: left },
+      label: { unicode: "c", latex: "c" }, premises: ["Γ, A, A, Δ ⇒ Θ"], conclusion: "Γ, A, Δ ⇒ Θ",
+      source: { ref: Pao02, where: "App. B.2, p. 278" } }
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# FL with exchange (multisets): see the ruleset 'fl'.
+cqent: 1
+kind: ruleset
+id: fl-m
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: id, role: axiom, switch: identity, structural: { kind: identity },
+      label: { unicode: "Id", latex: "\\mathrm{Id}" }, conclusion: "A ⇒ A", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: cut_split, role: structural, switch: "cut=split", structural: { kind: cut },
+      label: { unicode: "Cut", latex: "\\mathrm{Cut}" },
+      premises: ["Γ ⇒ A", "A, Π ⇒ Θ"], conclusion: "Γ, Π ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: fuse_L, connective: fuse, role: operational, invertible: true, label: { unicode: "•L", latex: "\\bullet L" },
+      premises: ["A, B, Γ ⇒ Θ"], conclusion: "A • B, Γ ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: fuse_R, connective: fuse, role: operational, label: { unicode: "•R", latex: "\\bullet R" },
+      premises: ["Γ ⇒ A", "Δ ⇒ B"], conclusion: "Γ, Δ ⇒ A • B", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: under_L, connective: under, role: operational, label: { unicode: "→L", latex: "\\to L" },
+      premises: ["Γ ⇒ A", "B, Π ⇒ Θ"], conclusion: "Γ, A \\ B, Π ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: under_R, connective: under, role: operational, invertible: true, label: { unicode: "→R", latex: "\\to R" },
+      premises: ["A, Γ ⇒ B"], conclusion: "Γ ⇒ A \\ B", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: over_L, connective: over, role: operational, label: { unicode: "←L", latex: "\\leftarrow L" },
+      premises: ["Γ ⇒ A", "B, Π ⇒ Θ"], conclusion: "B / A, Γ, Π ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: over_R, connective: over, role: operational, invertible: true, label: { unicode: "←R", latex: "\\leftarrow R" },
+      premises: ["Γ, A ⇒ B"], conclusion: "Γ ⇒ B / A", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: and_L1, connective: and, role: operational, label: { unicode: "∧L₁", latex: "\\wedge L_1" },
+      premises: ["A, Γ ⇒ Θ"], conclusion: "A ∧ B, Γ ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: and_L2, connective: and, role: operational, label: { unicode: "∧L₂", latex: "\\wedge L_2" },
+      premises: ["B, Γ ⇒ Θ"], conclusion: "A ∧ B, Γ ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: and_R, connective: and, role: operational, invertible: true, label: { unicode: "∧R", latex: "\\wedge R" },
+      premises: ["Γ ⇒ A", "Γ ⇒ B"], conclusion: "Γ ⇒ A ∧ B", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: or_L, connective: or, role: operational, invertible: true, label: { unicode: "∨L", latex: "\\vee L" },
+      premises: ["A, Γ ⇒ Θ", "B, Γ ⇒ Θ"], conclusion: "A ∨ B, Γ ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: or_R1, connective: or, role: operational, label: { unicode: "∨R₁", latex: "\\vee R_1" },
+      premises: ["Γ ⇒ A"], conclusion: "Γ ⇒ A ∨ B", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: or_R2, connective: or, role: operational, label: { unicode: "∨R₂", latex: "\\vee R_2" },
+      premises: ["Γ ⇒ B"], conclusion: "Γ ⇒ A ∨ B", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: one_L, connective: one, role: operational, invertible: true, label: { unicode: "1L", latex: "1L" },
+      premises: ["Γ ⇒ Θ"], conclusion: "1, Γ ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: one_R, connective: one, role: axiom, label: { unicode: "1R", latex: "1R" },
+      conclusion: "⇒ 1", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: bot_L, connective: bot, role: axiom, label: { unicode: "0L", latex: "0L" },
+      conclusion: "⊥ ⇒", source: { ref: Pao02, where: "App. B.2, p. 277 (Pao02's 0)" } }
+  - { id: bot_R, connective: bot, role: operational, invertible: true, label: { unicode: "0R", latex: "0R" },
+      premises: ["Γ ⇒"], conclusion: "Γ ⇒ ⊥", source: { ref: Pao02, where: "App. B.2, p. 277 (Pao02's 0)" } }
+  - { id: zero_L, connective: zero, role: axiom, label: { unicode: "⊥L", latex: "\\bot L" },
+      conclusion: "0, Γ ⇒ Θ", source: { ref: Pao02, where: "App. B.2, p. 277 (Pao02's ⊥)" } }
+  - { id: top_R, connective: top, role: axiom, label: { unicode: "⊤R", latex: "\\top R" },
+      conclusion: "Γ ⇒ ⊤", source: { ref: Pao02, where: "App. B.2, p. 277" } }
+  - { id: w1, role: structural, switch: weakening_left, structural: { kind: weakening, slot: left },
+      label: { unicode: "w1", latex: "w_1" }, premises: ["Γ ⇒ Θ"], conclusion: "A, Γ ⇒ Θ",
+      source: { ref: Pao02, where: "App. B.2, p. 278" } }
+  - { id: w2, role: structural, switch: weakening_right, structural: { kind: weakening, slot: right },
+      label: { unicode: "w2", latex: "w_2" }, premises: ["Γ ⇒"], conclusion: "Γ ⇒ A",
+      source: { ref: Pao02, where: "App. B.2, p. 278" } }
+  - { id: c, role: structural, switch: "contraction_left=on", structural: { kind: contraction, slot: left },
+      label: { unicode: "c", latex: "c" }, premises: ["A, A, Γ ⇒ Θ"], conclusion: "A, Γ ⇒ Θ",
+      source: { ref: Pao02, where: "App. B.2, p. 278" } }

@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Modal rules of the one-sequent calculi for K, T, K4, S4 and S5 [Wan98 §1.2, pp. 5-6]. Each rule
+# carries lateral contexts (Σ on the left, Θ on the right) that do not pass to the premise: it is
+# the rule of the source with a weakening already applied (R6.2 D4). With Σ and Θ empty it is the
+# printed rule (MOD-17). `□Δ` is a mapped context: all the boxed formulas of that side.
+cqent: 1
+kind: ruleset
+id: modal-rules-k
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: boxK, role: operational, connective: box, label: { unicode: "(⇒□)₁", latex: "(\\Rightarrow\\Box)_1" },
+      premises: ["Δ ⇒ A"], conclusion: "Σ, □Δ ⇒ □A, Θ", source: { ref: Wan98, where: "p. 5, regla (⇒□)₁" } }
+---
+cqent: 1
+kind: ruleset
+id: modal-rules-t
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: boxL, role: operational, connective: box, label: { unicode: "(□⇒)₀", latex: "(\\Box\\Rightarrow)_0" },
+      premises: ["A, Γ ⇒ Δ"], conclusion: "□A, Γ ⇒ Δ", source: { ref: Wan98, where: "p. 5, regla (□⇒)₀" } }
+---
+cqent: 1
+kind: ruleset
+id: modal-rules-k4
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: boxK4, role: operational, connective: box, label: { unicode: "(⇒□)₂", latex: "(\\Rightarrow\\Box)_2" },
+      premises: ["Δ, □Δ ⇒ A"], conclusion: "Σ, □Δ ⇒ □A, Θ", source: { ref: Wan98, where: "p. 5, regla (⇒□)₂" } }
+---
+cqent: 1
+kind: ruleset
+id: modal-rules-s4
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: boxS4, role: operational, connective: box, label: { unicode: "(⇒□)₀", latex: "(\\Rightarrow\\Box)_0" },
+      premises: ["□Δ ⇒ A"], conclusion: "Σ, □Δ ⇒ □A, Θ",
+      source: { ref: Wan98, where: "p. 5, regla (⇒□)₀ con Γ vacío" } }
+---
+cqent: 1
+kind: ruleset
+id: modal-rules-s5
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: boxS5, role: operational, connective: box, label: { unicode: "(⇒□)₀", latex: "(\\Rightarrow\\Box)_0" },
+      premises: ["□Δ ⇒ □Γ, A"], conclusion: "Σ, □Δ ⇒ □Γ, Θ, □A", source: { ref: Wan98, where: "p. 5, regla (⇒□)₀" } }
+---
+cqent: 1
+kind: ruleset
+id: modal-rules-s5d
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: diaR, role: operational, connective: dia, label: { unicode: "(⇒◇)₀", latex: "(\\Rightarrow\\Diamond)_0" },
+      premises: ["Γ ⇒ Δ, A"], conclusion: "Γ ⇒ Δ, ◇A", source: { ref: Wan98, where: "p. 5, regla (⇒◇)₀" } }
+  - { id: diaL, role: operational, connective: dia, label: { unicode: "(◇⇒)₀", latex: "(\\Diamond\\Rightarrow)_0" },
+      premises: ["◇Γ, A ⇒ ◇Δ"], conclusion: "Σ, ◇Γ, ◇A ⇒ ◇Δ, Θ", source: { ref: Wan98, where: "p. 5, regla (◇⇒)₀" } }

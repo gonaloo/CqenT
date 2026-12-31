@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G3cp: classical propositional logic without structural rules (they are admissible),
+# contexts shared, all rules invertible. Negation primitive [NvP01 p. 52]; top is primitive
+# here (NvP01 defines it as bot > bot) so that LK and G3cp share a language.
+cqent: 1
+kind: logic
+id: g3cp
+name: { es: "G3cp (Negri y von Plato)", en: "G3cp (Negri and von Plato)" }
+sources:
+  - { ref: NvP01, where: "ch. 3, p. 49" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot]
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: multiset }
+rules:
+  - { id: ax, role: axiom, label: { unicode: "Ax", latex: "\\mathrm{Ax}" },
+      conclusion: "P, Γ ⇒ Δ, P", when: ["atom(P)"], source: { ref: NvP01, where: "p. 49" } }
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "⊥L", latex: "\\bot L" },
+      conclusion: "⊥, Γ ⇒ Δ" }
+  - { id: top_R, role: axiom, connective: top, label: { unicode: "⊤R", latex: "\\top R" },
+      conclusion: "Γ ⇒ Δ, ⊤" }
+  - { id: neg_L, connective: neg, role: operational, invertible: true, label: { unicode: "¬L", latex: "\\neg L" },
+      premises: ["Γ ⇒ Δ, A"], conclusion: "¬A, Γ ⇒ Δ" }
+  - { id: neg_R, connective: neg, role: operational, invertible: true, label: { unicode: "¬R", latex: "\\neg R" },
+      premises: ["A, Γ ⇒ Δ"], conclusion: "Γ ⇒ Δ, ¬A" }
+  - { id: and_L, connective: and, role: operational, invertible: true, label: { unicode: "∧L", latex: "\\wedge L" },
+      premises: ["A, B, Γ ⇒ Δ"], conclusion: "A ∧ B, Γ ⇒ Δ" }
+  - { id: and_R, connective: and, role: operational, invertible: true, label: { unicode: "∧R", latex: "\\wedge R" },
+      premises: ["Γ ⇒ Δ, A", "Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ∧ B" }
+  - { id: or_L, connective: or, role: operational, invertible: true, label: { unicode: "∨L", latex: "\\vee L" },
+      premises: ["A, Γ ⇒ Δ", "B, Γ ⇒ Δ"], conclusion: "A ∨ B, Γ ⇒ Δ" }
+  - { id: or_R, connective: or, role: operational, invertible: true, label: { unicode: "∨R", latex: "\\vee R" },
+      premises: ["Γ ⇒ Δ, A, B"], conclusion: "Γ ⇒ Δ, A ∨ B" }
+  - { id: imp_L, connective: imp, role: operational, invertible: true, label: { unicode: "⊃L", latex: "\\supset L" },
+      premises: ["Γ ⇒ Δ, A", "B, Γ ⇒ Δ"], conclusion: "A ⊃ B, Γ ⇒ Δ" }
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "⊃R", latex: "\\supset R" },
+      premises: ["A, Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ⊃ B" }
+admissible:
+  - { rule: cut_shared, source: { ref: NvP01, where: "Thm. 3.2.3" } }
+  - { rule: WL, source: { ref: NvP01, where: "Thm. 3.2.1" } }
+  - { rule: CL, source: { ref: NvP01, where: "Thm. 3.2.2" } }
+semantics:
+  kind: standard
+  matrix: cl2
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+search: { strategy: backward, complete: true, complete_source: "NvP01 p. 60 (root-first search terminates)", depth: 200, loop_modulo_contraction: true }
+latex: { macros: { "\\Gcp": "\\mathsf{G3cp}" } }
+tags: [classical, stage1]

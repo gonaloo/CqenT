@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# LCM: LC plus the mingle rules ML and MR [Pao02 Def. 2.16 and p. 62]; LCM derives the same sequents as LA
+# (Prop. 2.20, p. 62).
+cqent: 1
+kind: logic
+id: lcm
+extends: lc
+name: { es: "LC con mingle (LCM)", en: "LC with mingle (LCM)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.16 and p. 62; Prop. 2.20" }
+rules:
+  - { id: ML, role: structural, search: true, structural: { kind: other }, label: { unicode: "ML", latex: "\\mathrm{ML}" },
+      premises: ["A, Γ ⇒ Δ"], conclusion: "A, A, Γ ⇒ Δ", source: { ref: Pao02, where: "Def. 2.16, p. 62" } }
+  - { id: MR, role: structural, search: true, structural: { kind: other }, label: { unicode: "MR", latex: "\\mathrm{MR}" },
+      premises: ["Γ ⇒ Δ, A"], conclusion: "Γ ⇒ Δ, A, A", source: { ref: Pao02, where: "Def. 2.16, p. 62" } }
+latex: { macros: { "\\LCM": "\\mathsf{LCM}" } }
+tags: [substructural, mingle, tanda1]

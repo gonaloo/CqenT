@@ -1,0 +1,147 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The systems of Zardini: IK and IKT [Zar11 pp. 508 and 519], IKW^X [Zar11 Def. 3.18, p. 519], the
+# cut-free ⇒IKT of Def. 4.1 [Zar11 p. 524] and IKT with t and f [Zar19 pp. 183-184]. Notation of the
+# project (D6): his ⊗ is `tensor` (⊗), his ⊕ is `par` (⅋), his → is the multiplicative `imp` (→);
+# in Zar19 the same rules are written &, ∨, ⊃. Every context is a multiset with multiplicity (in
+# Zar11 up to ω; the propositional fragment needs no more). There is NO contraction (his W) and
+# no semantics: the author recognizes that it is missing [Zar11 §5].
+cqent: 1
+kind: logic
+id: ik
+name: { es: "IK (Zardini)", en: "IK (Zardini)" }
+sources:
+  - { ref: Zar11, where: "Defs. 3.1-3.2 and the rules of p. 508" }
+language:
+  connectives: [neg, tensor, par, imp]
+  constants: []
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s, gentzen-2s, linear-2s]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "on"
+  weakening_right: "on"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+admissible:
+  - { rule: cut_split, source: { ref: Zar11, where: "Thm. 4.9, p. 526 (S is eliminable in ⇒IKT; the same argument holds for IK)" } }
+# IK is the fragment of IKT without T: the rules of T cannot apply to a sequent without T, so ikt-s (complete)
+# decides the sequents of IK too.
+equivalent_to:
+  - { logic: ikt-s, source: { ref: Zar11, where: "Thm. 4.9, p. 526 (for the sequents without T)" } }
+search:
+  strategy: backward
+  complete: false
+  depth: 60
+scope:
+  es: "Fragmento proposicional: sin cuantificadores ni reglas ω, sin semántica (Zar11 §5)."
+  en: "Propositional fragment: no quantifiers or ω-rules, no semantics (Zar11 §5)."
+  fragment: true
+  omitted: ["∀, ∃ and the ω-rules (infinite premises)"]
+latex: { macros: { "\\IK": "\\mathsf{IK}" } }
+tags: [substructural, non-contractive, tanda2]
+---
+cqent: 1
+kind: logic
+id: ikt
+extends: ik
+name: { es: "IKT (Zardini)", en: "IKT (Zardini)" }
+sources:
+  - { ref: Zar11, where: "rules of p. 508 and T-L, T-R of p. 519 (IKT^ω)" }
+language:
+  predicates: [tr]
+include: [structural-2s, gentzen-2s, linear-2s, truth-2s]
+# IKT is IK with T-L and T-R, with the structural rules I, K-L, K-R and S as rules [Zar11 p. 508]. By
+# Thm. 4.9 (S is eliminable) the cut-free system ikt-s derives the same sequents: a refutation of
+# ikt-s refutes ikt.
+equivalent_to:
+  - { logic: ikt-s, source: { ref: Zar11, where: "Thm. 4.9, p. 526" } }
+admissible:
+  - { rule: cut_split, source: { ref: Zar11, where: "Thm. 4.9, p. 526" } }
+latex: { macros: { "\\IKT": "\\mathsf{IKT}" } }
+tags: [substructural, non-contractive, truth, tanda2]
+---
+cqent: 1
+kind: logic
+id: ikt-s
+extends: ikt
+name: { es: "⇒IKT (IKT sin Cut, Def. 4.1)", en: "⇒IKT (cut-free IKT, Def. 4.1)" }
+sources:
+  - { ref: Zar11, where: "Def. 4.1, p. 524 (the axiom Γ, φ ⇒ Δ, φ; no K-L, no K-R) and Thm. 4.9, p. 526 (S is eliminable)" }
+switches:
+  identity: "off"
+  cut: "off"
+  weakening_left: "off"
+  weakening_right: "off"
+# The axiom of Def. 4.1: identity with context, for every formula (class `any`, D3); it absorbs K-L and K-R
+rules:
+  - { id: id_ctx, role: axiom, structural: { kind: identity }, label: { unicode: "I", latex: "\\mathrm{I}" },
+      conclusion: "Γ, A ⇒ Δ, A", source: { ref: Zar11, where: "Def. 4.1, p. 524" } }
+equivalent_to:
+  - { logic: ikt, source: { ref: Zar11, where: "Thm. 4.9, p. 526" } }
+admissible: []
+search:
+  strategy: backward
+  complete: true
+  complete_source: "Zar11 Thm. 4.9, p. 526 (S is eliminable): the system without K-L, K-R and S derives what IKT derives. It has no contraction and no weakening, so every rule keeps or shortens the sequent and the loops are cut by the ancestor check"
+  depth: 80
+latex: { macros: { "\\IKTS": "\\mathsf{{\\Rightarrow}IKT}" } }
+tags: [substructural, non-contractive, truth, tanda2]
+---
+cqent: 1
+kind: logic
+id: ikw-all
+extends: ik
+name: { es: "IKW^X con X = todas las fórmulas", en: "IKW^X with X = all formulas" }
+sources:
+  - { ref: Zar11, where: "Def. 3.18, p. 519; Thm. 3.19; Cor. 3.20 (it is classical logic)" }
+# IKW^X: IK plus ⇒ φ → φ ⊗ φ (SPSC) and ⇒ φ ⅋ φ → φ (SBSD) for every φ in X; here X is every formula.
+# IKW^X with X = the atoms and T-atoms has no source (V2) and is not defined.
+rules:
+  - { id: spsc, role: axiom, structural: { kind: other }, label: { unicode: "SPSC", latex: "\\mathrm{SPSC}" },
+      conclusion: "⇒ A → A ⊗ A", source: { ref: Zar11, where: "Def. 3.18, p. 519" } }
+  - { id: sbsd, role: axiom, structural: { kind: other }, label: { unicode: "SBSD", latex: "\\mathrm{SBSD}" },
+      conclusion: "⇒ A ⅋ A → A", source: { ref: Zar11, where: "Def. 3.18, p. 519" } }
+equivalent_to: []
+admissible: []
+latex: { macros: { "\\IKW": "\\mathsf{IKW}" } }
+tags: [substructural, contractive, tanda2]
+---
+cqent: 1
+kind: logic
+id: ikt-tf
+extends: ik
+name: { es: "IKT con t y f (Zardini 2019)", en: "IKT with t and f (Zardini 2019)" }
+sources:
+  - { ref: Zar19, where: "§6, pp. 183-184 (the propositional fragment of IKT^tf, whose source is Zar14)" }
+language:
+  constants: [one, bot]
+  predicates: [tr]
+  display: { imp: "→", one: "t", bot: "f" }
+include: [structural-2s, gentzen-2s, linear-2s, truth-2s]
+# The rules for t and f as they are printed, with empty contexts [Zar19 p. 184]; with K-L and K-R they
+# are the rules with context. t is the unit of ⊗ (1) and f the unit of ⅋ (⊥), the project's reading.
+rules:
+  - { id: one_L, connective: one, role: operational, label: { unicode: "tL", latex: "tL" },
+      premises: ["⇒ Δ"], conclusion: "t ⇒ Δ", source: { ref: Zar19, where: "p. 184" } }
+  - { id: one_R, connective: one, role: axiom, label: { unicode: "tR", latex: "tR" },
+      conclusion: "⇒ t", source: { ref: Zar19, where: "p. 184" } }
+  - { id: bot_L, connective: bot, role: axiom, label: { unicode: "fL", latex: "fL" },
+      conclusion: "f ⇒", source: { ref: Zar19, where: "p. 184" } }
+  - { id: bot_R, connective: bot, role: operational, label: { unicode: "fR", latex: "fR" },
+      premises: ["Γ ⇒"], conclusion: "Γ ⇒ f", source: { ref: Zar19, where: "p. 184" } }
+equivalent_to: []
+admissible:
+  - { rule: cut_split, source: { ref: Zar19, where: "p. 184 (S is eliminable; the proof is in Zar14 p. 365)" } }
+scope:
+  es: "Fragmento proposicional de IKT^tf. Falta Zardini 2014 (IKT^tf completo, eliminación de S con t y f): la eliminación de S con t y f no se verifica aquí."
+  en: "Propositional fragment of IKT^tf. Zardini 2014 (the full IKT^tf, elimination of S with t and f) is missing: the elimination of S with t and f is not checked here."
+  fragment: true
+  omitted: ["∀, ∃ and the ω-rules (infinite premises)"]
+  missing_sources: [Zar14]
+latex: { macros: { "\\IKTtf": "\\mathsf{IKT}^{tf}" } }
+tags: [substructural, non-contractive, truth, tanda2]

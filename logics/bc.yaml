@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The bare calculus BC [Tei21 p. 343, attributed to Rip18]: a calculus with no rule at all for the connectives.
+# The source does not list its structural rules (estabilidad.md, doubt 1); the reading of the project is
+# the one under which the description of the source is true: identity for every formula, weakening, contraction
+# and Cut, with the context of a multiset. It proves exactly the sequents whose two sides share a formula
+# [D]: Cut and contraction preserve sharing, so Cut is admissible and the search without it is complete.
+cqent: 1
+kind: logic
+id: bc
+name: { es: "Cálculo desnudo (BC)", en: "Bare calculus (BC)" }
+sources:
+  - { ref: Tei21, where: "§3, p. 343 (BC, after Rip18); Swap, pp. 343-344" }
+language:
+  connectives: [neg, and, or]
+  constants: []
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "on"
+  weakening_right: "on"
+  contraction_left: "on"
+  contraction_right: "on"
+  exchange_left: implicit
+  exchange_right: implicit
+admissible:
+  - { rule: cut_split, source: { ref: Tei21, where: "p. 343 [D]: Cut preserves the sharing of a formula between the two sides" } }
+search: { strategy: backward, complete: true, complete_source: "[D] from Tei21 p. 343: BC proves exactly the sequents with a formula on both sides, and Cut preserves that property, so the search without Cut is complete", depth: 12 }
+scope:
+  es: "La fuente no dice qué reglas estructurales tiene BC (estabilidad.md, duda 1): se toman identidad general, debilitamiento, contracción y Cut, con las que la descripción de Tei21 (solo se prueban los secuentes con una fórmula en ambos lados) es verdadera. Sin semántica: no es una lógica de matrices. La completitud de la búsqueda sin Cut es del proyecto [D]."
+  en: "The source does not say which structural rules BC has (estabilidad.md, doubt 1): general identity, weakening, contraction and Cut are taken, under which the description of Tei21 (only the sequents with a formula on both sides are proved) is true. No semantics: it is not a matrix logic. The completeness of the Cut-free search is the project's [D]."
+  fragment: true
+  omitted: ["a semantics"]
+tags: [structural, stability, tanda4]

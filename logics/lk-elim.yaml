@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The three calculi of [TB25] with the eleven elimination rules (ruleset `elimination-2s`, Def. 3.2.3 p. 62):
+#   lk-c-e   = LK^{-c}_{+E}       LK without Cut plus elimination (Def. 3.2.3; Thm. 3.3.31)
+#   lk-i-e   = LK^{-i}_{+E}       LK without Identity plus elimination (Def. 4.1.2; Thm. 4.2.16)
+#   lk-i-e-i = LK^{-i}_{+E-I}     LK without Identity and without the introduction rules, plus elimination
+#                                 (Def. 4.1.3; Thm. 4.2.17)
+# The language of TB25 has no constants, so the constants of `lk` (and its two axioms) are left out. The
+# elimination rules have `search: false`: the backward search is the one of the calculus without them (V32), and
+# what they derive is declared by `rule_derivability` towards the semantic logics that exist in the project (V31):
+# `st-lk` / `ts-lk` are ST / TS over the strong Kleene valuations V^SK. The calculus LK^{-c} is `st-lk` and LK^{-i}
+# is `ts-lk` (their rule_derivability towards the Schütte valuations: Thm. 3.3.29 is declared in st-lk; the
+# analogues for LK^{-i} and LK^{-i}_{+E-I} go to TS over V^SSch and V^Sch, which are not registered logics: V2).
+# Cut is eliminable in lk-c-e [TB25 Cor. 3.3.2] but it is NOT a derived rule (Fact 3.3.3, p. 72).
+cqent: 1
+kind: logic
+id: lk-c-e
+extends: st-lk
+name: { es: "LK⁻ᶜ₊ᴇ (LK sin Cut, con eliminaciones)", en: "LK⁻ᶜ₊ᴇ (LK without Cut, with eliminations)" }
+sources:
+  - { ref: TB25, where: "Def. 3.2.3, p. 62; Fact 3.2.2; Cor. 3.3.2, p. 72; Thm. 3.3.31, p. 88" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+include: [structural-2s, gentzen-2s, elimination-2s]
+rule_derivability:
+  semlogic: st-lk
+  notion: local
+  source: { ref: TB25, where: "Thm. 3.3.31, p. 88 (after Dicher and Paoli 2019): derivable in LK^{-c}_{+E} iff locally st-valid in V^SK" }
+scope:
+  es: "Lenguaje de TB25 sin constantes. Las once eliminaciones no entran en la búsqueda (search: false); su derivabilidad se decide por el teorema citado."
+  en: "TB25 language without constants. The eleven eliminations are outside the search (search: false); what they derive is decided by the cited theorem."
+  fragment: false
+tags: [metainferential, elimination, tanda1]
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: lk-i-e
+extends: ts-lk
+name: { es: "LK⁻ⁱ₊ᴇ (LK sin Identidad, con eliminaciones)", en: "LK⁻ⁱ₊ᴇ (LK without Identity, with eliminations)" }
+sources:
+  - { ref: TB25, where: "Def. 4.1.2, p. 106; Fact 4.1.7, p. 110; Thm. 4.2.16, p. 120" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+include: [structural-2s, gentzen-2s, elimination-2s]
+rule_derivability:
+  semlogic: ts-lk
+  notion: local
+  source: { ref: TB25, where: "Thm. 4.2.16, p. 120: derivable in LK^{-i}_{+E} iff locally ts-valid in V^SK" }
+scope:
+  es: "Lenguaje de TB25 sin constantes. Sin Id no hay axiomas: ninguna secuente es demostrable (p. 106); el cálculo solo sirve para metainferencias."
+  en: "TB25 language without constants. Without Id there are no axioms: no sequent is provable (p. 106); the calculus is only of use for metainferences."
+  fragment: false
+tags: [metainferential, elimination, tanda1]
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: lk-i-e-i
+extends: ts-lk
+name: { es: "LK⁻ⁱ₊ᴇ₋ɪ (sin Identidad ni introducciones, con eliminaciones)", en: "LK⁻ⁱ₊ᴇ₋ɪ (without Identity and introductions, with eliminations)" }
+sources:
+  - { ref: TB25, where: "Def. 4.1.3, p. 107; Fact 4.1.7, p. 110; Thm. 4.2.17, p. 121" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+include: [structural-2s, elimination-2s]
+scope:
+  es: "Solo las reglas estructurales (sin Id) y las once eliminaciones. La teoría de metainferencias (Thm. 4.2.17: ts en V^Sch) no se declara con rule_derivability: TS sobre V^Sch no es una lógica registrada."
+  en: "Only the structural rules (without Id) and the eleven eliminations. The metainferential theorem (Thm. 4.2.17: ts in V^Sch) is not declared with rule_derivability: TS over V^Sch is not a registered logic."
+  fragment: false
+  omitted: ["rule_derivability hacia ts sobre V^Sch (Thm. 4.2.17)"]
+tags: [metainferential, elimination, tanda1]

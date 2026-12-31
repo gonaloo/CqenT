@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G3SKω: G3SK with inferences of every level inside the sequents [CTL22 §4-§7; PD23 Def. 8.1.2].
+# An inference object is a formula (level-0 object, labels s and t) or `(Γ ⇒ Δ)` over inference
+# objects; its label is a tree: the pair `x y` of the labels for the premises and the conclusions
+# (decision D22: the label of ST_n is exactly its tree of standards). `(Γ ⇒^{xy} Δ)` is the item
+# with label `xy`. The two rules introduce an inference on the right (R⇒) and on the left (L⇒);
+# both are invertible. `⊨_{xy} Γ ⇒ Δ` iff `x:Γ ⇒ y:Δ` iff `⇒ (Γ ⇒^{xy} Δ)` is derivable [CTL22 Cor. 6, 7].
+# This calculus decides LOCAL validity; the metainferences of the hierarchy `label_from` are
+# translated with the label of the standard of their level (see core/definitions/encodings.ts).
+cqent: 1
+kind: logic
+id: g3sk-omega
+extends: g3sk
+name: { es: "G3SKω (etiquetado con inferencias de todo nivel)", en: "G3SKω (labelled, inferences of every level)" }
+sources:
+  - { ref: CTL22, where: "§7, Thm. 4" }
+  - { ref: PD23, where: "Def. 8.1.2" }
+include: [g3sk-rules]
+rules:
+  - id: arrow_R
+    role: operational
+    invertible: true
+    label: { unicode: "R⇒", latex: "R\\Rightarrow" }
+    premises: ["x:Γ, Θ ⇒ Σ, y:Δ"]
+    conclusion: "Θ ⇒ Σ, (Γ ⇒^{xy} Δ)"
+    source: { ref: CTL22, where: "§7" }
+  - id: arrow_L
+    role: operational
+    invertible: true
+    label: { unicode: "L⇒", latex: "L\\Rightarrow" }
+    premises:
+      - { each: { bind: A, over: Γ }, seq: "Θ ⇒ Σ, x:A" }
+      - { each: { bind: B, over: Δ }, seq: "y:B, Θ ⇒ Σ" }
+    conclusion: "(Γ ⇒^{xy} Δ), Θ ⇒ Σ"
+    source: { ref: CTL22, where: "§7" }
+encode: { from: meta, to: labelled, label_from: st-hierarchy }
+tags: [kleene, calculus, metainferential, labelled]

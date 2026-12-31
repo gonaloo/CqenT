@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+#
+# Fixed data of docs/limitaciones.md and docs/limitations.en.md (read by scripts/limitations.mjs).
+# `ref` points to an annex (R6-R14) or section of the internal plan (not published). Texts are our own words.
+
+# A topic collects logics/ and tests/ files whose name starts with one of its prefixes
+# (the longest prefix wins). The last topic takes what matches nothing.
+topics:
+  - id: substructural
+    es: Lógicas subestructurales, lineales y Lambek
+    en: Substructural, linear and Lambek logics
+    prefixes: [cl, cll, clnw, lambek, lr-impl, fl, la, bc, basic, lambek, substructural, structural, g3c, g3ip, g3lc, g4ip, g0, lc, lk, lnr, lnt, nd, not-and, sugihara, counterparts, elimination, calculi, gentzen]
+  - id: matrices
+    es: Matrices, multivaluadas y paraconsistentes
+    en: Matrices, many-valued and paraconsistent logics
+    prefixes: [3wk, 3sk, k3, kleene, weak-kleene, fde, ln, malinowski, nmatrix, c1, french, matrices, matrix, many, mixed]
+  - id: meta
+    es: Metainferencias
+    en: Metainferences
+    prefixes: [meta, meta-, families, hierarch, g3sk, invalid, anti]
+  - id: truth
+    es: Verdad transparente y paradojas
+    en: Transparent truth and paradoxes
+    prefixes: [truth, zardini, names, paradox, sentence, verdad]
+  - id: hilbert
+    es: Hilbert y deducción natural
+    en: Hilbert systems and natural deduction
+    prefixes: [hilbert]
+  - id: bunches
+    es: Bunches y lógicas relevantes
+    en: Bunches and relevant logics
+    prefixes: [bunch, lr-plus, hst]
+  - id: display-hyper
+    es: Display, hipersecuentes y modales
+    en: Display, hypersequents and modal logics
+    prefixes: [display, hyper, hfle, modal]
+  - id: fo-klm
+    es: Primer orden y KLM
+    en: First order and KLM
+    prefixes: [fo, klm]
+  - id: other
+    es: Otros
+    en: Other
+    prefixes: []
+
+# Left out on purpose, for v1.2 or later.
+postponed:
+  - { topic: substructural, ref: "R7.5, V39", es: "Mapa de inclusión entre lógicas.", en: "Inclusion map between logics." }
+  - { topic: substructural, ref: "R7.5, V39", es: "Modo docente con ejercicios.", en: "Teaching mode with exercises." }
+  - { topic: substructural, ref: "R7.5, V39", es: "Exportación a SVG, `registry.json` como paquete de lógicas publicado y capturas visuales de la interfaz.", en: "SVG export, `registry.json` as a published package of logics and visual screenshots of the interface." }
+  - { topic: substructural, ref: "R7.5, V39", es: "Búsqueda de pruebas en LJ y deducir `complete` en el editor de cálculos propios.", en: "Proof search in LJ and deducing `complete` in the calculus editor." }
+  - { topic: substructural, ref: "R9.2", es: "Filas de resultados «por traducción citada» (V29) en la tabla y el teorema 3 de BRT15 (MET-06-20).", en: "Result rows \"by cited translation\" (V29) in the table and Theorem 3 of BRT15 (MET-06-20)." }
+  - { topic: substructural, ref: "R10.4", es: "Hueco de «contexto de secuentes» en el Constructor: la regla de `fre22-mr` queda escrita de forma fija, con nota en su `scope`.", en: "A \"sequent context\" hole in the Builder: the `fre22-mr` rule stays written in a fixed form, noted in its `scope`." }
+  - { topic: substructural, ref: "R9.3", es: "Contrastar las referencias marcadas «sin verificar» (p. ej. el título de BPS20).", en: "Checking the references marked \"unverified\" (e.g. the title of BPS20)." }
+  - { topic: matrices, ref: "R7.5, V39, D12", es: "Lógicas mixtas con CL como estándar.", en: "Mixed logics with CL as a standard." }
+  - { topic: meta, ref: "R7.5, V39", es: "Cálculos S⁺/S⁻ de nivel 2 o más en la interfaz, y validez absolutamente global de segundo nivel (absGlobal2).", en: "S⁺/S⁻ calculi of level 2 or more in the interface, and absolutely global validity of the second level (absGlobal2)." }
+  - { topic: truth, ref: "R8.2", es: "Dos hechos sobre paradojas (VER-LZ11-04 y VER-KRI75-13) quedan pendientes y se reabren en v1.2.", en: "Two facts about paradoxes (VER-LZ11-04 and VER-KRI75-13) remain pending and will be reopened in v1.2." }
+  - { topic: truth, ref: "V4, V17", es: "La verdad transparente es solo proposicional y no se combina con las lógicas híbridas.", en: "Transparent truth is propositional only and is not combined with hybrid logics." }
+  - { topic: display-hyper, ref: "R11, P5.5", es: "Cálculos de n lados en la interfaz.", en: "n-sided calculi in the interface." }
+  - { topic: display-hyper, ref: "R12.1.3", es: "El rótulo [D] sale del `scope` de cada lógica; todavía no hay una marca por regla.", en: "The [D] label comes from the `scope` of each logic; there is no per-rule mark yet." }
+  - { topic: display-hyper, ref: "R12.2.2", es: "(A⊃ₕB)∨(B⊃ₕA) en DLC: la fuente lo afirma (Wan98, Teor. 11.14) y la búsqueda no lo halló.", en: "(A⊃ₕB)∨(B⊃ₕA) in DLC: the source states it (Wan98, Thm. 11.14) and the search did not find it." }
+  - { topic: display-hyper, ref: "R12.2.3", es: "Las traducciones de hipersecuentes a estructuras de Wan98 (ρ, η, ζ; DSP-44).", en: "Wan98's translations from hypersequents to structures (ρ, η, ζ; DSP-44)." }
+  - { topic: display-hyper, ref: "R6.2, D6, D10, D3", es: "GL3 de Wansing, la presentación de Goré con comunicación y la regla (K⊢WI) de Belnap no se registran.", en: "Wansing's GL3, Goré's presentation with communication and Belnap's rule (K⊢WI) are not registered." }
+  - { topic: fo-klm, ref: "R7.1, 10-11", es: "Cuantificadores en tres lados y los teoremas de Zardini con reglas infinitarias (3.7, 3.10 y 3.12).", en: "Quantifiers in three-sided calculi and Zardini's theorems with infinitary rules (3.7, 3.10 and 3.12)." }
+  - { topic: fo-klm, ref: "R7.1, 8A-4", es: "La regla Loop de KLM solo se genera para k = 2 y k = 3.", en: "KLM's Loop rule is generated only for k = 2 and k = 3." }
+  - { topic: fo-klm, ref: "R7.1, 8B-8", es: "Las propiedades NR, DR y RM de una relación no tienen pantalla en la interfaz.", en: "The properties NR, DR and RM of a relation have no screen in the interface." }
+  - { topic: fo-klm, ref: "R14.4", es: "Los refutadores de primer orden, preferencial y de KLM monótono en el panel semántico del Demostrador.", en: "The first-order, preferential and monotone KLM refuters in the semantic panel of the Prover." }
+  - { topic: fo-klm, ref: "R14.4", es: "La búsqueda de pruebas en `fo-lhj` y `fo-lhk` (hace falta casar reglas con A[t/x]).", en: "Proof search in `fo-lhj` and `fo-lhk` (it needs matching rules against A[t/x])." }
+
+# Not possible with the sources at hand (plan section 3.2, V33).
+no_source:
+  - { topic: truth, ref: "3.2", es: "El sistema IKT^tf completo de Zardini (2014), con LVal y RVal, y la corrección y completitud de NC y VNC^p (Rosenblatt 2017 y 2019).", en: "Zardini's full IKT^tf system (2014), with LVal and RVal, and soundness and completeness of NC and VNC^p (Rosenblatt 2017 and 2019)." }
+  - { topic: matrices, ref: "3.2", es: "Cálculos de Prijatelj para Łₙ con n ≥ 4, completitud de 3WK (Bonzio y Pra Baldi), la matriz de 8 valores de Anderson y Belnap y las LFI completas más allá de mbC.", en: "Prijatelj's calculi for Łₙ with n ≥ 4, completeness of 3WK (Bonzio and Pra Baldi), Anderson and Belnap's 8-valued matrix and full LFIs beyond mbC." }
+  - { topic: matrices, ref: "3.2", es: "Un cálculo de secuentes para FDE.", en: "A sequent calculus for FDE." }
+  - { topic: substructural, ref: "3.2, R7", es: "Los cálculos G1c y G2 de Troelstra y Schwichtenberg, Makinson (2005), las obras previas de Golan y las reglas originales de LK y LJ de Gentzen III.", en: "Troelstra and Schwichtenberg's G1c and G2, Makinson (2005), Golan's earlier works and Gentzen III's original LK and LJ rules." }
+
+# Only documented, not implemented (plan section 3.3, V34).
+doc_only:
+  - { topic: substructural, ref: "3.3", es: "Semánticas no veritativo-funcionales (fases, espacios coherentes, Routley-Meyer, Urquhart y otras), redes de prueba y resolución.", en: "Non truth-functional semantics (phases, coherence spaces, Routley-Meyer, Urquhart and others), proof nets and resolution." }
+  - { topic: truth, ref: "3.3", es: "Yablo infinita, estabilidad por etapas, Cₙ de Gupta y Belnap, el cálculo funcional de Bochvar, Russell y Weyl y la teoría ingenua de conjuntos.", en: "Infinite Yablo, stability by stages, Gupta and Belnap's Cₙ, Bochvar's functional calculus, Russell and Weyl, and naive set theory." }
+  - { topic: meta, ref: "3.3", es: "Metainferencias transfinitas (Scambler) y Golan CM salvo lo que cabe en S±.", en: "Transfinite metainferences (Scambler) and Golan CM except what fits in S±." }
+  - { topic: fo-klm, ref: "3.3", es: "Leitgeb (2005), Gabbay (1985), las reglas especiales de Jebelean y el capítulo de Negri y von Plato sobre pasar de axiomas a reglas.", en: "Leitgeb (2005), Gabbay (1985), Jebelean's special rules and Negri and von Plato's chapter on turning axioms into rules." }
+
+# [D]: our reading or reconstruction, not printed as such in the source (R11.6, Tanda 5).
+derived:
+  - { ref: "R11.6", es: "GLC y GS5 (`hyper-glc`, `hyper-gs5`): las reglas booleanas y estructurales internas se reconstruyen a partir de LJ y LK; la fuente solo imprime las modales, la partición y la comunicación.", en: "GLC and GS5 (`hyper-glc`, `hyper-gs5`): the Boolean and internal structural rules are rebuilt from LJ and LK; the source prints only the modal rules, the partition and the communication rule." }
+  - { ref: "R11.6", es: "LKT: incluir la regla izquierda (□⇒) es lectura nuestra.", en: "LKT: including the left rule (□⇒) is our reading." }
+  - { ref: "R11.6", es: "DLC: identificar la regla (r.3) con la (.3) de la definición de la fuente es lectura nuestra.", en: "DLC: identifying rule (r.3) with (.3) of the source definition is our reading." }
+  - { ref: "R11.3, R11.6", es: "`lr-plus`: la regla `dist_comma` es derivada (no está en la fuente; se sigue de contracción y adelgazamiento). La contracción no se usa en la búsqueda.", en: "`lr-plus`: the rule `dist_comma` is derived (not in the source; it follows from contraction and thinning). Contraction is not used by the search." }
+  - { ref: "R11.6", es: "`dl-lr`: las reglas del tensor `lr_tensor` se leen de la formulación de LR⁺ de Dunn y Restall.", en: "`dl-lr`: the rules of the tensor `lr_tensor` are read off Dunn and Restall's formulation of LR+." }
+
+# Bounds of every refuter (values declared in logics/ and in core/).
+bounds:
+  - { es: "Matrices y metainferencias: hasta 14 átomos distintos en un secuente (se recorren todas las valuaciones).", en: "Matrices and metainferences: up to 14 distinct atoms in a sequent (every valuation is enumerated)." }
+  - { es: "Validez clásica usada para comprobar reglas: hasta 14 átomos.", en: "Classical validity used to check rules: up to 14 atoms." }
+  - { es: "Validez absolutamente global: el conjunto potencia de valuaciones se recorre hasta 2 átomos (y hasta 16 valuaciones con fórmulas no atómicas); por encima se decide como validez local (PD23, hecho 2.2.15).", en: "Absolutely global validity: the powerset of valuations is enumerated up to 2 atoms (and up to 16 valuations with non-atomic formulas); above that it is decided as local validity (PD23, fact 2.2.15)." }
+  - { es: "Puntos fijos de oraciones: hasta 10 nombres (12 en la teoría de la revisión).", en: "Sentence fixed points: up to 10 names (12 in revision theory)." }
+  - { es: "Primer orden: modelos finitos con dominio |D| ≤ 3 y hasta 200 000 estructuras; no hay teorema de completitud, así que sin contramodelo la respuesta es «desconocido» y la búsqueda devuelve «probado» o «desconocido».", en: "First order: finite models with domain |D| ≤ 3 and up to 200,000 structures; there is no completeness theorem, so without a countermodel the answer is \"unknown\" and proof search returns \"proved\" or \"unknown\"." }
+  - { es: "Modales (semántica de Kripke): hasta 3 mundos y 3 átomos.", en: "Modal logics (Kripke semantics): up to 3 worlds and 3 atoms." }
+  - { es: "KLM: las lógicas incluidas (`klm-*`) buscan contramodelos de hasta 4 estados y 4 átomos. El máximo que admite el motor es de 5 estados, pero ninguna lógica incluida lo usa. En C, CL, P y CM la búsqueda nunca dice «válido».", en: "KLM: the included logics (`klm-*`) search for countermodels with up to 4 states and 4 atoms. The engine admits at most 5 states, but no included logic uses that. In C, CL, P and CM the search never says \"valid\"." }
+  - { es: "KLM C y CL (`klm-c`, `klm-cl`): solo refutan con modelos preferenciales y simples (no recorren los acumulativos generales); en lo demás la respuesta es «desconocido».", en: "KLM C and CL (`klm-c`, `klm-cl`): they only refute with preferential and simple models (general cumulative models are not enumerated); otherwise the answer is \"unknown\"." }
+  - { es: "Tabla «¿en qué lógicas vale?»: las lógicas KLM responden con la base K vacía y para secuentes con un antecedente y un consecuente.", en: "\"Where is it valid?\" table: the KLM logics answer with an empty knowledge base K and for sequents with one antecedent and one consequent." }
+  - { es: "Columna BP21 de la tabla: usa validez local, solo en las filas semánticas y hasta 8 átomos.", en: "BP21 column of the table: it uses local validity, on semantic rows only and up to 8 atoms." }
+  - { es: "Marcos ternarios (bunches `bn-*`): en la tabla, hasta 3 puntos, 1500 nodos y 2000 valuaciones; solo refutan y, al agotarse, la respuesta es «desconocido».", en: "Ternary frames (bunches `bn-*`): in the table, up to 3 points, 1500 nodes and 2000 valuations; they only refute and, once exhausted, the answer is \"unknown\"." }

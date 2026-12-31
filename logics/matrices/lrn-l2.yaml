@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# M_l^2: values 0..1, designated {1}; and, or, imp answer the whole class (true or false)
+# of the classical result; neg x = {x-1} for x > 0 and neg 0 = every value.
+cqent: 1
+kind: matrix
+id: lrn-l2
+name: "M_l^2 (Nmatrix of L_l^2)"
+nondeterministic: true
+domain: ["0", "1"]
+ops:
+  neg: [[0, 1], [0]]
+  and: [[[0], [0]], [[0], [1]]]
+  or: [[[0], [1]], [[1], [1]]]
+  imp: [[[1], [1]], [[0], [1]]]
+source: { ref: AL05, where: "Def. 3.12, p. 250" }

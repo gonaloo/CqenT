@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# NJ and NK, propositional natural deduction in sequent-calculus style [NvP01 sec. 1.2, pp. 5-13;
+# Def. 8.1.2, pp. 166-170] (V22): introductions and eliminations on the right, the discharged formula
+# is removed from the context. Verifier and Constructor: the search only uses the introduction
+# rules and never refutes. The conjunction is written & as in the source and ¬A abbreviates A ⊃ ⊥.
+# No `equivalent_to`: the contexts are sets here and the sequent calculi G3ip/G3cp use multisets,
+# so their refutations cannot be transferred without a translation of contexts.
+# NJ and NK of Gentzen 1935 (Abschnitt II) have no text layer in Fuentes/: the source is NvP01.
+cqent: 1
+kind: logic
+id: nj
+name: { es: "NJ (deducción natural intuicionista, estilo de secuentes)", en: "NJ (intuitionistic natural deduction, sequent style)" }
+sources:
+  - { ref: NvP01, where: "sec. 1.2, pp. 5-13 and Def. 8.1.2, pp. 166-170 (natural deduction in sequent-calculus style, after Gentzen 1936)" }
+language:
+  connectives: [and, or, imp, neg]
+  constants: [bot]
+  display: { and: "&" }
+  abbreviations: { neg: { params: [A], body: "A ⊃ ⊥" } }
+sequent: { format: two-sided, context: set, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [nd-nvp-nj]
+search: { strategy: backward, complete: false, incomplete_source: "the elimination rules have a free formula (like Cut): the search uses only the introductions (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor. La tabla de reglas en forma de secuente es lectura del proyecto salvo &I y ∨E (NvP01 p. 10); sin la formulación de eliminaciones generales ni el cálculo con descargas múltiples marcadas."
+  en: "Verifier and Constructor only. The table of rules in sequent form is the project's reading except &I and ∨E (NvP01 p. 10); no general elimination rules and no marked multiple discharges."
+  fragment: true
+  omitted: ["eliminaciones generales (NG)", "árbol con marcas de descarga", "primer orden", "búsqueda de pruebas"]
+tags: [natural-deduction, intuitionistic, stage1]
+---
+cqent: 1
+kind: logic
+id: nk
+name: { es: "NK (deducción natural clásica, estilo de secuentes)", en: "NK (classical natural deduction, sequent style)" }
+sources:
+  - { ref: NvP01, where: "sec. 1.2, p. 12: NJ plus the rule Em of excluded middle" }
+extends: nj
+include: [nd-nvp-nj, nd-nvp-nk]
+tags: [natural-deduction, classical, stage1]

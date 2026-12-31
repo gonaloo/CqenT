@@ -1,0 +1,159 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Logics given by the non-deterministic matrices of Avron and Lev [AL05]: CLuN (Def. 3.5), C_min
+# (Def. 3.7) and L_r^n, L_l^n (Def. 3.12; CLuN is L_r^2). Every valuation of the legal space counts
+# (valuations: legal, V16); the logics are of semantics only: their Gentzen calculi are not in the
+# project (the canonical systems of AL05 are pending).
+cqent: 1
+kind: logic
+id: clun
+name: { es: "CLuN (= L_r², Avron y Lev)", en: "CLuN (= L_r², Avron and Lev)" }
+sources:
+  - { ref: AL05, where: "Def. 3.5, p. 247; footnote 10, p. 250" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: clun
+  standard: { prem: { values: ["t"] }, conc: { values: ["t"] } }
+  valuations: { base: legal }
+scope:
+  es: "Solo semántica: la Nmatriz de CLuN con valuaciones legales."
+  en: "Semantics only: the Nmatrix of CLuN with legal valuations."
+  fragment: false
+tags: [nmatrix, paraconsistent]
+---
+cqent: 1
+kind: logic
+id: cmin
+name: { es: "C_min (Avron y Lev)", en: "C_min (Avron and Lev)" }
+sources:
+  - { ref: AL05, where: "Def. 3.7, p. 248" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: cmin
+  standard: { prem: { values: ["t", "⊤"] }, conc: { values: ["t", "⊤"] } }
+  valuations: { base: legal }
+scope:
+  es: "Solo semántica: Nmatriz de tres valores f, t, ⊤ (⊤ es un valor, no la constante), designados {t, ⊤}."
+  en: "Semantics only: three-valued Nmatrix f, t, ⊤ (⊤ is a value, not the constant), designated {t, ⊤}."
+  fragment: false
+tags: [nmatrix, paraconsistent]
+---
+cqent: 1
+kind: logic
+id: lrn-r3
+name: { es: "L_r³ (Avron y Lev)", en: "L_r³ (Avron and Lev)" }
+sources:
+  - { ref: AL05, where: "Def. 3.12 and Prop. 3.13, p. 250" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: lrn-r3
+  standard: { prem: { values: ["0"] }, conc: { values: ["0"] } }
+  valuations: { base: legal }
+scope:
+  es: "Solo semántica: M_r³ con designado {0}."
+  en: "Semantics only: M_r³ with designated {0}."
+  fragment: false
+tags: [nmatrix, paraconsistent]
+---
+cqent: 1
+kind: logic
+id: lrn-r4
+name: { es: "L_r⁴ (Avron y Lev)", en: "L_r⁴ (Avron and Lev)" }
+sources:
+  - { ref: AL05, where: "Def. 3.12 and Prop. 3.13, p. 250" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: lrn-r4
+  standard: { prem: { values: ["0"] }, conc: { values: ["0"] } }
+  valuations: { base: legal }
+scope:
+  es: "Solo semántica: M_r⁴ con designado {0}."
+  en: "Semantics only: M_r⁴ with designated {0}."
+  fragment: false
+tags: [nmatrix, paraconsistent]
+---
+cqent: 1
+kind: logic
+id: lrn-l2
+name: { es: "L_l² (Avron y Lev)", en: "L_l² (Avron and Lev)" }
+sources:
+  - { ref: AL05, where: "Def. 3.12 and Prop. 3.13, p. 250" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: lrn-l2
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+  valuations: { base: legal }
+scope:
+  es: "Solo semántica: M_l² con designado {1}."
+  en: "Semantics only: M_l² with designated {1}."
+  fragment: false
+tags: [nmatrix, paracomplete]
+---
+cqent: 1
+kind: logic
+id: lrn-l3
+name: { es: "L_l³ (Avron y Lev)", en: "L_l³ (Avron and Lev)" }
+sources:
+  - { ref: AL05, where: "Def. 3.12 and Prop. 3.13, p. 250" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: lrn-l3
+  standard: { prem: { values: ["1", "2"] }, conc: { values: ["1", "2"] } }
+  valuations: { base: legal }
+scope:
+  es: "Solo semántica: M_l³ con designados {1, 2}."
+  en: "Semantics only: M_l³ with designated {1, 2}."
+  fragment: false
+tags: [nmatrix, paracomplete]
+---
+cqent: 1
+kind: logic
+id: lrn-l4
+name: { es: "L_l⁴ (Avron y Lev)", en: "L_l⁴ (Avron and Lev)" }
+sources:
+  - { ref: AL05, where: "Def. 3.12 and Prop. 3.13, p. 250" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: lrn-l4
+  standard: { prem: { values: ["1", "2", "3"] }, conc: { values: ["1", "2", "3"] } }
+  valuations: { base: legal }
+scope:
+  es: "Solo semántica: M_l⁴ con designados {1, 2, 3}."
+  en: "Semantics only: M_l⁴ with designated {1, 2, 3}."
+  fragment: false
+tags: [nmatrix, paracomplete]

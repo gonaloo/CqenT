@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Structural schemas of level 1 [PD23 p. 34; Def. 4.1.3, p. 50] and Meta-Cut_n (Teor. 4.1.8).
+# Contexts are sets. Cut has independent contexts (D16). Meta-Cut_j has level j+1 (annex T0).
+# Entries with the same `group` are aggregated by the structural table (e.g. WL and WR).
+cqent: 1
+kind: schemas
+id: structural-1
+schemas:
+  - { id: identity, group: identity, level: 1, name: { es: "Identidad", en: "Identity" },
+      pattern: "[] ⇒₁ [A ⇒ A]", source: { ref: PD23, where: "p. 34" } }
+  - { id: cut, group: cut, level: 1, name: { es: "Cut", en: "Cut" },
+      pattern: "[Γ ⇒ A, Δ ; A, Σ ⇒ Π] ⇒₁ [Γ, Σ ⇒ Δ, Π]",
+      source: { ref: PD23, where: "p. 34; Def. 4.1.3, p. 50" } }
+  - { id: meta-identity, group: meta-identity, level: 1, name: { es: "Meta-Identidad", en: "Meta-Identity" },
+      pattern: "[π] ⇒₁ [π]", source: { ref: PD23, where: "p. 34" } }
+  - { id: weakening-left, group: weakening, level: 1, name: { es: "Debilitamiento izquierdo", en: "Left weakening" },
+      pattern: "[Γ ⇒ Δ] ⇒₁ [A, Γ ⇒ Δ]", source: { ref: PD23, where: "p. 34" } }
+  - { id: weakening-right, group: weakening, level: 1, name: { es: "Debilitamiento derecho", en: "Right weakening" },
+      pattern: "[Γ ⇒ Δ] ⇒₁ [Γ ⇒ A, Δ]", source: { ref: PD23, where: "p. 34" } }
+  - { id: contraction-left, group: contraction, level: 1, name: { es: "Contracción izquierda", en: "Left contraction" },
+      pattern: "[A, A, Γ ⇒ Δ] ⇒₁ [A, Γ ⇒ Δ]", source: { ref: PD23, where: "p. 34" } }
+  - { id: contraction-right, group: contraction, level: 1, name: { es: "Contracción derecha", en: "Right contraction" },
+      pattern: "[Γ ⇒ A, A, Δ] ⇒₁ [Γ ⇒ A, Δ]", source: { ref: PD23, where: "p. 34" } }
+  - { id: exchange-left, group: exchange, level: 1, name: { es: "Intercambio izquierdo", en: "Left exchange" },
+      pattern: "[Γ, B, A ⇒ Δ] ⇒₁ [Γ, A, B ⇒ Δ]", source: { ref: PD23, where: "p. 34" } }
+  - { id: exchange-right, group: exchange, level: 1, name: { es: "Intercambio derecho", en: "Right exchange" },
+      pattern: "[Γ ⇒ B, A, Δ] ⇒₁ [Γ ⇒ A, B, Δ]", source: { ref: PD23, where: "p. 34" } }
+  # Meta-Cut_j := [P^j1 ; P^j2] ⇒_{j+1} [C^j]; P^{i,k} = (Ξ^{i,k} ⇒ᵢ P^{i-1,k}); C^i likewise.
+  - { id: meta-cut-1, group: meta-cut-1, level: 2, name: { es: "Meta-Cut₁", en: "Meta-Cut₁" },
+      pattern: "[[Ξ1] ⇒₁ [Γ ⇒ A, Δ] ; [Θ1] ⇒₁ [A, Σ ⇒ Π]] ⇒₂ [[Ξ1, Θ1] ⇒₁ [Γ, Σ ⇒ Δ, Π]]",
+      source: { ref: PD23, where: "Def. 4.1.3, p. 50; Teor. 4.1.8, p. 53" } }
+  - { id: meta-cut-2, group: meta-cut-2, level: 3, name: { es: "Meta-Cut₂", en: "Meta-Cut₂" },
+      pattern: "[[Ξ2] ⇒₂ [[Ξ1] ⇒₁ [Γ ⇒ A, Δ]] ; [Θ2] ⇒₂ [[Θ1] ⇒₁ [A, Σ ⇒ Π]]] ⇒₃ [[Ξ2, Θ2] ⇒₂ [[Ξ1, Θ1] ⇒₁ [Γ, Σ ⇒ Δ, Π]]]",
+      source: { ref: PD23, where: "Def. 4.1.3, p. 50; Teor. 4.1.8, p. 53" } }
+  - { id: meta-cut-3, group: meta-cut-3, level: 4, name: { es: "Meta-Cut₃", en: "Meta-Cut₃" },
+      pattern: "[[Ξ3] ⇒₃ [[Ξ2] ⇒₂ [[Ξ1] ⇒₁ [Γ ⇒ A, Δ]]] ; [Θ3] ⇒₃ [[Θ2] ⇒₂ [[Θ1] ⇒₁ [A, Σ ⇒ Π]]]] ⇒₄ [[Ξ3, Θ3] ⇒₃ [[Ξ2, Θ2] ⇒₂ [[Ξ1, Θ1] ⇒₁ [Γ, Σ ⇒ Δ, Π]]]]",
+      source: { ref: PD23, where: "Def. 4.1.3, p. 50; Teor. 4.1.8, p. 53" } }

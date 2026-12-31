@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G3ipm: the multisuccedent calculus of intuitionistic propositional logic (Dragalin); the
+# propositional part of G3im [NvP01 §5.3, p. 108]. It is G3cp except for the implication: L⊃ has the
+# single consequent A in its first premise and R⊃ drops the rest of the succedent. W, C and Cut are
+# admissible (Thms. 5.3.2, 5.3.5, 5.3.6). ¬A abbreviates A ⊃ ⊥.
+cqent: 1
+kind: logic
+id: g3ipm
+name: { es: "G3ipm (Negri y von Plato, multiconsecuente)", en: "G3ipm (Negri and von Plato, multi-succedent)" }
+sources:
+  - { ref: NvP01, where: "§5.3, p. 108 (rules); Thms. 5.3.2, 5.3.5, 5.3.6, 5.3.7" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [bot]
+  display: { imp: "⊃" }
+  abbreviations: { neg: "A ⊃ ⊥" }
+sequent: { format: two-sided, context: multiset }
+switches:
+  identity: "off"
+  cut: "off"
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  - { id: ax, role: axiom, label: { unicode: "Ax", latex: "\\mathrm{Ax}" },
+      conclusion: "P, Γ ⇒ Δ, P", when: ["atom(P)"], source: { ref: NvP01, where: "p. 108" } }
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "L⊥", latex: "L\\bot" },
+      conclusion: "⊥, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 108" } }
+  - { id: and_L, connective: and, role: operational, invertible: true, label: { unicode: "L&", latex: "L\\&" },
+      premises: ["A, B, Γ ⇒ Δ"], conclusion: "A ∧ B, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 108" } }
+  - { id: and_R, connective: and, role: operational, invertible: true, label: { unicode: "R&", latex: "R\\&" },
+      premises: ["Γ ⇒ Δ, A", "Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ∧ B", source: { ref: NvP01, where: "p. 108" } }
+  - { id: or_L, connective: or, role: operational, invertible: true, label: { unicode: "L∨", latex: "L\\vee" },
+      premises: ["A, Γ ⇒ Δ", "B, Γ ⇒ Δ"], conclusion: "A ∨ B, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 108" } }
+  - { id: or_R, connective: or, role: operational, invertible: true, label: { unicode: "R∨", latex: "R\\vee" },
+      premises: ["Γ ⇒ Δ, A, B"], conclusion: "Γ ⇒ Δ, A ∨ B", source: { ref: NvP01, where: "p. 108" } }
+  - { id: imp_L, connective: imp, role: operational, label: { unicode: "L⊃", latex: "L\\supset" },
+      premises: ["A ⊃ B, Γ ⇒ A", "B, Γ ⇒ Δ"], conclusion: "A ⊃ B, Γ ⇒ Δ", source: { ref: NvP01, where: "p. 108" } }
+  - { id: imp_R, connective: imp, role: operational, label: { unicode: "R⊃", latex: "R\\supset" },
+      premises: ["A, Γ ⇒ B"], conclusion: "Γ ⇒ Δ, A ⊃ B", source: { ref: NvP01, where: "p. 108" } }
+admissible:
+  - { rule: cut_shared, source: { ref: NvP01, where: "Thm. 5.3.6" } }
+search: { strategy: backward, complete: false, contraction_budget: 0, depth: 60,
+  incomplete_source: "NvP01 §5.3 states no termination theorem for the backward search of G3ipm (the reader's sheet does not give one)" }
+scope:
+  es: "Solo la parte proposicional de G3im."
+  en: "Propositional part of G3im only."
+  fragment: true
+  omitted: ["quantifiers"]
+latex: { macros: { "\\Gipm": "\\mathsf{G3ipm}" } }
+tags: [intuitionistic, gentzen, tanda1]

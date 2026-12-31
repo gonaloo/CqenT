@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# ST over the UNIFORM valuations based on the Schutte tables [TB25 Defs. 3.2.16 and 3.3.6]: the
+# value of a compound formula depends only on the values of its arguments. st-sch-u has the same
+# inferences as CL (Fact 3.2.17); between ST^SK and ST^Sch as metainferences (Fact 3.3.7).
+cqent: 1
+kind: logic
+id: st-sch-u
+name:
+  es: "ST sobre valuaciones de Schütte uniformes (ST_u^Sch)"
+  en: "ST over uniform Schütte valuations (ST_u^Sch)"
+sources:
+  - { ref: TB25, where: "Def. 3.3.6, p. 74; Def. 3.2.16 and Fact 3.2.17, p. 69" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: schutte
+  standard: { prem: { values: ["1"] }, conc: { values: ["1", "½"] } }
+  valuations: { base: uniform }
+latex: { macros: { "\\ST": "\\mathsf{ST}" } }
+tags: [metainferential, schutte]

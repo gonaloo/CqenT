@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The two initial rules of Fig. 1 of French [Fre22 p. 1458], the one that M_R adds (internal Id) and the one that
+# M_T adds (internal Cut). Each is its own ruleset so that a logic includes only the one it needs.
+# The internal Id is written without the context Σ of the figure: with the external (DIL) it is the same rule, and a
+# context of sequents in an axiom has no hole kind in the Constructor yet (the axiom blocks fill holes with formulas).
+cqent: 1
+kind: ruleset
+id: french22-id
+format: meta
+context_compat: [set]
+rules:
+  - { id: id_int, role: axiom, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "[] ⇒₁ [A ⇒ A]", source: { ref: Fre22, where: "Fig. 1, p. 1458" } }
+---
+cqent: 1
+kind: ruleset
+id: french22-cut
+format: meta
+context_compat: [set]
+rules:
+  - { id: cut_int, role: structural, search: false, label: { unicode: "Cut", latex: "\\mathrm{Cut}" },
+      premises: ["[Ξ] ⇒₁ [Γ ⇒ Δ, A]", "[Ξ′] ⇒₁ [A, Γ′ ⇒ Δ′]"], conclusion: "[Ξ ; Ξ′] ⇒₁ [Γ, Γ′ ⇒ Δ, Δ′]",
+      source: { ref: Fre22, where: "Fig. 1, p. 1458" } }

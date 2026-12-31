@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Minimal display calculus (P5.0b): structural operators, rules over structures, display
+# postulates as `equivalent`, a reading of structures as formulas and an encoding of inferences.
+# A fixture of the tests, not a logic of the library.
+cqent: 1
+kind: vocabulary
+connectives: []
+structural_operators:
+  - { id: tst_unit, arity: 0, unicode: "I", latex: "I", fixity: nullary, prec: 0 }
+  - { id: tst_star, arity: 1, unicode: "*", latex: "{}^{*}", fixity: postfix, prec: 5 }
+  - { id: tst_sc, arity: 2, unicode: ";", latex: ";", fixity: infixl, prec: 1, ac: multiset }
+---
+cqent: 1
+kind: logic
+id: p50b-display
+name: { es: "Display mínimo", en: "Minimal display" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot]
+  struct_ops: [tst_unit, tst_star, tst_sc]
+sequent: { format: struct }
+rules:
+  - { id: id, role: axiom, structural: { kind: identity }, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "A ⇒ A" }
+  - { id: wk, role: structural, structural: { kind: weakening },
+      label: { unicode: "W", latex: "\\mathrm{W}" }, premises: ["X ⇒ Y"], conclusion: "X ; Z ⇒ Y" }
+  - { id: and_R, role: operational, connective: and, label: { unicode: "∧R", latex: "\\wedge R" },
+      premises: ["X ⇒ A", "X ⇒ B"], conclusion: "X ⇒ A ∧ B" }
+  - { id: and_L, role: operational, connective: and, label: { unicode: "∧L", latex: "\\wedge L" },
+      premises: ["A ; B ⇒ X"], conclusion: "A ∧ B ⇒ X" }
+  - { id: dp1, label: { unicode: "dp₁", latex: "\\mathrm{dp}_1" }, equivalent: ["X ⇒ Y*", "Y ⇒ X*"] }
+  - { id: dp2, label: { unicode: "dp₂", latex: "\\mathrm{dp}_2" }, equivalent: ["X* ⇒ Y", "Y* ⇒ X"] }
+semantics:
+  kind: struct-reading
+  matrix: cl2
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+  imp: imp
+  reading:
+    tst_unit: { ant: "⊤", cons: "⊥" }
+    tst_star: { ant: "¬ c($1)", cons: "¬ a($1)" }
+    tst_sc: { ant: "a($1) ∧ a($2)", cons: "c($1) ∨ c($2)" }
+  sound_only: true
+encode: { from: two-sided, to: struct, left_join: tst_sc, right_join: tst_sc, unit: tst_unit }
+search: { strategy: none }

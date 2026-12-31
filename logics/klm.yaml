@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The five KLM systems of nonmonotonic consequence [KLM90]: C, CL (also called CT), P, CM and M. Each
+# one is C (ruleset 'klm') plus its own rules. Page numbers are those of arXiv cs/0202021. The universe
+# is the set of all valuations of the atoms (no restricted universe); the knowledge base K enters a
+# derivation as hypotheses. The preferential refuter only refutes; M is decided by KLM90 Cor. 4.
+cqent: 1
+kind: logic
+id: klm-c
+name: { es: "KLM C (razonamiento acumulativo)", en: "KLM C (cumulative reasoning)" }
+sources:
+  - { ref: KLM90, where: "Def. 1, p. 10; Thm. 1, p. 20" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_left: 1, max_left: 1, min_right: 1, max_right: 1, arrow: "|∼" }
+include: [klm]
+search: { strategy: backward, complete: false, depth: 12 }
+semantics:
+  kind: preferential
+  matrix: cl2
+  system: c
+  model_kinds: [preferential, preferential-simple, simple-cumulative]
+  max_states: 4
+  max_atoms: 4
+  sound_only: true
+  semantic_source: { ref: KLM90, where: "Thm. 3 and Lemma 24, pp. 28-31; Thm. 5, pp. 36-37" }
+scope:
+  es: "Universo: todas las valuaciones (no se declaran restricciones duras). La base K entra como hipótesis de la derivación. La búsqueda no usa las reglas con fórmulas ausentes de la conclusión (LLE, RW, Loop): un fallo es «desconocido»."
+  en: "Universe: all valuations (no hard constraints are declared). The knowledge base K enters as hypotheses of the derivation. The search does not use the rules with formulas absent from the conclusion (LLE, RW, Loop): a failure is «unknown»."
+  fragment: false
+tags: [klm, nonmonotonic, tanda6]
+---
+cqent: 1
+kind: logic
+id: klm-cl
+name: { es: "KLM CL (CT; acumulativo con bucles)", en: "KLM CL (CT; loop-cumulative reasoning)" }
+sources:
+  - { ref: KLM90, where: "Def. 14, p. 22; Thm. 2, p. 24" }
+extends: klm-c
+rules:
+  - { id: loop2, role: operational, label: { unicode: "Loop₂", latex: "\\mathrm{Loop}_2" },
+      premises: ["A0 |∼ A1", "A1 |∼ A2", "A2 |∼ A0"], conclusion: "A0 |∼ A2",
+      source: { ref: KLM90, where: "Def. 14, rule (14) with k = 2, p. 22" } }
+  - { id: loop3, role: operational, label: { unicode: "Loop₃", latex: "\\mathrm{Loop}_3" },
+      premises: ["A0 |∼ A1", "A1 |∼ A2", "A2 |∼ A3", "A3 |∼ A0"], conclusion: "A0 |∼ A3",
+      source: { ref: KLM90, where: "Def. 14, rule (14) with k = 3, p. 22" } }
+semantics:
+  kind: preferential
+  matrix: cl2
+  system: cl
+  model_kinds: [preferential, preferential-simple, simple-cumulative]
+  max_states: 4
+  max_atoms: 4
+  sound_only: true
+  semantic_source: { ref: KLM90, where: "Thm. 3, p. 31; Thm. 5, pp. 36-37" }
+scope:
+  es: "Loop es una familia de reglas, una por k: solo se incluyen k = 2 y k = 3. Universo: todas las valuaciones; la base K entra como hipótesis; la búsqueda no usa LLE, RW ni Loop."
+  en: "Loop is a family of rules, one for each k: only k = 2 and k = 3 are included. Universe: all valuations; the base K enters as hypotheses; the search does not use LLE, RW or Loop."
+  fragment: true
+  omitted: ["Loop (k > 3)"]
+---
+cqent: 1
+kind: logic
+id: klm-p
+name: { es: "KLM P (razonamiento preferencial)", en: "KLM P (preferential reasoning)" }
+sources:
+  - { ref: KLM90, where: "Def. 15, p. 25; Thm. 3, p. 31" }
+extends: klm-c
+rules:
+  - { id: or, role: operational, connective: or, label: { unicode: "Or", latex: "\\mathrm{Or}" },
+      premises: ["A |∼ C", "B |∼ C"], conclusion: "A ∨ B |∼ C",
+      source: { ref: KLM90, where: "Def. 15, rule (16), p. 25" } }
+semantics:
+  kind: preferential
+  matrix: cl2
+  system: p
+  model_kinds: [preferential, preferential-simple]
+  max_states: 4
+  max_atoms: 4
+  sound_only: true
+  semantic_source: { ref: KLM90, where: "Thm. 3 and Lemma 24, pp. 28-31" }
+---
+cqent: 1
+kind: logic
+id: klm-cm
+name: { es: "KLM CM (acumulativo monótono)", en: "KLM CM (cumulative monotonic reasoning)" }
+sources:
+  - { ref: KLM90, where: "Def. 19, p. 36; Thm. 5, pp. 36-37" }
+extends: klm-c
+rules:
+  - { id: mono, role: operational, label: { unicode: "Mono", latex: "\\mathrm{Mono}" },
+      premises: ["B |∼ C"], conclusion: "A |∼ C", when: ["valid(A ⇒ B)"],
+      source: { ref: KLM90, where: "Def. 19; rule (10), p. 14" } }
+semantics:
+  kind: preferential
+  matrix: cl2
+  system: cm
+  model_kinds: [simple-cumulative, preferential-simple]
+  max_states: 4
+  max_atoms: 4
+  sound_only: true
+  semantic_source: { ref: KLM90, where: "Thm. 5, pp. 36-37" }
+---
+cqent: 1
+kind: logic
+id: klm-m
+name: { es: "KLM M (razonamiento monótono)", en: "KLM M (monotonic reasoning)" }
+sources:
+  - { ref: KLM90, where: "Def. 21, p. 37; Cor. 4, p. 39" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [top, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_left: 1, max_left: 1, min_right: 1, max_right: 1, arrow: "|∼" }
+include: [klm]
+search: { strategy: backward, complete: false, depth: 12 }
+rules:
+  - { id: contrap, role: operational, connective: neg, label: { unicode: "Contr", latex: "\\mathrm{Contr}" },
+      premises: ["A |∼ B"], conclusion: "¬B |∼ ¬A",
+      source: { ref: KLM90, where: "Def. 21; rule (13), p. 14" } }
+semantics: { kind: klm-monotone, matrix: cl2, exact: true, semantic_source: { ref: KLM90, where: "Cor. 4, p. 39" } }
+scope:
+  es: "Universo: todas las valuaciones. La base K entra como hipótesis de la derivación; la consecuencia desde K se decide de forma exacta por KLM90 Cor. 4."
+  en: "Universe: all valuations. The knowledge base K enters as hypotheses of the derivation; consequence from K is decided exactly by KLM90 Cor. 4."
+  fragment: false
+tags: [klm, nonmonotonic, tanda6]

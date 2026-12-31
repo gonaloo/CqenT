@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# 3WK: three-sided sequent calculus for weak Kleene, disjunctive reading [TB25 chapter 4, Defs. 4.5.6-4.5.9,
+# pp. 142-143]. It has the same Id, W and Cuts as 3SK (Def. 4.5.4) and different operational rules for ∧ and ∨.
+# ERRATUM: the conclusion of 1∨ is printed «Δ, φ ∧ ψ» on p. 143; it must be «Δ, φ ∨ ψ» (with the printed
+# conclusion the rule is unsound for weak Kleene: 2 of the 9 pairs of values refute it; checked by
+# the reader, docs/fichas/gentzen-subestructurales-2.md §4.19). Soundness and completeness of 3WK are
+# credited by TB25 p. 142 to Bonzio and Pra Baldi (unpublished): not in the folder. The conditional is the
+# abbreviation ¬A ∨ B (as in 3SK). The three Cuts are listed but never used by the search.
+cqent: 1
+kind: logic
+id: 3wk
+name: { es: "3WK (tres lados, Kleene débil)", en: "3WK (three-sided, weak Kleene)" }
+sources:
+  - { ref: TB25, where: "Defs. 4.5.6-4.5.9, pp. 142-143 (3WK, with the erratum on 1∨)" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  abbreviations: { imp: "¬A ∨ B" }
+sequent: { format: three-sided, context: set }
+rules:
+  - { id: id, role: axiom, structural: { kind: identity }, label: { unicode: "Id", latex: "\\mathrm{Id}" },
+      conclusion: "P | P | P", when: ["atom(P)"], source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+  - { id: W0, role: structural, structural: { kind: weakening, slot: zero }, label: { unicode: "0W", latex: "0\\mathrm{W}" },
+      premises: ["Γ | Σ | Δ"], conclusion: "Γ, Π | Σ | Δ", source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+  - { id: Wh, role: structural, structural: { kind: weakening, slot: half }, label: { unicode: "½W", latex: "\\tfrac{1}{2}\\mathrm{W}" },
+      premises: ["Γ | Σ | Δ"], conclusion: "Γ | Σ, Π | Δ", source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+  - { id: W1, role: structural, structural: { kind: weakening, slot: one }, label: { unicode: "1W", latex: "1\\mathrm{W}" },
+      premises: ["Γ | Σ | Δ"], conclusion: "Γ | Σ | Δ, Π", source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+  - { id: cut_01, role: structural, search: false, structural: { kind: cut }, label: { unicode: "Cut(0,1)", latex: "\\mathrm{Cut}(0,1)" },
+      premises: ["Γ, A | Σ | Δ", "Γ | Σ | Δ, A"], conclusion: "Γ | Σ | Δ", source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+  - { id: cut_0h, role: structural, search: false, structural: { kind: cut }, label: { unicode: "Cut(0,½)", latex: "\\mathrm{Cut}(0,\\tfrac{1}{2})" },
+      premises: ["Γ, A | Σ | Δ", "Γ | Σ, A | Δ"], conclusion: "Γ | Σ | Δ", source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+  - { id: cut_h1, role: structural, search: false, structural: { kind: cut }, label: { unicode: "Cut(½,1)", latex: "\\mathrm{Cut}(\\tfrac{1}{2},1)" },
+      premises: ["Γ | Σ, A | Δ", "Γ | Σ | Δ, A"], conclusion: "Γ | Σ | Δ", source: { ref: TB25, where: "Def. 4.5.4, p. 141" } }
+  - { id: neg_0, connective: neg, role: operational, invertible: true, label: { unicode: "0¬", latex: "0\\neg" },
+      premises: ["Γ | Σ | Δ, A"], conclusion: "Γ, ¬A | Σ | Δ", source: { ref: TB25, where: "Def. 4.5.8, p. 142" } }
+  - { id: neg_h, connective: neg, role: operational, invertible: true, label: { unicode: "½¬", latex: "\\tfrac{1}{2}\\neg" },
+      premises: ["Γ | Σ, A | Δ"], conclusion: "Γ | Σ, ¬A | Δ", source: { ref: TB25, where: "Def. 4.5.8, p. 142" } }
+  - { id: neg_1, connective: neg, role: operational, invertible: true, label: { unicode: "1¬", latex: "1\\neg" },
+      premises: ["Γ, A | Σ | Δ"], conclusion: "Γ | Σ | Δ, ¬A", source: { ref: TB25, where: "Def. 4.5.8, p. 142" } }
+  - { id: and_0, connective: and, role: operational, invertible: true, label: { unicode: "0∧", latex: "0\\wedge" },
+      premises: ["Γ, A, B | Σ | Δ", "Γ, A | Σ | Δ, A", "Γ, B | Σ | Δ, B"], conclusion: "Γ, A ∧ B | Σ | Δ",
+      source: { ref: TB25, where: "Def. 4.5.8, p. 142" } }
+  - { id: and_h, connective: and, role: operational, invertible: true, label: { unicode: "½∧", latex: "\\tfrac{1}{2}\\wedge" },
+      premises: ["Γ | Σ, A, B | Δ"], conclusion: "Γ | Σ, A ∧ B | Δ", source: { ref: TB25, where: "Def. 4.5.8, p. 142" } }
+  - { id: and_1, connective: and, role: operational, invertible: true, label: { unicode: "1∧", latex: "1\\wedge" },
+      premises: ["Γ | Σ | Δ, A", "Γ | Σ | Δ, B"], conclusion: "Γ | Σ | Δ, A ∧ B", source: { ref: TB25, where: "Def. 4.5.8, p. 142" } }
+  - { id: or_0, connective: or, role: operational, invertible: true, label: { unicode: "0∨", latex: "0\\vee" },
+      premises: ["Γ, A | Σ | Δ", "Γ, B | Σ | Δ"], conclusion: "Γ, A ∨ B | Σ | Δ", source: { ref: TB25, where: "Def. 4.5.8, p. 142" } }
+  - { id: or_h, connective: or, role: operational, invertible: true, label: { unicode: "½∨", latex: "\\tfrac{1}{2}\\vee" },
+      premises: ["Γ | Σ, A, B | Δ"], conclusion: "Γ | Σ, A ∨ B | Δ", source: { ref: TB25, where: "Def. 4.5.8, p. 142" } }
+  - { id: or_1, connective: or, role: operational, invertible: true, label: { unicode: "1∨", latex: "1\\vee" },
+      premises: ["Γ | Σ | Δ, A, B", "Γ, A | Σ | Δ, A", "Γ, B | Σ | Δ, B"], conclusion: "Γ | Σ | Δ, A ∨ B",
+      source: { ref: TB25, where: "Def. 4.5.8, p. 143 (corrected: the print has A ∧ B)" } }
+semantics:
+  kind: three-sided
+  matrix: wk
+  slots: { zero: ["0"], half: ["½"], one: ["1"] }
+search:
+  strategy: backward
+  complete: false
+  depth: 100
+  incomplete_source: >-
+    TB25 p. 142 refers to Bonzio and Pra Baldi (unpublished) for soundness and completeness of 3WK;
+    no source in the folder proves that 3WK without Cut is complete for weak Kleene.
+scope:
+  es: "Con la errata de 1∨ corregida; sin completitud citada (Bonzio y Pra Baldi, inédito)."
+  en: "With the erratum on 1∨ corrected; completeness is not cited (Bonzio and Pra Baldi, unpublished)."
+  fragment: false
+  missing_sources: ["Bonzio and Pra Baldi (completeness of 3WK)"]
+tags: [kleene, weak-kleene, calculus, metainferential, three-sided, tanda1]

@@ -1,0 +1,375 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The Hilbert systems of Paoli [Pao02 Def. 2.25, p. 70] with derivations from hypotheses (Def. 2.31,
+# p. 76; annex R1 point 3 of docs/plan-v1.1.md): two-sided sequents `Γ ⊢ A` (multiset Γ, one formula
+# on the right), axioms with an empty left side, hyp `A ⊢ A`, modus ponens that adds the contexts and
+# the adjunction with a shared context. The axiom groups are in logics/rulesets/hilbert-pao02.yaml.
+# Notation of the project (D6): ⊗ and ⅋ are Paoli's ⊗ and ⊕; 0 and ⊥ of Paoli are the constants
+# bot and zero. Verifier and Constructor only (V22): the search recognises axiom instances, hyp and
+# the rules without free variables; a refutation can come only from `equivalent_to` (Pao02 Props. 2.39
+# and 2.49) where the cited calculus has a complete search.
+cqent: 1
+kind: logic
+id: hl
+name: { es: "HL (Paoli, lógica lineal, Hilbert)", en: "HL (Paoli, linear logic, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: F1-F13, R1, R2; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction]
+equivalent_to:
+  - { logic: ll, source: { ref: Pao02, where: "Pao02 Prop. 2.49, p. 83 (with the deduction theorem, Prop. 2.39): HL corresponds to LL" } }
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, linear, stage1]
+---
+cqent: 1
+kind: logic
+id: hl-a
+name: { es: "HL^A (Paoli, afín, Hilbert)", en: "HL^A (Paoli, affine, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HL + F23; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-f23]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, affine, stage1]
+---
+cqent: 1
+kind: logic
+id: hr-nd
+name: { es: "HR^ND (Paoli, Hilbert)", en: "HR^ND (Paoli, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HL + F14; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-f14]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, relevant, stage1]
+---
+cqent: 1
+kind: logic
+id: hrw
+name: { es: "HRW (Paoli, Hilbert)", en: "HRW (Paoli, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HL + F28; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-f28]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, relevant, stage1]
+---
+cqent: 1
+kind: logic
+id: hr
+name: { es: "HR (Paoli, relevante R, Hilbert)", en: "HR (Paoli, relevant logic R, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HR^ND + F28; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-f14, pao02-f28]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, relevant, stage1]
+---
+cqent: 1
+kind: logic
+id: hrm-nd
+name: { es: "HRM^ND (Paoli, Hilbert)", en: "HRM^ND (Paoli, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HR^ND + F16; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-f14, pao02-f16]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, relevant, stage1]
+---
+cqent: 1
+kind: logic
+id: hrmi
+name: { es: "HRMI (Paoli, Hilbert)", en: "HRMI (Paoli, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: (HL - R2) + F14, F16, R3, R4 (not an extension of HL); derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-f14, pao02-f16, pao02-hrmi-rules]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. HRMI no es extensión de HL (le falta R2) y la fuente no la trata más (p. 70); la derivabilidad con hipótesis (solo modus ponens) es lectura del proyecto."
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. HRMI is not an extension of HL (it lacks R2) and the source does not treat it further (p. 70); derivability from hypotheses (modus ponens only) is the project's reading."
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, relevant, stage1]
+---
+cqent: 1
+kind: logic
+id: hrm
+name: { es: "HRM (Paoli, Hilbert)", en: "HRM (Paoli, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HR + F16; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-f14, pao02-f28, pao02-f16]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, relevant, stage1]
+---
+cqent: 1
+kind: logic
+id: ha
+name: { es: "HA (Paoli, lógica afín con debilitamiento, Hilbert)", en: "HA (Paoli, affine logic with weakening, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HL + F15; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-f15]
+equivalent_to:
+  - { logic: la, source: { ref: Pao02, where: "Pao02 Prop. 2.49, p. 83 (with Prop. 2.39): HA corresponds to LA (Def. 2.12)" } }
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, affine, stage1]
+---
+cqent: 1
+kind: logic
+id: hc
+name: { es: "HC (Paoli, Hilbert)", en: "HC (Paoli, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HL + F17, F19, F20, F24; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-hc]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, stage1]
+---
+cqent: 1
+kind: logic
+id: hg
+name: { es: "HG (Paoli, Hilbert)", en: "HG (Paoli, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HC + F21; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-hc, pao02-f21]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, stage1]
+---
+cqent: 1
+kind: logic
+id: hpl2
+name: { es: "HPL₂ (Paoli, Hilbert)", en: "HPL₂ (Paoli, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HA + F27 with n = 2; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-f15, pao02-f27-2]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. El caso n = 2 de la familia HPLₙ."
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. The case n = 2 of the family HPLₙ."
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, affine, stage1]
+---
+cqent: 1
+kind: logic
+id: hpl3
+name: { es: "HPL₃ (Paoli, Hilbert)", en: "HPL₃ (Paoli, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HA + F27 with n = 3; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-f15, pao02-f27-3]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. El caso n = 3 de la familia HPLₙ."
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. The case n = 3 of the family HPLₙ."
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, affine, stage1]
+---
+cqent: 1
+kind: logic
+id: hluk
+name: { es: "HLuk (Paoli, Łukasiewicz infinitovaluada, Hilbert)", en: "HLuk (Paoli, infinite-valued Łukasiewicz, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HA + F18; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-f15, pao02-f18]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, lukasiewicz, stage1]
+---
+cqent: 1
+kind: logic
+id: hluk3
+name: { es: "HLuk₃ (Paoli, Łukasiewicz trivaluada, Hilbert)", en: "HLuk₃ (Paoli, three-valued Łukasiewicz, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HLuk + F22; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-f15, pao02-f18, pao02-f22]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, lukasiewicz, stage1]
+---
+cqent: 1
+kind: logic
+id: hk
+name: { es: "HK (Paoli, clásica, Hilbert)", en: "HK (Paoli, classical, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HA + F14; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-f15, pao02-f14]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, classical, stage1]
+---
+cqent: 1
+kind: logic
+id: hl-b
+name: { es: "HL^B (Paoli, con unidades aditivas, Hilbert)", en: "HL^B (Paoli, with additive units, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HL + F25, F26; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or]
+  constants: [one, bot, top, zero]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-hlb]
+equivalent_to:
+  - { logic: ll, source: { ref: Pao02, where: "Pao02 Prop. 2.49, p. 83 (with Prop. 2.39): HL^B corresponds to LL^B, which is the calculus ll of the project (LLB, Def. 2.9)" } }
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, linear, stage1]
+---
+cqent: 1
+kind: logic
+id: hl-e
+name: { es: "HL^E (Paoli, con exponenciales, Hilbert)", en: "HL^E (Paoli, with exponentials, Hilbert)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.25, p. 70: HL^B + F29-F34, R5; derivations from hypotheses, Def. 2.31, p. 76" }
+language:
+  connectives: [neg, tensor, par, imp, and, or, bang, whynot]
+  constants: [one, bot, top, zero]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [pao02-hl-axioms, pao02-derivation, pao02-adjunction, pao02-hlb, pao02-hle]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances and leaves of the derivations (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: derivabilidad con hipótesis (Def. 2.31) y teoremas. "
+  en: "Verifier and Constructor only: derivability from hypotheses (Def. 2.31) and theorems. "
+  fragment: true
+  omitted: ["derivabilidad débil (Defs. 2.32-2.42)", "búsqueda de pruebas", "teoremas F35-F128 como hechos salvo los transcritos de la imagen"]
+tags: [hilbert, linear, stage1]

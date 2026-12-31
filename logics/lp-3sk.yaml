@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# LP in 3SK: the inference Γ ⇒ Δ is valid in LP iff Γ | Δ | Δ is derivable [TB25 Def. 4.5.5].
+cqent: 1
+kind: logic
+id: lp-3sk
+extends: 3sk
+name: { es: "LP en 3SK", en: "LP in 3SK" }
+sources:
+  - { ref: TB25, where: "Def. 4.5.5, p. 142" }
+  - { ref: R12, where: "Fact 4.5, pp. 370-371" }
+encode: { from: two-sided, to: three-sided, zero: [L], half: [R], one: [R] }

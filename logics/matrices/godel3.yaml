@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Three-valued Goedel chain G3 (the 3-element chain of Goedel-Dummett logic LC): and = min, or = max,
+# a -> b = 1 if a <= b and b otherwise, neg a = (a -> 0), so neg 0 = 1 and neg of the others is 0.
+# Used as a sound refuter of the hypersequent calculi of linear Heyting chains (GLC); the 3-element chain
+# is one model of LC, not a complete semantics. [CGT08 HYP-22/23 use the same table for the Lukasiewicz axiom.]
+cqent: 1
+kind: matrix
+id: godel3
+name: "Goedel three-valued chain"
+domain: ["0", "½", "1"]
+constants: { top: 2, bot: 0, half: 1, one: 2, zero: 0 }
+ops:
+  neg: [2, 0, 0]
+  and: [[0, 0, 0], [0, 1, 1], [0, 1, 2]]
+  or: [[0, 1, 2], [1, 1, 2], [2, 2, 2]]
+  imp: [[2, 2, 2], [0, 2, 2], [0, 1, 2]]
+source: { ref: CGT08, where: "Ex. 7.4 (the matrix SM of three Goedel values); Wan98 p. 174 (LC and linear orders)" }

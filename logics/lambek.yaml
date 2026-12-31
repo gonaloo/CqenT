@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: lambek
+name: { es: "Cálculo de Lambek", en: "Lambek calculus" }
+sources:
+  - { ref: Lam58, where: "sec. 8, p. 165 (rules (1)-(5)); sec. 9 (Cut elimination)" }
+  - { ref: Pao02, where: "App. B, pp. 272-273 (LLk)" }
+language:
+  connectives: [over, under, fuse]
+sequent: { format: two-sided, context: sequence, min_left: 1, max_right: 1 }
+include: [lambek]
+switches:
+  identity: "on"
+  cut: split
+admissible:
+  - { rule: cut_split, source: { ref: Lam58, where: "sec. 9, pp. 167-169" } }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "Lam58 p. 167 (decision procedure: every backward step removes a connective) and sec. 9 (Cut elimination)"
+  depth: 200
+latex: { macros: { "\\Lambek": "\\mathsf{L}" } }
+tags: [substructural, lambek, stage1]

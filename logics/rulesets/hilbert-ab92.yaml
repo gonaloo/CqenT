@@ -1,0 +1,117 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Postulates of the Hilbert systems T, E, R, EM, RM and R-box of Anderson, Belnap and Dunn
+# [AB92 Summary Review of Volume I, sec. R2, pp. xxiv-xxv]. Theorem-only format `⊢ A` (V22). The
+# schemas are written with full parentheses (the printed text uses Church's dot notation, which is
+# not declared in the pages read; see docs/fichas/hilbert-nd.md, doubt 2). The numbers in a label
+# are the three numberings of the table on p. xxiv (R, E and A, the last one for T); the E/A
+# assignment of E1 and A2/A3 is deduced from the source, not printed (doubt 2 of the sheet).
+cqent: 1
+kind: ruleset
+id: ab92-core
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: and_I, role: operational, connective: and, label: { unicode: "&I", latex: "\\&I" },
+      premises: ["⊢ A", "⊢ B"], conclusion: "⊢ A ∧ B", source: { ref: AB92, where: "p. xxv, rule &I" } }
+  - { id: and_E1, role: axiom, connective: and, label: { unicode: "R5/E4/A5", latex: "\\mathrm{R5}" },
+      conclusion: "⊢ (A ∧ B) → A", source: { ref: AB92, where: "p. xxiv" } }
+  - { id: and_E2, role: axiom, connective: and, label: { unicode: "R6/E5/A6", latex: "\\mathrm{R6}" },
+      conclusion: "⊢ (A ∧ B) → B", source: { ref: AB92, where: "p. xxiv" } }
+  - { id: and_I_imp, role: axiom, connective: and, label: { unicode: "R7/E6/A7", latex: "\\mathrm{R7}" },
+      conclusion: "⊢ ((A → B) ∧ (A → C)) → (A → (B ∧ C))", source: { ref: AB92, where: "p. xxiv" } }
+  - { id: or_I1, role: axiom, connective: or, label: { unicode: "R8/E8/A8", latex: "\\mathrm{R8}" },
+      conclusion: "⊢ A → (A ∨ B)", source: { ref: AB92, where: "p. xxiv" } }
+  - { id: or_I2, role: axiom, connective: or, label: { unicode: "R9/E9/A9", latex: "\\mathrm{R9}" },
+      conclusion: "⊢ B → (A ∨ B)", source: { ref: AB92, where: "p. xxiv" } }
+  - { id: or_E, role: axiom, connective: or, label: { unicode: "R10/E10/A10", latex: "\\mathrm{R10}" },
+      conclusion: "⊢ ((A → C) ∧ (B → C)) → ((A ∨ B) → C)", source: { ref: AB92, where: "p. xxiv" } }
+  - { id: dist, role: axiom, connective: or, label: { unicode: "R11/E11/A11", latex: "\\mathrm{R11}" },
+      conclusion: "⊢ (A ∧ (B ∨ C)) → ((A ∧ B) ∨ C)",
+      source: { ref: AB92, where: "p. xxiv (the restricted form, with C outside; Paoli F28 differs)" } }
+  - { id: neg_contra, role: axiom, connective: neg, label: { unicode: "R12/E13/A13", latex: "\\mathrm{R12}" },
+      conclusion: "⊢ (A → ¬B) → (B → ¬A)", source: { ref: AB92, where: "p. xxiv" } }
+  - { id: dne, role: axiom, connective: neg, label: { unicode: "R13/E14/A14", latex: "\\mathrm{R13}" },
+      conclusion: "⊢ ¬¬A → A", source: { ref: AB92, where: "p. xxiv" } }
+---
+cqent: 1
+kind: ruleset
+id: ab92-t
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: A1, role: axiom, label: { unicode: "A1", latex: "\\mathrm{A1}" }, conclusion: "⊢ A → A",
+      source: { ref: AB92, where: "p. xxiv" } }
+  - { id: A2, role: axiom, label: { unicode: "A2", latex: "\\mathrm{A2}" }, conclusion: "⊢ (A → B) → ((B → C) → (A → C))",
+      source: { ref: AB92, where: "p. xxiv, Suffixing" } }
+  - { id: A3, role: axiom, label: { unicode: "A3", latex: "\\mathrm{A3}" }, conclusion: "⊢ (A → B) → ((C → A) → (C → B))",
+      source: { ref: AB92, where: "p. xxiv, Prefixing" } }
+  - { id: A4, role: axiom, label: { unicode: "A4", latex: "\\mathrm{A4}" }, conclusion: "⊢ (A → (A → B)) → (A → B)",
+      source: { ref: AB92, where: "p. xxiv, Contraction" } }
+  - { id: A12, role: axiom, connective: neg, label: { unicode: "A12", latex: "\\mathrm{A12}" }, conclusion: "⊢ (A → ¬A) → ¬A",
+      source: { ref: AB92, where: "p. xxiv, reductio" } }
+---
+cqent: 1
+kind: ruleset
+id: ab92-e
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: E1, role: axiom, label: { unicode: "E1", latex: "\\mathrm{E1}" }, conclusion: "⊢ ((A → A) → B) → B",
+      source: { ref: AB92, where: "p. xxiv (printed A→A→B→B)" } }
+  - { id: E2, role: axiom, label: { unicode: "E2", latex: "\\mathrm{E2}" }, conclusion: "⊢ (A → B) → ((B → C) → (A → C))",
+      source: { ref: AB92, where: "p. xxiv, Suffixing" } }
+  - { id: E3, role: axiom, label: { unicode: "E3", latex: "\\mathrm{E3}" }, conclusion: "⊢ (A → (A → B)) → (A → B)",
+      source: { ref: AB92, where: "p. xxiv, Contraction" } }
+  - { id: E7, role: axiom, connective: and, label: { unicode: "E7", latex: "\\mathrm{E7}" },
+      conclusion: "⊢ (((A → A) → A) ∧ ((B → B) → B)) → (((A ∧ B) → (A ∧ B)) → (A ∧ B))",
+      source: { ref: AB92, where: "p. xxiv ((□A ∧ □B) → □(A ∧ B) with □A := (A → A) → A)" } }
+  - { id: E12, role: axiom, connective: neg, label: { unicode: "E12", latex: "\\mathrm{E12}" }, conclusion: "⊢ (A → ¬A) → ¬A",
+      source: { ref: AB92, where: "p. xxiv, reductio" } }
+---
+cqent: 1
+kind: ruleset
+id: ab92-r
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: R1, role: axiom, label: { unicode: "R1", latex: "\\mathrm{R1}" }, conclusion: "⊢ A → A",
+      source: { ref: AB92, where: "p. xxiv" } }
+  - { id: R2, role: axiom, label: { unicode: "R2", latex: "\\mathrm{R2}" }, conclusion: "⊢ (A → B) → ((B → C) → (A → C))",
+      source: { ref: AB92, where: "p. xxiv, Suffixing" } }
+  - { id: R3, role: axiom, label: { unicode: "R3", latex: "\\mathrm{R3}" }, conclusion: "⊢ A → ((A → B) → B)",
+      source: { ref: AB92, where: "p. xxiv, Assertion" } }
+  - { id: R4, role: axiom, label: { unicode: "R4", latex: "\\mathrm{R4}" }, conclusion: "⊢ (A → (A → B)) → (A → B)",
+      source: { ref: AB92, where: "p. xxiv, Contraction" } }
+---
+cqent: 1
+kind: ruleset
+id: ab92-fusion
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: fuse_I, role: operational, connective: fuse, label: { unicode: "∘I", latex: "\\circ I" },
+      premises: ["⊢ A → (B → C)"], conclusion: "⊢ (A • B) → C", source: { ref: AB92, where: "p. xxv, rule ∘I" } }
+  - { id: fuse_E, role: operational, connective: fuse, label: { unicode: "∘E", latex: "\\circ E" },
+      premises: ["⊢ (A • B) → C"], conclusion: "⊢ A → (B → C)", source: { ref: AB92, where: "p. xxv, rule ∘E" } }
+  - { id: t_I, role: operational, connective: one, label: { unicode: "tI", latex: "tI" },
+      premises: ["⊢ A"], conclusion: "⊢ 1 → A", source: { ref: AB92, where: "p. xxv, rule tI (t is the constant 1 here)" } }
+  - { id: t_E, role: operational, connective: one, label: { unicode: "tE", latex: "tE" },
+      premises: ["⊢ 1 → A"], conclusion: "⊢ A", source: { ref: AB92, where: "p. xxv, rule tE" } }
+---
+cqent: 1
+kind: ruleset
+id: ab92-box
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: box1, role: axiom, connective: box, label: { unicode: "□1", latex: "\\Box 1" }, conclusion: "⊢ □A → A",
+      source: { ref: AB92, where: "p. xxv" } }
+  - { id: box2, role: axiom, connective: box, label: { unicode: "□2", latex: "\\Box 2" }, conclusion: "⊢ □(A → B) → (□A → □B)",
+      source: { ref: AB92, where: "p. xxv" } }
+  - { id: box3, role: axiom, connective: box, label: { unicode: "□3", latex: "\\Box 3" }, conclusion: "⊢ (□A ∧ □B) → □(A ∧ B)",
+      source: { ref: AB92, where: "p. xxv" } }
+  - { id: box4, role: axiom, connective: box, label: { unicode: "□4", latex: "\\Box 4" }, conclusion: "⊢ □A → □□A",
+      source: { ref: AB92, where: "p. xxv" } }
+  - { id: box_I, role: operational, connective: box, label: { unicode: "□I", latex: "\\Box I" },
+      premises: ["⊢ A"], conclusion: "⊢ □A", source: { ref: AB92, where: "p. xxv, rule □I (on theorems)" } }

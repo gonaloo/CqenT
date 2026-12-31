@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Shared vocabulary. Each logic selects ids from here (language.connectives / constants).
+# Constants follow Girard's notation everywhere (D6): 1 unit of tensor, bot unit of par,
+# top unit of with/and, 0 unit of plus/or. In LK and LJ, bot and top are the classical
+# falsum and verum (axioms with context).
+cqent: 1
+kind: vocabulary
+connectives:
+  - { id: neg, arity: 1, fixity: prefix, prec: 90, unicode: "¬", aliases: ["~"], latex: "\\neg" }
+  - { id: lneg, arity: 1, fixity: postfix, prec: 90, unicode: "^⊥", aliases: ["^"], latex: "^{\\perp}" }
+  - { id: bang, arity: 1, fixity: prefix, prec: 90, unicode: "!", aliases: [], latex: "!" }
+  - { id: whynot, arity: 1, fixity: prefix, prec: 90, unicode: "?", aliases: [], latex: "?" }
+  - { id: and, arity: 2, fixity: infixl, prec: 40, unicode: "∧", aliases: ["/\\"], latex: "\\wedge" }
+  - { id: with, arity: 2, fixity: infixl, prec: 40, unicode: "&", aliases: [], latex: "\\&" }
+  - { id: tensor, arity: 2, fixity: infixl, prec: 40, unicode: "⊗", aliases: ["*"], latex: "\\otimes" }
+  - { id: fuse, arity: 2, fixity: infixl, prec: 40, unicode: "•", aliases: ["."], latex: "\\bullet" }
+  - { id: or, arity: 2, fixity: infixl, prec: 30, unicode: "∨", aliases: ["\\/"], latex: "\\vee" }
+  - { id: plus, arity: 2, fixity: infixl, prec: 30, unicode: "⊕", aliases: ["+"], latex: "\\oplus" }
+  - { id: par, arity: 2, fixity: infixl, prec: 30, unicode: "⅋", aliases: ["par"], latex: "\\parr" }
+  - id: imp
+    arity: 2
+    fixity: infixr
+    prec: 20
+    unicode: "⊃"
+    aliases: ["→", "->"]
+    latex: "\\supset"
+    latex_variants: { "→": "\\rightarrow" }
+  # Exclusion (the dual of the implication) of the basic logic of Sambin, Battilotti and Faggian [Pao02 App. B.3].
+  # Quantifiers (first order, P6.0b): written `∀x A`; a logic picks them with `language.quantifiers`.
+  - { id: forall, arity: 1, fixity: prefix, prec: 90, unicode: "∀", aliases: ["forall"], latex: "\\forall", binder: true }
+  - { id: exists, arity: 1, fixity: prefix, prec: 90, unicode: "∃", aliases: ["exists"], latex: "\\exists", binder: true }
+  - { id: excl, arity: 2, fixity: infixl, prec: 20, unicode: "←", aliases: ["<-"], latex: "\\leftarrow" }
+  - { id: lolli, arity: 2, fixity: infixr, prec: 20, unicode: "⊸", aliases: ["-o"], latex: "\\multimap" }
+  - { id: over, arity: 2, fixity: infixl, prec: 10, unicode: "/", aliases: [], latex: "/" }
+  - { id: under, arity: 2, fixity: infixr, prec: 10, unicode: "\\", aliases: [], latex: "\\backslash" }
+  - { id: top, arity: 0, fixity: prefix, prec: 0, unicode: "⊤", aliases: ["T"], latex: "\\top" }
+  - { id: bot, arity: 0, fixity: prefix, prec: 0, unicode: "⊥", aliases: ["F"], latex: "\\bot" }
+  - { id: one, arity: 0, fixity: prefix, prec: 0, unicode: "1", aliases: [], latex: "1" }
+  - { id: zero, arity: 0, fixity: prefix, prec: 0, unicode: "0", aliases: [], latex: "0" }
+  - { id: half, arity: 0, fixity: prefix, prec: 0, unicode: "½", aliases: ["1/2", "λ"], latex: "\\tfrac{1}{2}" }
+  # Additive conditional of [TB25] (the multiplicative one is `imp`, shown with `→`); a logic
+  # with both writes `display: {imp: "→"}`.
+  - { id: aimp, arity: 2, fixity: infixr, prec: 20, unicode: "⊃", aliases: [], latex: "\\supset" }
+  # External connectives of Bochvar and Szmuc-Ferguson [SZMMD Fig. 2]; ASCII spellings: words for prefix and binary ones, `^d` and `^u` after a formula.
+  - { id: ext_t, arity: 1, fixity: prefix, prec: 90, unicode: "Ⓣ", aliases: ["ext_t"], latex: "\\mathsf{T}" }
+  - { id: ext_f, arity: 1, fixity: prefix, prec: 90, unicode: "Ⓕ", aliases: ["ext_f"], latex: "\\mathsf{F}" }
+  - { id: ext_and, arity: 2, fixity: infixl, prec: 40, unicode: "⊓", aliases: ["ext_and"], latex: "\\sqcap" }
+  - { id: ext_or, arity: 2, fixity: infixl, prec: 30, unicode: "⊔", aliases: ["ext_or"], latex: "\\sqcup" }
+  - { id: meaningful, arity: 1, fixity: postfix, prec: 90, unicode: "↓", aliases: ["^d"], latex: "{\\downarrow}" }
+  - { id: meaningless, arity: 1, fixity: postfix, prec: 90, unicode: "↑", aliases: ["^u"], latex: "{\\uparrow}" }
+  - { id: excl_neg, arity: 1, fixity: prefix, prec: 90, unicode: "∼", aliases: ["excl_neg"], latex: "\\sim" }
+  # Unary connectives of Malinowski's four-valued logic [Mal04 §4]; the Greek capital Delta
+  # would be read as a context variable in rule patterns, hence the triangles.
+  - { id: delta, arity: 1, fixity: prefix, prec: 90, unicode: "△", aliases: ["delta"], latex: "\\Delta" }
+  - { id: nabla, arity: 1, fixity: prefix, prec: 90, unicode: "▽", aliases: ["nabla"], latex: "\\nabla" }
+  # Consistency operator of the logics of formal inconsistency.
+  - { id: cons, arity: 1, fixity: prefix, prec: 90, unicode: "∘", aliases: ["cons"], latex: "\\circ" }
+  # Modal operators.
+  - { id: box, arity: 1, fixity: prefix, prec: 90, unicode: "□", aliases: ["box"], latex: "\\Box" }
+  - { id: dia, arity: 1, fixity: prefix, prec: 90, unicode: "◇", aliases: ["dia"], latex: "\\Diamond" }
+
+# Predicates over terms (names and quotations). In a logic that lists `tr` in
+# `language.predicates`, the ASCII `T` is the predicate and the verum is written `⊤` or `top`.
+predicates:
+  - { id: tr, arity: 1, unicode: "T", aliases: ["Tr"], latex: "\\mathrm{T}" }
+  - { id: val, arity: 2, unicode: "Val", aliases: [], latex: "\\mathrm{Val}" }

@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# LPQ, the first-order Logic of Paradox [Pri79 §III.12-III.15, pp. 229-231]: values f < p < t (here 0 < ½ < 1),
+# designated {p, t}; forall is the infimum and exists the supremum over the domain. Semantics only: the source
+# gives no sequent calculus (III.16, p. 231). The conditional A -> B abbreviates ¬A ∨ B. No constants, no functions.
+cqent: 1
+kind: logic
+id: fo-lpq
+name: { es: "LPQ (lógica de la paradoja de primer orden, Priest)", en: "LPQ (first-order Logic of Paradox, Priest)" }
+sources:
+  - { ref: Pri79, where: "§III.12-III.16, pp. 229-231" }
+language:
+  connectives: [neg, and, or, imp]
+  quantifiers: [forall, exists]
+  abbreviations: { imp: "¬A ∨ B" }
+  terms:
+    variables: { names: [x, y, z, u, v, w], indexed: true }
+    constants: []
+    functions: {}
+    predicates: { P: 1, Q: 1, R: 1 }
+sequent: { format: two-sided, context: multiset }
+semantics:
+  kind: fo
+  matrix: sk
+  standard: { prem: { values: ["½", "1"] }, conc: { values: ["½", "1"] } }
+  quantifiers: { forall: and, exists: or }
+  max_domain: 3
+  max_models: 200000
+  sound_only: true
+  semantic_source: { ref: Pri79, where: "§III.12, pp. 229-230; finite domains are the reader's reading" }
+search: { strategy: none }
+scope:
+  es: "Solo semántica: Priest no da un cálculo de secuentes para LPQ (III.16). El refutador exige |D| ≥ 1 y mira modelos finitos (hasta 3); no encontrar contramodelo no prueba validez."
+  en: "Semantics only: Priest gives no sequent calculus for LPQ (III.16). The refuter requires |D| ≥ 1 and looks at finite models (up to 3); finding no countermodel does not prove validity."
+  fragment: true
+  omitted: ["sequent calculus", "constants and function symbols"]
+tags: [paraconsistent, first-order]

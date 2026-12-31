@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Implicational fragments of the relevance logics R, E, T and TW in Hilbert form [DR02 sec. 1.3,
+# pp. 7-10]. Format (V22): `⊢ A` (max_left: 0, min_right: 1, max_right: 1, arrow ⊢); the axioms are
+# rules without premises and modus ponens (ruleset hilbert-mp) has an unbound variable like Cut. The
+# systems define only the set of theorems, so they are theorem-only systems: derivations
+# from hypotheses are not part of the source. Verifier and Constructor only (V22): the search
+# only recognises instances of axioms. Rule ids: S1 = (1) Self-Implication, S2 = (2) Prefixing,
+# S2p = (2') Suffixing, S3 = (3) Contraction, S3p = (3') Self-Distribution, S3pp = (3'')
+# Permuted Self-Distribution, S4 = (4) Permutation, S4p = (4') Assertion, S4a = (4a) Specialised
+# Assertion, S4b = (4b) Demodaliser, S4pp = (4'') Restricted Assertion.
+cqent: 1
+kind: logic
+id: r-imp
+name: { es: "R→ (Hilbert, fragmento implicacional de R)", en: "R→ (Hilbert, implicational fragment of R)" }
+sources:
+  - { ref: DR02, where: "sec. 1.3, p. 8: axioms (1)-(4) and modus ponens (Church 1951); Thm. 1" }
+language: { connectives: [imp], display: { imp: "→" } }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp]
+rules:
+  - { id: S1, role: axiom, label: { unicode: "(1)", latex: "(1)" }, conclusion: "⊢ A → A",
+      source: { ref: DR02, where: "p. 8, Self-Implication" } }
+  - { id: S2, role: axiom, label: { unicode: "(2)", latex: "(2)" }, conclusion: "⊢ (A → B) → ((C → A) → (C → B))",
+      source: { ref: DR02, where: "p. 8, Prefixing" } }
+  - { id: S3, role: axiom, label: { unicode: "(3)", latex: "(3)" }, conclusion: "⊢ (A → (A → B)) → (A → B)",
+      source: { ref: DR02, where: "p. 8, Contraction" } }
+  - { id: S4, role: axiom, label: { unicode: "(4)", latex: "(4)" }, conclusion: "⊢ (A → (B → C)) → (B → (A → C))",
+      source: { ref: DR02, where: "p. 8, Permutation" } }
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: R→ se axiomatiza como sistema de teoremas (sin derivaciones desde hipótesis). Es el fragmento implicacional supuesto de R (DR02 p. 7)."
+  en: "Verifier and Constructor only: R→ is axiomatised as a system of theorems (no derivations from hypotheses). It is the putative implicational fragment of R (DR02 p. 7)."
+  fragment: true
+  omitted: ["conectivos distintos de →", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, relevance, stage1]
+---
+cqent: 1
+kind: logic
+id: e-imp
+name: { es: "E→ (Hilbert, fragmento implicacional de E)", en: "E→ (Hilbert, implicational fragment of E)" }
+sources:
+  - { ref: DR02, where: "sec. 1.3, p. 9: Thm. 2 (a la carta: (1), Suffixing, Contraction, Restricted Assertion and modus ponens)" }
+language: { connectives: [imp], display: { imp: "→" } }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp]
+rules:
+  - { id: S1, role: axiom, label: { unicode: "(1)", latex: "(1)" }, conclusion: "⊢ A → A",
+      source: { ref: DR02, where: "p. 9, Thm. 2" } }
+  - { id: S2p, role: axiom, label: { unicode: "(2′)", latex: "(2')" }, conclusion: "⊢ (A → B) → ((B → C) → (A → C))",
+      source: { ref: DR02, where: "p. 9, Suffixing" } }
+  - { id: S3, role: axiom, label: { unicode: "(3)", latex: "(3)" }, conclusion: "⊢ (A → (A → B)) → (A → B)",
+      source: { ref: DR02, where: "p. 9, Contraction" } }
+  - { id: S4pp, role: axiom, label: { unicode: "(4″)", latex: "(4'')" }, conclusion: "⊢ (A → B) → (((A → B) → C) → C)",
+      source: { ref: DR02, where: "p. 9, Restricted Assertion (the schema is for A1 → A2)" } }
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor. Se usa la axiomatización a la carta del Teor. 2 (con Restricted Assertion); la de la p. 9 con Specialised Assertion (4a) es equivalente según la fuente y su esquema es derivable aquí (tests derived)."
+  en: "Verifier and Constructor only. The a-la-carte axiomatisation of Thm. 2 is used (with Restricted Assertion); the one on p. 9 with Specialised Assertion (4a) is equivalent according to the source and its schema is derivable here (derived tests)."
+  fragment: true
+  omitted: ["conectivos distintos de →", "derivaciones desde hipótesis", "búsqueda de pruebas", "Restricted Permutation (su esquema no está escrito en las páginas leídas)"]
+tags: [hilbert, relevance, stage1]
+---
+cqent: 1
+kind: logic
+id: t-imp
+name: { es: "T→ (Hilbert, fragmento implicacional de T)", en: "T→ (Hilbert, implicational fragment of T)" }
+sources:
+  - { ref: DR02, where: "sec. 1.3, p. 10: Thm. 3 ((1), Prefixing, Suffixing, Contraction and modus ponens)" }
+language: { connectives: [imp], display: { imp: "→" } }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp]
+rules:
+  - { id: S1, role: axiom, label: { unicode: "(1)", latex: "(1)" }, conclusion: "⊢ A → A",
+      source: { ref: DR02, where: "p. 10, Thm. 3" } }
+  - { id: S2, role: axiom, label: { unicode: "(2)", latex: "(2)" }, conclusion: "⊢ (A → B) → ((C → A) → (C → B))",
+      source: { ref: DR02, where: "p. 10, Prefixing" } }
+  - { id: S2p, role: axiom, label: { unicode: "(2′)", latex: "(2')" }, conclusion: "⊢ (A → B) → ((B → C) → (A → C))",
+      source: { ref: DR02, where: "p. 10, Suffixing" } }
+  - { id: S3, role: axiom, label: { unicode: "(3)", latex: "(3)" }, conclusion: "⊢ (A → (A → B)) → (A → B)",
+      source: { ref: DR02, where: "p. 10, Contraction" } }
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: T→ como sistema de teoremas (la fuente cita a AB 1975 §8.3.2 para la equivalencia de las variantes)."
+  en: "Verifier and Constructor only: T→ as a system of theorems (the source cites AB 1975 sec. 8.3.2 for the equivalence of the variants)."
+  fragment: true
+  omitted: ["conectivos distintos de →", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, relevance, stage1]
+---
+cqent: 1
+kind: logic
+id: tw-imp
+name: { es: "TW→ (Hilbert, fragmento implicacional de TW)", en: "TW→ (Hilbert, implicational fragment of TW)" }
+sources:
+  - { ref: DR02, where: "sec. 1.3, p. 10: T→ without Contraction ((1), (2), (2′) and modus ponens)" }
+language: { connectives: [imp], display: { imp: "→" } }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp]
+rules:
+  - { id: S1, role: axiom, label: { unicode: "(1)", latex: "(1)" }, conclusion: "⊢ A → A",
+      source: { ref: DR02, where: "p. 10" } }
+  - { id: S2, role: axiom, label: { unicode: "(2)", latex: "(2)" }, conclusion: "⊢ (A → B) → ((C → A) → (C → B))",
+      source: { ref: DR02, where: "p. 10, Prefixing" } }
+  - { id: S2p, role: axiom, label: { unicode: "(2′)", latex: "(2')" }, conclusion: "⊢ (A → B) → ((B → C) → (A → C))",
+      source: { ref: DR02, where: "p. 10, Suffixing" } }
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor: TW→ (= P-W, T-W) como sistema de teoremas."
+  en: "Verifier and Constructor only: TW→ (= P-W, T-W) as a system of theorems."
+  fragment: true
+  omitted: ["conectivos distintos de →", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, relevance, stage1]

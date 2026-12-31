@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Operational rules of the Gentzen family (LK, LJ). Shared context in the additive rules
+# (and_R, or_L), separate contexts in imp_L [Pao02 Def. 1.3, 2.4]. 'invertible' marks the
+# rules search may commit to in LK; LJ lists the exceptions in search.not_invertible.
+cqent: 1
+kind: ruleset
+id: gentzen-2s
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: neg_L, connective: neg, role: operational, invertible: true, label: { unicode: "¬L", latex: "\\neg L" },
+      premises: ["Γ ⇒ Δ, A"], conclusion: "¬A, Γ ⇒ Δ" }
+  - { id: neg_R, connective: neg, role: operational, invertible: true, label: { unicode: "¬R", latex: "\\neg R" },
+      premises: ["A, Γ ⇒ Δ"], conclusion: "Γ ⇒ Δ, ¬A" }
+  - { id: and_L1, connective: and, role: operational, label: { unicode: "∧L₁", latex: "\\wedge L_1" },
+      premises: ["A, Γ ⇒ Δ"], conclusion: "A ∧ B, Γ ⇒ Δ" }
+  - { id: and_L2, connective: and, role: operational, label: { unicode: "∧L₂", latex: "\\wedge L_2" },
+      premises: ["B, Γ ⇒ Δ"], conclusion: "A ∧ B, Γ ⇒ Δ" }
+  - { id: and_R, connective: and, role: operational, invertible: true, label: { unicode: "∧R", latex: "\\wedge R" },
+      premises: ["Γ ⇒ Δ, A", "Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ∧ B" }
+  - { id: or_L, connective: or, role: operational, invertible: true, label: { unicode: "∨L", latex: "\\vee L" },
+      premises: ["A, Γ ⇒ Δ", "B, Γ ⇒ Δ"], conclusion: "A ∨ B, Γ ⇒ Δ" }
+  - { id: or_R1, connective: or, role: operational, label: { unicode: "∨R₁", latex: "\\vee R_1" },
+      premises: ["Γ ⇒ Δ, A"], conclusion: "Γ ⇒ Δ, A ∨ B" }
+  - { id: or_R2, connective: or, role: operational, label: { unicode: "∨R₂", latex: "\\vee R_2" },
+      premises: ["Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ∨ B" }
+  - { id: imp_L, connective: imp, role: operational, label: { unicode: "⊃L", latex: "\\supset L" },
+      premises: ["Γ ⇒ Δ, A", "B, Π ⇒ Σ"], conclusion: "A ⊃ B, Γ, Π ⇒ Δ, Σ" }
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "⊃R", latex: "\\supset R" },
+      premises: ["A, Γ ⇒ Δ, B"], conclusion: "Γ ⇒ Δ, A ⊃ B" }

@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# ST over the valuations based on the Schutte tables [TB25 Defs. 3.2.12 and 3.3.6]: every valuation
+# that respects the (non-deterministic) tables counts, also the non-uniform ones.
+# st-sch has the same inferences as CL (Fact 3.2.15) and, as metainferences, those that LK without
+# Cut derives (Thm. 3.3.29). It is a semantic logic: the calculus it relates to is `st-lk`.
+cqent: 1
+kind: logic
+id: st-sch
+name: { es: "ST sobre valuaciones de Schütte (ST^Sch)", en: "ST over Schütte valuations (ST^Sch)" }
+sources:
+  - { ref: TB25, where: "Def. 3.3.6, p. 74; Fig. 3.2, p. 67; Fact 3.2.15, p. 69" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: schutte
+  standard: { prem: { values: ["1"] }, conc: { values: ["1", "½"] } }
+  valuations: { base: legal }
+latex: { macros: { "\\ST": "\\mathsf{ST}" } }
+tags: [metainferential, schutte]

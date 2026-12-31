@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# LG (abelian logic): LC plus the empty sequent as an axiom (equivalently LLΛ + →L*, ⅋L*, ⊗R*, BW, BC)
+# [Pao02 Def. 2.15, p. 58]. In LG BC is redundant (Prop. 2.17, p. 59).
+cqent: 1
+kind: logic
+id: lg
+extends: lc
+name: { es: "LG (lógica abeliana)", en: "LG (abelian logic)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.15, p. 58; Props. 2.17, 2.19" }
+rules:
+  - { id: empty_ax, role: axiom, label: { unicode: "Λ", latex: "\\Lambda" }, conclusion: "⇒",
+      source: { ref: Pao02, where: "Def. 2.15, p. 58" } }
+latex: { macros: { "\\LG": "\\mathsf{LG}" } }
+tags: [substructural, abelian, tanda1]

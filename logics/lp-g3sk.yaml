@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# LP in G3SK: the inference Γ ⇒ Δ is valid in LP iff t:Γ ⇒ t:Δ is derivable [CTL22 Obs. 6, Cor. 1].
+cqent: 1
+kind: logic
+id: lp-g3sk
+extends: g3sk
+name: { es: "LP en G3SK", en: "LP in G3SK" }
+sources:
+  - { ref: CTL22, where: "Obs. 6, Cor. 1" }
+  - { ref: PD23, where: "§8.1" }
+encode: { from: two-sided, to: labelled, left: t, right: t }

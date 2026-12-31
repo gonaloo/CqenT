@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The three-valued matrix with which da Costa refutes fifteen schemas in C1 [dC74 Thm. 2, p. 499].
+# It is a REFUTER only (V19): a schema that takes a non-designated value in it is not a theorem of C1;
+# a schema valid in it is not thereby a theorem (no finite matrix characterises C1: dC74 Thm. 10).
+# The Hilbert systems of da Costa are in hilbert-dc74.yaml.
+cqent: 1
+kind: logic
+id: c1-matrix
+name: { es: "Matriz de refutación de da Costa para C₁", en: "da Costa's refutation matrix for C₁" }
+sources:
+  - { ref: dC74, where: "Thm. 2, p. 499" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: []
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: set }
+semantics:
+  kind: standard
+  matrix: dc74
+  standard: { prem: { values: ["1", "2"] }, conc: { values: ["1", "2"] } }
+  sound_only: true
+  semantic_source: { ref: dC74, where: "Thm. 2, p. 499" }
+scope:
+  es: "Solo refuta: no hay semántica característica de C₁. La equivalencia ∼ de dC74 no está definida en las páginas leídas (los hechos que la usan quedan pendientes)."
+  en: "Refutes only: there is no characteristic semantics for C₁. The equivalence ∼ of dC74 is not defined in the pages read (the facts that use it stay pending)."
+  fragment: true
+  omitted: ["equivalencia ∼ de dC74 Thm. 2", "completitud"]
+tags: [matrix, paraconsistent, refuter]

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: la
+extends: ll
+name: { es: "LA (lógica afín)", en: "LA (affine logic)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.12, p. 55 (LL + WL + WR)" }
+switches: { weakening_left: "on", weakening_right: "on" }
+search:
+  complete_source: "Pao02 ch. 3 sec. 1.2 pp. 94-95 (Cut is admissible); weakening is pushed to the axioms (closure), no contraction"
+latex: { macros: { "\\LA": "\\mathsf{LA}" } }
+tags: [substructural, affine, stage1]

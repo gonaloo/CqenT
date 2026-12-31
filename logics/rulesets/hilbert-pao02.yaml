@@ -1,0 +1,191 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Axioms and rules of the Hilbert systems of Paoli [Pao02 Defs. 2.23-2.25, pp. 69-70] with
+# derivations from hypotheses [Pao02 Def. 2.31, p. 76, after Tro92]: a sequent is `Γ ⊢ A` with a
+# finite multiset Γ (two-sided, no max_left; V22 and annex R1 point 3). Leaves are `A ⊢ A` (rule hyp)
+# and `⊢ B` with B an axiom (the axioms have an EMPTY left side: a side without a context variable
+# matches exactly); modus ponens adds the contexts (the multisets add up, R1), the adjunction R2
+# keeps the context of both premises, and the rules R3, R4, R5 act on theorems (empty context).
+# Notation: Girard's (D6): tensor ⊗ (Paoli's ⊗), par ⅋ (Paoli's ⊕), bot ⊥ (Paoli's 0),
+# zero 0 (Paoli's ⊥), one 1; the connectives ∧ and ∨ are Paoli's. Each group of schemas is a
+# separate ruleset so that the systems of Def. 2.25 are built with `include`.
+# Rule ids: F6p = F6', F6pp = F6'', and so on.
+cqent: 1
+kind: ruleset
+id: pao02-hl-axioms
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: F1, role: axiom, label: { unicode: "F1", latex: "\\mathrm{F1}" }, conclusion: "⊢ A → A", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F2, role: axiom, label: { unicode: "F2", latex: "\\mathrm{F2}" }, conclusion: "⊢ (A → B) → ((B → C) → (A → C))", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F3, role: axiom, label: { unicode: "F3", latex: "\\mathrm{F3}" }, conclusion: "⊢ (A → (B → C)) → (B → (A → C))", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F4, role: axiom, connective: neg, label: { unicode: "F4", latex: "\\mathrm{F4}" }, conclusion: "⊢ ¬¬A → A", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F5, role: axiom, connective: neg, label: { unicode: "F5", latex: "\\mathrm{F5}" }, conclusion: "⊢ (A → ¬B) → (B → ¬A)", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F6p, role: axiom, connective: and, label: { unicode: "F6′", latex: "\\mathrm{F6}'" }, conclusion: "⊢ (A ∧ B) → A", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F6pp, role: axiom, connective: and, label: { unicode: "F6″", latex: "\\mathrm{F6}''" }, conclusion: "⊢ (A ∧ B) → B", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F7, role: axiom, connective: and, label: { unicode: "F7", latex: "\\mathrm{F7}" }, conclusion: "⊢ ((A → B) ∧ (A → C)) → (A → (B ∧ C))", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F8, role: axiom, connective: one, label: { unicode: "F8", latex: "\\mathrm{F8}" }, conclusion: "⊢ 1", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F9, role: axiom, connective: one, label: { unicode: "F9", latex: "\\mathrm{F9}" }, conclusion: "⊢ 1 → (A → A)", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F10p, role: axiom, connective: bot, label: { unicode: "F10′", latex: "\\mathrm{F10}'" }, conclusion: "⊢ ⊥ → ¬1", source: { ref: Pao02, where: "Def. 2.23, p. 69 (Paoli's 0 is bot)" } }
+  - { id: F10pp, role: axiom, connective: bot, label: { unicode: "F10″", latex: "\\mathrm{F10}''" }, conclusion: "⊢ ¬1 → ⊥", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F11p, role: axiom, connective: or, label: { unicode: "F11′", latex: "\\mathrm{F11}'" }, conclusion: "⊢ (A ∨ B) → ¬(¬A ∧ ¬B)", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F11pp, role: axiom, connective: or, label: { unicode: "F11″", latex: "\\mathrm{F11}''" }, conclusion: "⊢ ¬(¬A ∧ ¬B) → (A ∨ B)", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F12p, role: axiom, connective: par, label: { unicode: "F12′", latex: "\\mathrm{F12}'" }, conclusion: "⊢ (A ⅋ B) → (¬A → B)", source: { ref: Pao02, where: "Def. 2.23, p. 69 (Paoli's ⊕ is par)" } }
+  - { id: F12pp, role: axiom, connective: par, label: { unicode: "F12″", latex: "\\mathrm{F12}''" }, conclusion: "⊢ (¬A → B) → (A ⅋ B)", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F13p, role: axiom, connective: tensor, label: { unicode: "F13′", latex: "\\mathrm{F13}'" }, conclusion: "⊢ (A ⊗ B) → ¬(¬A ⅋ ¬B)", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+  - { id: F13pp, role: axiom, connective: tensor, label: { unicode: "F13″", latex: "\\mathrm{F13}''" }, conclusion: "⊢ ¬(¬A ⅋ ¬B) → (A ⊗ B)", source: { ref: Pao02, where: "Def. 2.23, p. 69" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-derivation
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: hyp, role: axiom, label: { unicode: "Hyp", latex: "\\mathrm{Hyp}" }, conclusion: "A ⊢ A",
+      source: { ref: Pao02, where: "Def. 2.31, p. 76 (leaf A ⊢ A)" } }
+  - { id: MP, role: operational, connective: imp, label: { unicode: "R1", latex: "\\mathrm{R1}" },
+      premises: ["Γ ⊢ A", "Δ ⊢ A → B"], conclusion: "Γ, Δ ⊢ B",
+      source: { ref: Pao02, where: "Def. 2.31, p. 76 (→E: the multisets Γ and Δ add up)" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-adjunction
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: adj, role: operational, connective: and, label: { unicode: "R2", latex: "\\mathrm{R2}" },
+      premises: ["Γ ⊢ A", "Γ ⊢ B"], conclusion: "Γ ⊢ A ∧ B",
+      source: { ref: Pao02, where: "Def. 2.23, p. 69 (R2); ∧I of the proof of Prop. 2.39, p. 77 (same context)" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-f14
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: F14, role: axiom, label: { unicode: "F14", latex: "\\mathrm{F14}" }, conclusion: "⊢ (A → (A → B)) → (A → B)", source: { ref: Pao02, where: "Def. 2.24, p. 69 (contraction)" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-f15
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: F15, role: axiom, label: { unicode: "F15", latex: "\\mathrm{F15}" }, conclusion: "⊢ A → (B → A)", source: { ref: Pao02, where: "Def. 2.24, p. 69 (weakening)" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-f16
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: F16, role: axiom, label: { unicode: "F16", latex: "\\mathrm{F16}" }, conclusion: "⊢ A → (A → A)", source: { ref: Pao02, where: "Def. 2.24, p. 69 (mingle)" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-f18
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: F18, role: axiom, label: { unicode: "F18", latex: "\\mathrm{F18}" }, conclusion: "⊢ ((A → B) → B) → ((B → A) → A)", source: { ref: Pao02, where: "Def. 2.24, p. 69" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-f21
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: F21, role: axiom, connective: neg, label: { unicode: "F21", latex: "\\mathrm{F21}" }, conclusion: "⊢ ¬(A → A)", source: { ref: Pao02, where: "Def. 2.24, p. 69" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-f22
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: F22, role: axiom, connective: neg, label: { unicode: "F22", latex: "\\mathrm{F22}" }, conclusion: "⊢ ((A → ¬A) → A) → A", source: { ref: Pao02, where: "Def. 2.24, p. 69" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-f23
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: F23, role: axiom, connective: bot, label: { unicode: "F23", latex: "\\mathrm{F23}" }, conclusion: "⊢ 1 → ⊥", source: { ref: Pao02, where: "Def. 2.24, p. 69 (Paoli's 0 is bot)" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-hc
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: F17, role: axiom, label: { unicode: "F17", latex: "\\mathrm{F17}" }, conclusion: "⊢ (A → A) → (B → B)", source: { ref: Pao02, where: "Def. 2.24, p. 69" } }
+  - { id: F19, role: axiom, connective: neg, label: { unicode: "F19", latex: "\\mathrm{F19}" }, conclusion: "⊢ ¬(A → A) → (B → B)", source: { ref: Pao02, where: "Def. 2.24, p. 69" } }
+  - { id: F20, role: axiom, connective: neg, label: { unicode: "F20", latex: "\\mathrm{F20}" }, conclusion: "⊢ (¬(A → A) → (B → B)) → (C → C)", source: { ref: Pao02, where: "Def. 2.24, p. 69" } }
+  - { id: F24, role: axiom, connective: one, label: { unicode: "F24", latex: "\\mathrm{F24}" }, conclusion: "⊢ (A → A) → 1", source: { ref: Pao02, where: "Def. 2.24, p. 69" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-f27-2
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: F27, role: axiom, connective: par, label: { unicode: "F27 (n=2)", latex: "\\mathrm{F27}_{2}" },
+      conclusion: "⊢ (A ⅋ A ⅋ A) → (A ⅋ A)", source: { ref: Pao02, where: "Def. 2.24, p. 69 ((n+1).A → n.A with n = 2; n.A is A ⅋ ... ⅋ A, Def. 2.18)" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-f27-3
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: F27, role: axiom, connective: par, label: { unicode: "F27 (n=3)", latex: "\\mathrm{F27}_{3}" },
+      conclusion: "⊢ (A ⅋ A ⅋ A ⅋ A) → (A ⅋ A ⅋ A)", source: { ref: Pao02, where: "Def. 2.24, p. 69 ((n+1).A → n.A with n = 3)" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-f28
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: F28p, role: axiom, connective: or, label: { unicode: "F28′", latex: "\\mathrm{F28}'" }, conclusion: "⊢ (A ∧ (B ∨ C)) → ((A ∧ B) ∨ (A ∧ C))", source: { ref: Pao02, where: "Def. 2.24, p. 69 (distribution)" } }
+  - { id: F28pp, role: axiom, connective: or, label: { unicode: "F28″", latex: "\\mathrm{F28}''" }, conclusion: "⊢ ((A ∨ B) ∧ (A ∨ C)) → (A ∨ (B ∧ C))", source: { ref: Pao02, where: "Def. 2.24, p. 69" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-hrmi-rules
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: R3, role: operational, connective: par, label: { unicode: "R3", latex: "\\mathrm{R3}" },
+      premises: ["⊢ (B → B) ⅋ (C → C)", "⊢ B", "⊢ C"], conclusion: "⊢ B ∧ C",
+      source: { ref: Pao02, where: "Def. 2.24, p. 69 (R+(B,C) := (B → B) ⅋ (C → C); a rule on theorems)" } }
+  - { id: R4, role: operational, connective: par, label: { unicode: "R4", latex: "\\mathrm{R4}" },
+      premises: ["⊢ (B → B) ⅋ (C → C)"], conclusion: "⊢ (A ∧ (B ∨ C)) → ((A ∧ B) ∨ (A ∧ C))",
+      source: { ref: Pao02, where: "Def. 2.24, p. 69 (a rule on theorems)" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-hlb
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: F25, role: axiom, connective: top, label: { unicode: "F25", latex: "\\mathrm{F25}" }, conclusion: "⊢ A → ⊤", source: { ref: Pao02, where: "Def. 2.24, p. 69" } }
+  - { id: F26p, role: axiom, connective: zero, label: { unicode: "F26′", latex: "\\mathrm{F26}'" }, conclusion: "⊢ 0 → ¬⊤", source: { ref: Pao02, where: "Def. 2.24, p. 69 (Paoli's ⊥ is zero)" } }
+  - { id: F26pp, role: axiom, connective: zero, label: { unicode: "F26″", latex: "\\mathrm{F26}''" }, conclusion: "⊢ ¬⊤ → 0", source: { ref: Pao02, where: "Def. 2.24, p. 69" } }
+---
+cqent: 1
+kind: ruleset
+id: pao02-hle
+format: two-sided
+context_compat: [multiset]
+rules:
+  - { id: F29, role: axiom, connective: bang, label: { unicode: "F29", latex: "\\mathrm{F29}" }, conclusion: "⊢ B → (!A → B)", source: { ref: Pao02, where: "Def. 2.24, p. 70" } }
+  - { id: F30, role: axiom, connective: bang, label: { unicode: "F30", latex: "\\mathrm{F30}" }, conclusion: "⊢ (!A → (!A → !B)) → (!A → !B)", source: { ref: Pao02, where: "Def. 2.24, p. 70" } }
+  - { id: F31, role: axiom, connective: bang, label: { unicode: "F31", latex: "\\mathrm{F31}" }, conclusion: "⊢ !(A → B) → (!A → !B)", source: { ref: Pao02, where: "Def. 2.24, p. 70" } }
+  - { id: F32, role: axiom, connective: bang, label: { unicode: "F32", latex: "\\mathrm{F32}" }, conclusion: "⊢ !A → A", source: { ref: Pao02, where: "Def. 2.24, p. 70" } }
+  - { id: F33, role: axiom, connective: bang, label: { unicode: "F33", latex: "\\mathrm{F33}" }, conclusion: "⊢ !A → !!A", source: { ref: Pao02, where: "Def. 2.24, p. 70" } }
+  - { id: F34p, role: axiom, connective: whynot, label: { unicode: "F34′", latex: "\\mathrm{F34}'" }, conclusion: "⊢ ?A → ¬!¬A", source: { ref: Pao02, where: "Def. 2.24, p. 70" } }
+  - { id: F34pp, role: axiom, connective: whynot, label: { unicode: "F34″", latex: "\\mathrm{F34}''" }, conclusion: "⊢ ¬!¬A → ?A", source: { ref: Pao02, where: "Def. 2.24, p. 70" } }
+  - { id: R5, role: operational, connective: bang, label: { unicode: "R5", latex: "\\mathrm{R5}" },
+      premises: ["⊢ A"], conclusion: "⊢ !A", source: { ref: Pao02, where: "Def. 2.24, p. 70 (from ⊢ A infer ⊢ !A: empty context)" } }

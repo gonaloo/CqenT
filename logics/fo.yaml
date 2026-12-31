@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# First-order G3c and G3i [NvP01 ch. 4], with a bounded finite-domain refuter (classical).
+cqent: 1
+kind: logic
+id: fo-g3c
+name: { es: "G3c de primer orden (Negri y von Plato)", en: "First-order G3c (Negri and von Plato)" }
+sources:
+  - { ref: NvP01, where: "ch. 4, pp. 61-86" }
+language:
+  connectives: [and, or, imp]
+  constants: [bot]
+  quantifiers: [forall, exists]
+  terms:
+    variables: { names: [x, y, z, u, v, w], indexed: true }
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: multiset }
+include: [fo-g3c]
+admissible:
+  - { rule: cut_shared, source: { ref: NvP01, where: "Thm. 4.2.10" } }
+  - { rule: WL, source: { ref: NvP01, where: "Thm. 4.2.7" } }
+  - { rule: WR, source: { ref: NvP01, where: "Thm. 4.2.7" } }
+  - { rule: CL, source: { ref: NvP01, where: "Thm. 4.2.9" } }
+  - { rule: CR, source: { ref: NvP01, where: "Thm. 4.2.9" } }
+semantics:
+  kind: fo
+  matrix: cl2
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+  quantifiers: { forall: and, exists: or }
+  max_domain: 3
+  sound_only: true
+  semantic_source: { ref: NvP01, where: "Def. 4.4.1 and Thm. 4.4.3; finite models, project reading [D]" }
+search: { strategy: backward, complete: false, depth: 30, loop_modulo_contraction: true, instances: { term_depth: 0, per_formula: 2 } }
+scope:
+  es: "Primer orden clásico sin identidad. La búsqueda instancia un conjunto finito de términos: nunca afirma que un secuente no sea derivable; solo un modelo finito lo refuta. No es LK de Gentzen 1935, cuyas reglas están en los Abschnitte II-III, fuera de la carpeta."
+  en: "Classical first order without identity. The search instantiates a finite pool of terms: it never claims that a sequent is underivable; only a finite model refutes it. This is not the LK of Gentzen 1935, whose rules are in Abschnitte II-III, not available."
+  fragment: false
+latex: { macros: { "\\Gc": "\\mathsf{G3c}" } }
+tags: [classical, first-order]
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: fo-g3i
+name: { es: "G3i de primer orden (Negri y von Plato)", en: "First-order G3i (Negri and von Plato)" }
+sources:
+  - { ref: NvP01, where: "ch. 4, pp. 61-86" }
+language:
+  connectives: [and, or, imp]
+  constants: [bot]
+  quantifiers: [forall, exists]
+  terms:
+    variables: { names: [x, y, z, u, v, w], indexed: true }
+  display: { imp: "⊃" }
+sequent: { format: two-sided, context: multiset, max_right: 1 }
+include: [fo-g3i]
+admissible:
+  - { rule: cut_shared, source: { ref: NvP01, where: "Thm. 4.2.5" } }
+  - { rule: WL, source: { ref: NvP01, where: "Thm. 4.2.2" } }
+  - { rule: CL, source: { ref: NvP01, where: "Thm. 4.2.4" } }
+semantics:
+  kind: fo
+  matrix: cl2
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+  quantifiers: { forall: and, exists: or }
+  max_domain: 3
+  sound_only: true
+  semantic_source: { ref: NvP01, where: "Thm. 4.4.3; a classical finite countermodel also refutes G3i (intuitionistic derivations are classical), project reading [D]" }
+search: { strategy: backward, complete: false, depth: 30, loop_modulo_contraction: true, instances: { term_depth: 0, per_formula: 2 } }
+scope:
+  es: "Primer orden intuicionista sin identidad. La búsqueda nunca afirma que un secuente no sea derivable; solo lo refuta un modelo finito clásico, y lo clásicamente válido pero no intuicionista queda «desconocido». No es LJ de Gentzen 1935, cuyas reglas están en los Abschnitte II-III, fuera de la carpeta."
+  en: "Intuitionistic first order without identity. The search never claims that a sequent is underivable; only a classical finite model refutes it, and what is classically but not intuitionistically valid stays «unknown». This is not the LJ of Gentzen 1935, whose rules are in Abschnitte II-III, not available."
+  fragment: false
+latex: { macros: { "\\Gi": "\\mathsf{G3i}" } }
+tags: [intuitionistic, first-order]

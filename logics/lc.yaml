@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# LC (Casari's comparative logic): LL with →L*, ⅋L* and ⊗R* generalized and the balanced structural
+# rules BW and BC [Pao02 Def. 2.14, p. 58]. Language of LL without the additive units (Prop. 2.17 adds
+# ⊥L and ⊤R to LG to show that the result is trivial).
+cqent: 1
+kind: logic
+id: lc
+extends: ll
+name: { es: "LC (lógica comparativa de Casari)", en: "LC (Casari's comparative logic)" }
+sources:
+  - { ref: Pao02, where: "Def. 2.14, p. 58; Props. 2.15-2.18, Table 2.2" }
+language:
+  connectives: [neg, and, or, tensor, par, imp]
+  constants: [one, bot]
+include: [structural-2s, gentzen-2s, linear-2s, lc-rules]
+semantics: { kind: none }
+search:
+  complete: false
+  contraction_budget: 0
+  depth: 60
+  # Cut elimination is not stated for LC or its extensions, so the additive rules are not assumed
+  # invertible (with BW or ML/MR the commitment to ∧R loses proofs).
+  not_invertible: [and_R, or_L]
+  incomplete_source: "Pao02 states no decision procedure for LC; BC grows a sequent backwards and the search does not use it"
+scope:
+  es: "Los casos (b) de →L*, ⅋L* y ⊗R* son la lectura del lector (dudas D9); BC queda fuera de la búsqueda."
+  en: "Cases (b) of →L*, ⅋L* and ⊗R* are the reader's reading (doubt D9); BC is outside the search."
+  fragment: false
+latex: { macros: { "\\LC": "\\mathsf{LC}" } }
+tags: [substructural, relevant, tanda1]

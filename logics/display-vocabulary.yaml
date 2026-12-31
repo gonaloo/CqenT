@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Vocabulary of the display calculi of Belnap [Bel82] and Wansing [Wan98] (P5.3b): structural operators
+# and the few connectives the shared vocabulary lacks. In the Wansing calculi the connectives
+# [F] and <F> are the shared `box` and `dia`; [P] and <P> are `dsp_pbox` and `dsp_pdia`.
+# Belnap writes the structural star as a suffix (X*) and Wansing as a prefix (*X): two operators
+# that share the glyph and are never in one logic. The operators of the second family of
+# DL{r,b} [Bel82 sec. 5.2] carry the index b.
+cqent: 1
+kind: vocabulary
+connectives:
+  - { id: dsp_pbox, arity: 1, fixity: prefix, prec: 90, unicode: "■", aliases: ["pbox"], latex: "\\blacksquare" }
+  - { id: dsp_pdia, arity: 1, fixity: prefix, prec: 90, unicode: "◆", aliases: ["pdia"], latex: "\\blacklozenge" }
+  - { id: dsp_equiv, arity: 2, fixity: infixn, prec: 10, unicode: "≡", aliases: ["<->"], latex: "\\equiv" }
+  # The connectives of the boolean family b inside DL{r,b} (the family r uses the shared ones).
+  - { id: dsp_and_b, arity: 2, fixity: infixl, prec: 40, unicode: "∧ᵦ", aliases: ["/\\b"], latex: "\\wedge_{b}" }
+  - { id: dsp_or_b, arity: 2, fixity: infixl, prec: 30, unicode: "∨ᵦ", aliases: ["\\/b"], latex: "\\vee_{b}" }
+  - { id: dsp_neg_b, arity: 1, fixity: prefix, prec: 90, unicode: "¬ᵦ", aliases: ["~b"], latex: "\\neg_{b}" }
+  - { id: dsp_imp_b, arity: 2, fixity: infixr, prec: 20, unicode: "→ᵦ", aliases: ["->b"], latex: "\\rightarrow_{b}" }
+  - { id: dsp_top_b, arity: 0, fixity: prefix, prec: 0, unicode: "t_b", aliases: [], latex: "t_{b}" }
+  - { id: dsp_bot_b, arity: 0, fixity: prefix, prec: 0, unicode: "f_b", aliases: [], latex: "f_{b}" }
+structural_operators:
+  - { id: dsp_unit, arity: 0, unicode: "I", latex: "I", fixity: nullary, prec: 0 }
+  - { id: dsp_comp, arity: 2, unicode: "∘", aliases: ["%"], latex: "\\circ", fixity: infixl, prec: 2 }
+  - { id: dsp_star, arity: 1, unicode: "*", latex: "{}^{*}", fixity: postfix, prec: 5 }
+  - { id: dsp_pstar, arity: 1, unicode: "*", latex: "{*}", fixity: prefix, prec: 5 }
+  - { id: dsp_bullet, arity: 1, unicode: "•", aliases: ["@"], latex: "\\bullet", fixity: prefix, prec: 5 }
+  - { id: dsp_unit_b, arity: 0, unicode: "I_b", latex: "I_{b}", fixity: nullary, prec: 0 }
+  - { id: dsp_comp_b, arity: 2, unicode: "∘ᵦ", aliases: ["%b"], latex: "\\circ_{b}", fixity: infixl, prec: 2 }
+  - { id: dsp_minus, arity: 1, unicode: "−", aliases: [], latex: "{}^{-}", fixity: postfix, prec: 5 }

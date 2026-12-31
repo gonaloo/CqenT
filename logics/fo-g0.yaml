@@ -1,0 +1,115 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# First-order G0c [NvP01 §5.1, pp. 88-97 (rules on pp. 95-96)]: weakening and contraction are primitive, Cut is admissible (Thm. 5.1.4).
+# The names lk/lj are not used: these are not the calculi of Gentzen 1935 (docs/plan-v1.1.md, R7.1).
+cqent: 1
+kind: logic
+id: fo-g0c
+name: { es: "G0c de primer orden (Negri y von Plato)", en: "First-order G0c (Negri and von Plato)" }
+sources:
+  - { ref: NvP01, where: "§5.1, pp. 88-97 (rules on pp. 95-96); Thm. 5.1.4 (Cut admissible)" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [bot]
+  quantifiers: [forall, exists]
+  display: { imp: "⊃" }
+  abbreviations: { neg: "A ⊃ ⊥" }
+  terms:
+    variables: { names: [x, y, z, u, v, w], indexed: true }
+    constants: [a, b, c, d]
+    functions: { f: 1, g: 2 }
+    predicates: { P: 1, Q: 1, R: 2 }
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s, fo-g0c-rules]
+switches:
+  identity: "on"
+  cut: "off"
+  weakening_left: "on"
+  weakening_right: "on"
+  contraction_left: "on"
+  contraction_right: "on"
+  exchange_left: implicit
+  exchange_right: implicit
+admissible:
+  - { rule: cut_split, source: { ref: NvP01, where: "Thm. 5.1.4" } }
+semantics:
+  kind: fo
+  matrix: cl2
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+  quantifiers: { forall: and, exists: or }
+  max_domain: 3
+  max_models: 200000
+  sound_only: true
+  semantic_source: { ref: NvP01, where: "Def. 4.4.1 and Thm. 4.4.3; finite models are the reader's reading" }
+search:
+  strategy: backward
+  complete: false
+  contraction_budget: 2
+  depth: 40
+  instances: { term_depth: 0, per_formula: 2 }
+  incomplete_source: "weakening and contraction are primitive and first order has no decision procedure: the backward search is bounded (NvP01 p. 82)"
+scope:
+  es: "G0c de primer orden de Negri y von Plato; no es LK de Gentzen 1935, cuyas reglas están en los Abschnitte II–III, fuera de la carpeta. Sin decisión: el refutador solo busca modelos finitos clásicos con 1 ≤ |D| ≤ 3, y no encontrar contramodelo no prueba nada."
+  en: "First-order G0c of Negri and von Plato; it is not Gentzen's 1935 LK, whose rules are in sections II–III, not available to the project. No decision procedure: the refuter only searches finite classical models with 1 ≤ |D| ≤ 3, and finding no countermodel proves nothing."
+  fragment: true
+  omitted: ["GN", "GM"]
+latex: { macros: { "\\Gzcfo": "\\mathsf{G0c}" } }
+tags: [classical, gentzen, first-order]
+---
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# First-order G0i [NvP01 §5.1, pp. 88-91 (rules on p. 89)]: weakening and contraction are primitive, Cut is admissible (Thm. 5.1.2).
+# The names lk/lj are not used: these are not the calculi of Gentzen 1935 (docs/plan-v1.1.md, R7.1).
+cqent: 1
+kind: logic
+id: fo-g0i
+name: { es: "G0i de primer orden (Negri y von Plato)", en: "First-order G0i (Negri and von Plato)" }
+sources:
+  - { ref: NvP01, where: "§5.1, pp. 88-91 (rules on p. 89); Thm. 5.1.2 (Cut admissible)" }
+language:
+  connectives: [neg, and, or, imp]
+  constants: [bot]
+  quantifiers: [forall, exists]
+  display: { imp: "⊃" }
+  abbreviations: { neg: "A ⊃ ⊥" }
+  terms:
+    variables: { names: [x, y, z, u, v, w], indexed: true }
+    constants: [a, b, c, d]
+    functions: { f: 1, g: 2 }
+    predicates: { P: 1, Q: 1, R: 2 }
+sequent: { format: two-sided, context: multiset, max_right: 1 }
+include: [structural-2s, fo-g0i-rules]
+switches:
+  identity: "on"
+  cut: "off"
+  weakening_left: "on"
+  weakening_right: "off"
+  contraction_left: "on"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+admissible:
+  - { rule: cut_split, source: { ref: NvP01, where: "Thm. 5.1.2" } }
+semantics:
+  kind: fo
+  matrix: cl2
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+  quantifiers: { forall: and, exists: or }
+  max_domain: 3
+  max_models: 200000
+  sound_only: true
+  semantic_source: { ref: NvP01, where: "Def. 4.4.1 and Thm. 4.4.3; that a classical countermodel also refutes the intuitionistic calculus is the reader's inference" }
+search:
+  strategy: backward
+  complete: false
+  contraction_budget: 2
+  depth: 40
+  instances: { term_depth: 0, per_formula: 2 }
+  incomplete_source: "weakening and contraction are primitive and first order has no decision procedure: the backward search is bounded (NvP01 p. 82)"
+scope:
+  es: "G0i de primer orden de Negri y von Plato; no es LJ de Gentzen 1935, cuyas reglas están en los Abschnitte II–III, fuera de la carpeta. Sin decisión: el refutador solo busca modelos finitos clásicos con 1 ≤ |D| ≤ 3, y no encontrar contramodelo no prueba nada."
+  en: "First-order G0i of Negri and von Plato; it is not Gentzen's 1935 LJ, whose rules are in sections II–III, not available to the project. No decision procedure: the refuter only searches finite classical models with 1 ≤ |D| ≤ 3, and finding no countermodel proves nothing."
+  fragment: true
+  omitted: ["GN", "GM"]
+latex: { macros: { "\\Gzifo": "\\mathsf{G0i}" } }
+tags: [intuitionistic, gentzen, first-order]

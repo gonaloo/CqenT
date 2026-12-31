@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# CLL_if: classical linear logic without exponentials with two implications, multiplicative → and additive
+# ⊃, and two falsities [Tro92 §4.5, pp. 43-44; the same calculus is TB25 p. 185, Rubin et al.]. By function
+# (Anexo R1): the multiplicative falsum (⊥ₘ, axiom ⊥ ⇒ and rule R⊥) is the id 'bot'; the additive one (⊥ₐ,
+# axiom Γ, 0 ⇒ Δ) is the id 'zero'. Tro92 draws them the other way round (his 0 and ⊥). Cut is eliminable
+# and CLL_if is equivalent to CLL₀ (Tro92 Thm. 4.6, p. 44).
+cqent: 1
+kind: logic
+id: cll-if
+name: { es: "CLL_if (lineal clásica con dos implicaciones)", en: "CLL_if (classical linear logic with two implications)" }
+sources:
+  - { ref: Tro92, where: "§4.5, pp. 43-44; Thm. 4.6" }
+  - { ref: TB25, where: "§5.2.4.3, p. 185 (Rubin et al.), Fact 5.2.36" }
+language:
+  connectives: [imp, aimp]
+  constants: [bot, zero]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "L⊥", latex: "L\\bot" },
+      conclusion: "⊥ ⇒", source: { ref: TB25, where: "p. 185" } }
+  - { id: bot_R, connective: bot, role: operational, invertible: true, label: { unicode: "R⊥", latex: "R\\bot" },
+      premises: ["Γ ⇒ Δ"], conclusion: "Γ ⇒ ⊥, Δ", source: { ref: TB25, where: "p. 185" } }
+  - { id: zero_L, role: axiom, connective: zero, label: { unicode: "L0", latex: "L0" },
+      conclusion: "Γ, 0 ⇒ Δ", source: { ref: TB25, where: "p. 185" } }
+  - { id: imp_R, connective: imp, role: operational, invertible: true, label: { unicode: "R→", latex: "R\\to" },
+      premises: ["Γ, A ⇒ B, Δ"], conclusion: "Γ ⇒ A → B, Δ", source: { ref: TB25, where: "p. 185" } }
+  - { id: imp_L, connective: imp, role: operational, label: { unicode: "L→", latex: "L\\to" },
+      premises: ["Γ ⇒ A, Δ", "Π, B ⇒ Σ"], conclusion: "Γ, Π, A → B ⇒ Δ, Σ", source: { ref: TB25, where: "p. 185" } }
+  - { id: aimp_L, connective: aimp, role: operational, invertible: true, label: { unicode: "L⊃", latex: "L\\supset" },
+      premises: ["Γ ⇒ A, Δ", "Γ, B ⇒ Δ"], conclusion: "Γ, A ⊃ B ⇒ Δ", source: { ref: TB25, where: "p. 185" } }
+  - { id: aimp_R1, connective: aimp, role: operational, label: { unicode: "R⊃₁", latex: "R\\supset_1" },
+      premises: ["Γ ⇒ B, Δ"], conclusion: "Γ ⇒ A ⊃ B, Δ", source: { ref: TB25, where: "p. 185" } }
+  - { id: aimp_R2, connective: aimp, role: operational, label: { unicode: "R⊃₂", latex: "R\\supset_2" },
+      premises: ["Γ, A ⇒ Δ"], conclusion: "Γ ⇒ A ⊃ B, Δ", source: { ref: TB25, where: "p. 185" } }
+admissible:
+  - { rule: cut_split, source: { ref: Tro92, where: "Thm. 4.6, p. 44; TB25 p. 185 (Sect. 5.2.4.2)" } }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "Tro92 Thm. 4.6 p. 44 (Cut elimination) and no W/C: every backward step shortens the sequent"
+  depth: 200
+latex: { macros: { "\\CLLif": "\\mathsf{CLL}_{if}" } }
+tags: [substructural, linear, implication-falsum, tanda1]

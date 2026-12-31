@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Structural rules of one-sided calculi (|- Γ), guarded by switches. Everything lives in the
+# single side, so the right-hand switches govern it: weakening_right, contraction_right.
+# Identity and Cut use the dual A^⊥ (language.duals / language.atom_negation).
+cqent: 1
+kind: ruleset
+id: structural-1s
+format: one-sided
+context_compat: [multiset, set]
+rules:
+  - { id: id, role: axiom, switch: identity, structural: { kind: identity },
+      label: { unicode: "Id", latex: "\\mathrm{Id}" }, conclusion: "⊢ A^⊥, A",
+      source: { ref: Gir87, where: "Def. 1.15, p. 22" } }
+  - { id: cut_split, role: structural, switch: "cut=split", structural: { kind: cut },
+      label: { unicode: "Cut", latex: "\\mathrm{Cut}" },
+      premises: ["⊢ Γ, A", "⊢ A^⊥, Δ"], conclusion: "⊢ Γ, Δ",
+      source: { ref: Gir87, where: "Def. 1.15, p. 22" } }
+  - { id: W, role: structural, switch: weakening_right, structural: { kind: weakening, slot: items },
+      label: { unicode: "W", latex: "\\mathrm{W}" }, premises: ["⊢ Γ"], conclusion: "⊢ Γ, A" }
+  - { id: C, role: structural, switch: "contraction_right=on", structural: { kind: contraction, slot: items },
+      label: { unicode: "C", latex: "\\mathrm{C}" }, premises: ["⊢ Γ, A, A"], conclusion: "⊢ Γ, A" }
+  - { id: Cn, role: structural, switch: "contraction_right=bounded", structural: { kind: contraction, slot: items },
+      label: { unicode: "Cₙ", latex: "\\mathrm{C}_{n}" }, premises: ["⊢ Γ, A{n+1}"], conclusion: "⊢ Γ, A{n}",
+      source: { ref: Pao02, where: "pp. 62-63" } }

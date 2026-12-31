@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# CL^→ (printed «CM^→» on p. 184): identity, Cut, L⊥ and R⊥, and both the multiplicative and the additive
+# rules for the single conditional →, without weakening or contraction [TB25 §5.2.4.3, pp. 182-183
+# (Rubin et al.)]. It has the same provable sequents and derivable rules as LK, yet Cut is not eliminable
+# (Thm. 5.2.33); the witness is p, q ⇒ p. The search never claims a refutation. Id «CM→» of the plan.
+cqent: 1
+kind: logic
+id: cl-to
+name: { es: "CL^→ («CM^→» en la p. 184 de TB25)", en: "CL^→ («CM^→» on p. 184 of TB25)" }
+sources:
+  - { ref: TB25, where: "§5.2.4.3, pp. 182-184 (Rubin et al.); Thm. 5.2.33" }
+language:
+  connectives: [imp]
+  constants: [bot]
+  display: { imp: "→" }
+sequent: { format: two-sided, context: multiset }
+include: [structural-2s]
+switches:
+  identity: "on"
+  cut: split
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  - { id: bot_L, role: axiom, connective: bot, label: { unicode: "L⊥", latex: "L\\bot" },
+      conclusion: "⊥ ⇒", source: { ref: TB25, where: "p. 182" } }
+  - { id: bot_R, connective: bot, role: operational, label: { unicode: "R⊥", latex: "R\\bot" },
+      premises: ["Γ ⇒ Δ"], conclusion: "Γ ⇒ ⊥, Δ", source: { ref: TB25, where: "p. 182" } }
+  - { id: imp_Lm, connective: imp, role: operational, label: { unicode: "Lm→", latex: "L_m\\to" },
+      premises: ["Γ ⇒ A, Δ", "Π, B ⇒ Σ"], conclusion: "Γ, Π, A → B ⇒ Δ, Σ", source: { ref: TB25, where: "p. 183" } }
+  - { id: imp_Rm, connective: imp, role: operational, label: { unicode: "Rm→", latex: "R_m\\to" },
+      premises: ["Γ, A ⇒ B, Δ"], conclusion: "Γ ⇒ A → B, Δ", source: { ref: TB25, where: "p. 183" } }
+  - { id: imp_La, connective: imp, role: operational, label: { unicode: "La→", latex: "L_a\\to" },
+      premises: ["Γ ⇒ A, Δ", "Γ, B ⇒ Δ"], conclusion: "Γ, A → B ⇒ Δ", source: { ref: TB25, where: "p. 183" } }
+  - { id: imp_Ra1, connective: imp, role: operational, label: { unicode: "Ra→₁", latex: "R_a\\to_1" },
+      premises: ["Γ ⇒ B, Δ"], conclusion: "Γ ⇒ A → B, Δ", source: { ref: TB25, where: "p. 183" } }
+  - { id: imp_Ra2, connective: imp, role: operational, label: { unicode: "Ra→₂", latex: "R_a\\to_2" },
+      premises: ["Γ, A ⇒ Δ"], conclusion: "Γ ⇒ A → B, Δ", source: { ref: TB25, where: "p. 183" } }
+semantics:
+  kind: standard
+  matrix: cl2
+  standard: { prem: { values: ["1"] }, conc: { values: ["1"] } }
+  sound_only: true
+search: { strategy: backward, complete: false, contraction_budget: 0, depth: 60,
+  incomplete_source: "Cut is not eliminable (TB25 Thm. 5.2.33): a cut-free search proves only part of the derivable sequents" }
+scope:
+  es: "La búsqueda no usa Cut: Cut no es eliminable aquí (p, q ⇒ p solo se deriva con Cut)."
+  en: "The search does not use Cut: Cut is not eliminable here (p, q ⇒ p is derivable only with Cut)."
+  fragment: false
+latex: { macros: { "\\CLto": "\\mathbf{CL}^{\\to}" } }
+tags: [classical, implication-falsum, tanda1]

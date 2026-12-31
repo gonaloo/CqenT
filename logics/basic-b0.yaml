@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Basic logic B⁰ (the fragment of Sambin, Battilotti and Faggian's basic logic without implication and
+# exclusion) [Pao02 App. B.3, pp. 281-284]. Visibility: in every rule only the active formulas are on the
+# side of the principal formula, so a pattern with no context variable on a side matches that side exactly.
+# There are no structural rules; composition (Cut) is admissible (p. 284). Pao02's ⊕ is the par '⅋' (D6),
+# Pao02's 0 is the id 'bot' and Pao02's ⊥ the id 'zero' (Anexo R1). The system B itself (→, ←, →O, ←O) and the
+# extensions BL, BR, BS, BLR, BLS, BRS, BLRS are not implemented: B needs an exclusion connective that
+# the vocabulary does not have, and the extensions are only named in the source (p. 285).
+cqent: 1
+kind: logic
+id: basic-b0
+name: { es: "Lógica básica B⁰ (parcial)", en: "Basic logic B⁰ (partial)" }
+sources:
+  - { ref: Pao02, where: "App. B.3, pp. 281-286 (rules on pp. 282-284)" }
+language:
+  connectives: [tensor, par, and, or]
+  constants: [one, bot, top, zero]
+sequent: { format: two-sided, context: multiset }
+switches:
+  identity: "on"
+  cut: "off"
+  weakening_left: "off"
+  weakening_right: "off"
+  contraction_left: "off"
+  contraction_right: "off"
+  exchange_left: implicit
+  exchange_right: implicit
+rules:
+  - { id: id, role: axiom, switch: identity, structural: { kind: identity },
+      label: { unicode: "Id", latex: "\\mathrm{Id}" }, conclusion: "A ⇒ A", source: { ref: Pao02, where: "p. 282" } }
+  - { id: tensor_F, connective: tensor, role: operational, invertible: true, label: { unicode: "⊗F", latex: "\\otimes F" },
+      premises: ["A, B ⇒ Γ"], conclusion: "A ⊗ B ⇒ Γ", source: { ref: Pao02, where: "p. 282" } }
+  - { id: tensor_R, connective: tensor, role: operational, label: { unicode: "⊗R", latex: "\\otimes R" },
+      premises: ["Γ ⇒ A", "Δ ⇒ B"], conclusion: "Γ, Δ ⇒ A ⊗ B", source: { ref: Pao02, where: "p. 282" } }
+  - { id: par_F, connective: par, role: operational, invertible: true, label: { unicode: "⅋F", latex: "\\parr F" },
+      premises: ["Γ ⇒ A, B"], conclusion: "Γ ⇒ A ⅋ B", source: { ref: Pao02, where: "p. 282" } }
+  - { id: par_R, connective: par, role: operational, label: { unicode: "⅋R", latex: "\\parr R" },
+      premises: ["A ⇒ Γ", "B ⇒ Δ"], conclusion: "A ⅋ B ⇒ Γ, Δ", source: { ref: Pao02, where: "p. 282" } }
+  - { id: and_F, connective: and, role: operational, invertible: true, label: { unicode: "∧F", latex: "\\wedge F" },
+      premises: ["Γ ⇒ A", "Γ ⇒ B"], conclusion: "Γ ⇒ A ∧ B", source: { ref: Pao02, where: "p. 282" } }
+  - { id: and_R1, connective: and, role: operational, label: { unicode: "∧R₁", latex: "\\wedge R_1" },
+      premises: ["A ⇒ Γ"], conclusion: "A ∧ B ⇒ Γ", source: { ref: Pao02, where: "p. 282" } }
+  - { id: and_R2, connective: and, role: operational, label: { unicode: "∧R₂", latex: "\\wedge R_2" },
+      premises: ["B ⇒ Γ"], conclusion: "A ∧ B ⇒ Γ", source: { ref: Pao02, where: "p. 282" } }
+  - { id: or_F, connective: or, role: operational, invertible: true, label: { unicode: "∨F", latex: "\\vee F" },
+      premises: ["A ⇒ Γ", "B ⇒ Γ"], conclusion: "A ∨ B ⇒ Γ", source: { ref: Pao02, where: "p. 282" } }
+  - { id: or_R1, connective: or, role: operational, label: { unicode: "∨R₁", latex: "\\vee R_1" },
+      premises: ["Γ ⇒ A"], conclusion: "Γ ⇒ A ∨ B", source: { ref: Pao02, where: "p. 282" } }
+  - { id: or_R2, connective: or, role: operational, label: { unicode: "∨R₂", latex: "\\vee R_2" },
+      premises: ["Γ ⇒ B"], conclusion: "Γ ⇒ A ∨ B", source: { ref: Pao02, where: "p. 282" } }
+  - { id: one_F, connective: one, role: operational, invertible: true, label: { unicode: "1F", latex: "1F" },
+      premises: ["⇒ Γ"], conclusion: "1 ⇒ Γ", source: { ref: Pao02, where: "p. 282" } }
+  - { id: one_R, connective: one, role: axiom, label: { unicode: "1R", latex: "1R" },
+      conclusion: "⇒ 1", source: { ref: Pao02, where: "p. 282" } }
+  - { id: bot_F, connective: bot, role: operational, invertible: true, label: { unicode: "0F", latex: "0F" },
+      premises: ["Γ ⇒"], conclusion: "Γ ⇒ ⊥", source: { ref: Pao02, where: "p. 282 (Pao02's 0)" } }
+  - { id: bot_R, connective: bot, role: axiom, label: { unicode: "0R", latex: "0R" },
+      conclusion: "⊥ ⇒", source: { ref: Pao02, where: "p. 282 (Pao02's 0)" } }
+  - { id: top_F, connective: top, role: axiom, label: { unicode: "⊤F", latex: "\\top F" },
+      conclusion: "Γ ⇒ ⊤", source: { ref: Pao02, where: "p. 282" } }
+  - { id: zero_F, connective: zero, role: axiom, label: { unicode: "⊥F", latex: "\\bot F" },
+      conclusion: "0 ⇒ Γ", source: { ref: Pao02, where: "p. 282 (Pao02's ⊥)" } }
+admissible:
+  - { rule: cut_split, source: { ref: Pao02, where: "p. 284" } }
+search:
+  strategy: backward
+  complete: true
+  complete_source: "Pao02 App. B.3 p. 284 (composition is admissible; no structural rules, so every backward step shortens the sequent)"
+  depth: 200
+scope:
+  es: "Solo B⁰: sin → ni ← (falta el conectivo de exclusión) y sin las extensiones BL…BLRS, que la fuente solo nombra."
+  en: "B⁰ only: no → or ← (no exclusion connective in the vocabulary) and no extensions BL…BLRS, which the source only names."
+  fragment: true
+  omitted: ["→ and ← of B", "→O and ←O", "BL, BR, BS, BLR, BLS, BRS, BLRS"]
+latex: { macros: { "\\Bzero": "\\mathsf{B}^{0}" } }
+tags: [substructural, basic-logic, tanda1]

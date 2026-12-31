@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+cqent: 1
+kind: logic
+id: cll-wc
+extends: mall
+name: { es: "MALL + W + C (un lado)", en: "MALL + W + C (one-sided)" }
+sources:
+  - { ref: Gir87, where: "p. 23 (with W and C the additive and multiplicative connectives collapse)" }
+  - { ref: Pao02, where: "p. 55" }
+switches: { weakening_right: "on", contraction_right: "on" }
+search: { complete: false, contraction_budget: 2, depth: 40 }
+latex: { macros: { "\\CLLWC": "\\mathsf{CLL}{+}\\mathsf{W}{+}\\mathsf{C}" } }
+tags: [substructural, linear, one-sided, stage1]

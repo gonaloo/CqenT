@@ -1,0 +1,129 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# The Hilbert systems T, E, R, EM, RM and R-box of [AB92 Summary Review of Volume I, sec. R2,
+# pp. xxiv-xxv] (the rulesets are in logics/rulesets/hilbert-ab92.yaml). Theorem-only format
+# `⊢ A` (V22), conjunction written & and negation ~ as in the source. The constant t of R is the
+# project's `1` (unit of fusion). Not included (omitted in the scope): the Fitch presentations,
+# the extra postulates t0, f1, f2, T1, F1 and the conservative extension of E and EM with fusion.
+cqent: 1
+kind: logic
+id: ab-t
+name: { es: "T (Anderson-Belnap, Hilbert)", en: "T (Anderson-Belnap, Hilbert)" }
+sources:
+  - { ref: AB92, where: "pp. xxiv-xxv: T = A1-A14 with modus ponens and &I" }
+language:
+  connectives: [imp, and, or, neg]
+  display: { imp: "→", and: "&", neg: "~" }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp, ab92-core, ab92-t]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor; T como sistema de teoremas (A1-A14, →E y &I). Sin la presentación de Fitch."
+  en: "Verifier and Constructor only; T as a system of theorems (A1-A14, →E and &I). No Fitch presentation."
+  fragment: true
+  omitted: ["presentación de Fitch (FT)", "constantes t, f, T, F y □ (postulados adicionales de la p. xxv)", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, relevance, stage1]
+---
+cqent: 1
+kind: logic
+id: ab-e
+name: { es: "E (Anderson-Belnap, Hilbert)", en: "E (Anderson-Belnap, Hilbert)" }
+sources:
+  - { ref: AB92, where: "pp. xxiv-xxv: E = E1-E14 with modus ponens and &I" }
+language:
+  connectives: [imp, and, or, neg]
+  display: { imp: "→", and: "&", neg: "~" }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp, ab92-core, ab92-e]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor; E como sistema de teoremas (E1-E14, →E y &I), con □A := (A→A)→A solo dentro de E7. La asignación de números E1 y A2/A3 está deducida de la fuente, no impresa."
+  en: "Verifier and Constructor only; E as a system of theorems (E1-E14, →E and &I), with □A := (A→A)→A only inside E7. The numbering of E1 and A2/A3 is deduced from the source, not printed."
+  fragment: true
+  omitted: ["presentación de Fitch (FE)", "constantes t, f, T, F (postulados adicionales de la p. xxv)", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, relevance, stage1]
+---
+cqent: 1
+kind: logic
+id: ab-r
+name: { es: "R (Anderson-Belnap, Hilbert)", en: "R (Anderson-Belnap, Hilbert)" }
+sources:
+  - { ref: AB92, where: "pp. xxiv-xxv: R = R1-R13, ∘I, ∘E, tI, tE with modus ponens and &I" }
+  - { ref: DR02, where: "sec. 1.3, p. 8 and p. 11 (the same axioms for the implicational and positive parts)" }
+language:
+  connectives: [imp, and, or, neg, fuse]
+  constants: [one]
+  display: { imp: "→", and: "&", neg: "~", fuse: "∘" }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp, ab92-core, ab92-r, ab92-fusion]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor; R como sistema de teoremas. Los axiomas de R se toman de AB92 p. xxiv (y DR02 p. 8), no de Tro92 p. 22 (errata, docs/errata-hilbert.md). t es la constante 1."
+  en: "Verifier and Constructor only; R as a system of theorems. The axioms of R come from AB92 p. xxiv (and DR02 p. 8), not from Tro92 p. 22 (erratum, docs/errata-hilbert.md). t is the constant 1."
+  fragment: true
+  omitted: ["presentación de Fitch (FR)", "constantes f, T, F (postulados adicionales de la p. xxv)", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, relevance, stage1]
+---
+cqent: 1
+kind: logic
+id: ab-em
+name: { es: "EM (Anderson-Belnap, Hilbert)", en: "EM (Anderson-Belnap, Hilbert)" }
+sources:
+  - { ref: AB92, where: "pp. xxiv-xxv: EM = E1-E14 + EM0" }
+language:
+  connectives: [imp, and, or, neg]
+  display: { imp: "→", and: "&", neg: "~" }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp, ab92-core, ab92-e]
+rules:
+  - { id: EM0, role: axiom, label: { unicode: "EM0", latex: "\\mathrm{EM0}" },
+      conclusion: "⊢ (A → B) → ((A → B) → (A → B))", source: { ref: AB92, where: "p. xxiv (Mingle restricted to implications)" } }
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor; EM como sistema de teoremas."
+  en: "Verifier and Constructor only; EM as a system of theorems."
+  fragment: true
+  omitted: ["presentación de Fitch (FEM)", "constantes t, f, T, F", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, relevance, stage1]
+---
+cqent: 1
+kind: logic
+id: ab-rm
+name: { es: "RM (Anderson-Belnap, Hilbert)", en: "RM (Anderson-Belnap, Hilbert)" }
+sources:
+  - { ref: AB92, where: "pp. xxiv-xxv: RM = R1-R13 + RM0 (Mingle)" }
+language:
+  connectives: [imp, and, or, neg]
+  display: { imp: "→", and: "&", neg: "~" }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp, ab92-core, ab92-r]
+rules:
+  - { id: RM0, role: axiom, label: { unicode: "RM0", latex: "\\mathrm{RM0}" },
+      conclusion: "⊢ A → (A → A)", source: { ref: AB92, where: "p. xxv (Mingle)" } }
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor; RM como sistema de teoremas (R1-R13 sin fusión ni t, más Mingle)."
+  en: "Verifier and Constructor only; RM as a system of theorems (R1-R13 without fusion or t, plus Mingle)."
+  fragment: true
+  omitted: ["presentación de Fitch (FRM)", "fusión y t (extensión conservadora)", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, relevance, stage1]
+---
+cqent: 1
+kind: logic
+id: ab-r-box
+name: { es: "R□ (Anderson-Belnap, Hilbert)", en: "R□ (Anderson-Belnap, Hilbert)" }
+sources:
+  - { ref: AB92, where: "p. xxv: R-box = R + □1-□4 + □I" }
+language:
+  connectives: [imp, and, or, neg, fuse, box]
+  constants: [one]
+  display: { imp: "→", and: "&", neg: "~", fuse: "∘" }
+sequent: { format: two-sided, context: multiset, max_left: 0, min_right: 1, max_right: 1, arrow: "⊢" }
+include: [hilbert-mp, ab92-core, ab92-r, ab92-fusion, ab92-box]
+search: { strategy: backward, complete: false, incomplete_source: "Hilbert system: modus ponens has a free variable, the search only recognises axiom instances (V22)" }
+scope:
+  es: "Solo el verificador y el Constructor; R□ como sistema de teoremas (□I solo sobre teoremas)."
+  en: "Verifier and Constructor only; R-box as a system of theorems (□I on theorems only)."
+  fragment: true
+  omitted: ["presentación de Fitch (FR□)", "constantes f, T, F", "derivaciones desde hipótesis", "búsqueda de pruebas"]
+tags: [hilbert, relevance, modal, stage1]

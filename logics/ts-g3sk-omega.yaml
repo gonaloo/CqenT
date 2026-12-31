@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# G3SKω with the labels of the TS hierarchy: `⇒ (Γ ⇒^{ℓ} Δ)` with ℓ the tree of standards of
+# TS_n is derivable iff the (meta)inference is locally valid in TS_n [CTL22 Facts 6, 7; PD23
+# Facts 8.1.3, 8.1.4]. No structural n-inference is derivable (no constants).
+cqent: 1
+kind: logic
+id: ts-g3sk-omega
+extends: g3sk-omega
+name: { es: "G3SKω para la jerarquía TS", en: "G3SKω for the TS hierarchy" }
+sources:
+  - { ref: CTL22, where: "§8, Facts 6, 7" }
+  - { ref: PD23, where: "Facts 8.1.3, 8.1.4" }
+encode: { from: meta, to: labelled, label_from: ts-hierarchy }

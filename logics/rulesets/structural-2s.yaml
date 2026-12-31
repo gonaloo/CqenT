@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Gonzalo Pablo Figueroa De la Fuente and contributors
+# Structural rules of two-sided calculi, each guarded by a switch (see docs/logic-format.md).
+cqent: 1
+kind: ruleset
+id: structural-2s
+format: two-sided
+context_compat: [sequence, multiset, set]
+rules:
+  - { id: id, role: axiom, switch: identity, structural: { kind: identity },
+      label: { unicode: "Id", latex: "\\mathrm{Id}" }, conclusion: "A ⇒ A",
+      source: { ref: Pao02, where: "Def. 1.3, p. 6" } }
+  - { id: cut_split, role: structural, switch: "cut=split", structural: { kind: cut },
+      label: { unicode: "Cut", latex: "\\mathrm{Cut}" },
+      premises: ["Γ ⇒ Δ, A", "A, Π ⇒ Σ"], conclusion: "Γ, Π ⇒ Δ, Σ",
+      source: { ref: Pao02, where: "Def. 1.3, p. 6" } }
+  - { id: cut_shared, role: structural, switch: "cut=shared", structural: { kind: cut },
+      label: { unicode: "Cut", latex: "\\mathrm{Cut}" },
+      premises: ["Γ ⇒ Δ, A", "A, Γ ⇒ Δ"], conclusion: "Γ ⇒ Δ",
+      source: { ref: Res99, where: "p. 36" } }
+  - { id: WL, role: structural, switch: weakening_left, structural: { kind: weakening, slot: left },
+      label: { unicode: "WL", latex: "\\mathrm{WL}" }, premises: ["Γ ⇒ Δ"], conclusion: "A, Γ ⇒ Δ" }
+  - { id: WR, role: structural, switch: weakening_right, structural: { kind: weakening, slot: right },
+      label: { unicode: "WR", latex: "\\mathrm{WR}" }, premises: ["Γ ⇒ Δ"], conclusion: "Γ ⇒ Δ, A" }
+  - { id: CL, role: structural, switch: "contraction_left=on", structural: { kind: contraction, slot: left },
+      label: { unicode: "CL", latex: "\\mathrm{CL}" }, premises: ["A, A, Γ ⇒ Δ"], conclusion: "A, Γ ⇒ Δ" }
+  - { id: CR, role: structural, switch: "contraction_right=on", structural: { kind: contraction, slot: right },
+      label: { unicode: "CR", latex: "\\mathrm{CR}" }, premises: ["Γ ⇒ Δ, A, A"], conclusion: "Γ ⇒ Δ, A" }
+  - { id: CLn, role: structural, switch: "contraction_left=bounded", structural: { kind: contraction, slot: left },
+      label: { unicode: "CLₙ", latex: "\\mathrm{CL}_{n}" }, premises: ["A{n+1}, Γ ⇒ Δ"], conclusion: "A{n}, Γ ⇒ Δ",
+      source: { ref: Pao02, where: "pp. 62-63" } }
+  - { id: CRn, role: structural, switch: "contraction_right=bounded", structural: { kind: contraction, slot: right },
+      label: { unicode: "CRₙ", latex: "\\mathrm{CR}_{n}" }, premises: ["Γ ⇒ Δ, A{n+1}"], conclusion: "Γ ⇒ Δ, A{n}",
+      source: { ref: Pao02, where: "pp. 62-63" } }
+  - { id: EL, role: structural, switch: "exchange_left=on", structural: { kind: exchange, slot: left },
+      label: { unicode: "EL", latex: "\\mathrm{EL}" }, premises: ["Γ, A, B, Π ⇒ Δ"], conclusion: "Γ, B, A, Π ⇒ Δ" }
+  - { id: ER, role: structural, switch: "exchange_right=on", structural: { kind: exchange, slot: right },
+      label: { unicode: "ER", latex: "\\mathrm{ER}" }, premises: ["Γ ⇒ Δ, A, B, Σ"], conclusion: "Γ ⇒ Δ, B, A, Σ" }
